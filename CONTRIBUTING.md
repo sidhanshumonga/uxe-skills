@@ -45,9 +45,11 @@ The build script enforces all of these, and CI runs it on every pull request:
 
 ## 3. Propose a new skill or plugin
 
-Motion is the first plugin, and accessibility, UI polish and SwiftUI craft are next. Open a [**skill proposal**](https://github.com/sidhanshumonga/uxe-skills/issues/new?template=2-skill-proposal.yml) describing the problem agents get wrong today and what "good" looks like.
+The marketplace has plugins for motion, states, forms, interaction accessibility, optimistic UI, microcopy, haptics and a feel audit. Improvements to any of them are welcome: a rule that's wrong, a pattern for another stack, or a checker that misses something or flags something it shouldn't. For a checker bug, add a failing case to `tests/fixtures/<plugin>/` and run `node scripts/test-checkers.mjs`.
 
-New plugins live in `plugins/<name>/` and are listed in `.claude-plugin/marketplace.json`. Check them with `claude plugin validate .`.
+For something new, open a [**skill proposal**](https://github.com/sidhanshumonga/uxe-skills/issues/new?template=2-skill-proposal.yml) describing the problem agents get wrong today and what "good" looks like.
+
+New plugins live in `plugins/<name>/` and are listed in `.claude-plugin/marketplace.json`. Checkers are plain Node with no dependencies and come with a `bad` and a `good` fixture in `tests/fixtures/<plugin>/`. Check everything with `claude plugin validate .` and `node scripts/test-checkers.mjs --browser`.
 
 ## Review
 

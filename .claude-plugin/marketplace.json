@@ -1,6 +1,6 @@
 {
   "name": "uxe-skills",
-  "description": "Skills and plugins that make AI-built UIs feel crafted, from uxe.fyi.",
+  "description": "Skills and plugins that make AI-built UIs feel crafted: motion, loading and empty states, forms, interaction accessibility, optimistic UI, microcopy, haptics and a feel audit. From uxe.fyi.",
   "owner": {
     "name": "Sidhanshu Monga",
     "url": "https://www.uxe.fyi"
@@ -12,6 +12,55 @@
       "description": "100+ linted, performance-measured micro-interactions (3D dice, split-flap clocks, View Transitions, spotlight grids and more), motion rules, an animation linter that runs after every edit, and a performance check that measures CLS, paint delay and dropped frames.",
       "category": "design",
       "homepage": "https://www.uxe.fyi/skills"
+    },
+    {
+      "name": "ui-states",
+      "source": "./plugins/ui-states",
+      "description": "Loading, empty, error and partial states done right: no flashing spinners, skeletons that match the layout, empty states with a next step, errors that keep the user's work. Includes a scanner for views that skip them.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-optimistic",
+      "source": "./plugins/ui-optimistic",
+      "description": "Make writes feel instant without lying: optimistic updates with honest rollback, undo instead of 'Are you sure?', and autosave that tells the truth, for React 19, TanStack Query, SWR and plain JS.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-forms",
+      "source": "./plugins/ui-forms",
+      "description": "Forms people finish: visible labels, autofill, the right mobile keyboard, validation on blur, errors that say how to fix it, focus on the first error. Includes a form linter that runs after every edit.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-a11y",
+      "source": "./plugins/ui-a11y",
+      "description": "Interaction accessibility: real buttons, named icon buttons, visible focus, focus that returns after dialogs, keyboard support, touch targets and live announcements. Includes a linter that runs after every edit.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-copy",
+      "source": "./plugins/ui-copy",
+      "description": "Interface microcopy: buttons that name the result, errors with a next step, empty states that point somewhere, confirmations that name the consequence, consistent terms. Includes a copy linter.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-haptics",
+      "source": "./plugins/ui-haptics",
+      "description": "Haptic and sound feedback that helps instead of annoys, with when to use it and the APIs for web, SwiftUI, UIKit, Android and React Native, respecting mute and system settings.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
+    },
+    {
+      "name": "ui-feel",
+      "source": "./plugins/ui-feel",
+      "description": "One audit for how an interface feels: a headless-Chrome check of focus, names, touch targets, overflow, layout shift, blocking time and reduced motion, plus a review of states, forms, copy and motion, in one scorecard.",
+      "category": "design",
+      "homepage": "https://www.uxe.fyi"
     }
   ]
 }

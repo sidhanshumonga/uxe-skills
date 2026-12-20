@@ -1,0 +1,13 @@
+{
+  "name": "ui-haptics",
+  "version": "0.1.0",
+  "description": "Haptic and sound feedback that helps instead of annoys: when a tap, tick or chime earns its place, the platform APIs for web, iOS (SwiftUI and UIKit), Android and React Native, and the rules for respecting mute, system settings and reduced motion.",
+  "author": {
+    "name": "Sidhanshu Monga",
+    "url": "https://uxe.fyi"
+  },
+  "homepage": "https://www.uxe.fyi",
+  "repository": "https://github.com/sidhanshumonga/uxe-skills",
+  "license": "MIT",
+  "keywords": ["haptics", "sound-design", "vibration", "sensoryFeedback", "web-audio", "react-native", "swiftui", "ux", "claude-code", "agent-skills"]
+}

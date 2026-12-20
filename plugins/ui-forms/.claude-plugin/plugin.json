@@ -1,0 +1,13 @@
+{
+  "name": "ui-forms",
+  "version": "0.1.0",
+  "description": "Forms people finish: labels that stay visible, validation that waits until blur, error messages that say how to fix it, focus that moves to the first error, autofill that works and mobile keyboards that match the field. Includes a zero-dependency form linter and an audit command.",
+  "author": {
+    "name": "Sidhanshu Monga",
+    "url": "https://uxe.fyi"
+  },
+  "homepage": "https://www.uxe.fyi",
+  "repository": "https://github.com/sidhanshumonga/uxe-skills",
+  "license": "MIT",
+  "keywords": ["ux", "forms", "validation", "autocomplete", "accessibility", "react-hook-form", "zod", "claude-code", "agent-skills"]
+}

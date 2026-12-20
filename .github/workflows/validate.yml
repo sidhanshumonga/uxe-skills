@@ -45,8 +45,12 @@ jobs:
           if [ -z "$ids" ]; then echo "No snippets changed: nothing to measure."; exit 0; fi
           echo "Measuring: $ids"
           node scripts/perf-catalog.mjs $ids
+      - name: Test the checkers of every plugin on their fixtures
+        env:
+          CHROME_PATH: /usr/bin/google-chrome
+        run: node scripts/test-checkers.mjs --browser
       - name: Validate plugin and marketplace manifests
         run: |
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
-          claude plugin validate ./plugins/ui-motion
+          for p in plugins/*/; do claude plugin validate "./$p"; done
           claude plugin validate .

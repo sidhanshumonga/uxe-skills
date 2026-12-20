@@ -1,0 +1,13 @@
+{
+  "name": "ui-copy",
+  "version": "0.1.0",
+  "description": "Interface microcopy for AI-built UIs: buttons that name the result, errors that say how to fix it, empty states that point to the next step, confirmations that name the consequence, and consistent terms and casing. Includes a copy linter and an audit command.",
+  "author": {
+    "name": "Sidhanshu Monga",
+    "url": "https://uxe.fyi"
+  },
+  "homepage": "https://www.uxe.fyi",
+  "repository": "https://github.com/sidhanshumonga/uxe-skills",
+  "license": "MIT",
+  "keywords": ["ux-writing", "microcopy", "content-design", "error-messages", "empty-states", "ux", "claude-code", "agent-skills"]
+}

@@ -8,7 +8,7 @@
 
 [![ui-motion: 100+ measured micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
 
-**Skills and plugins that make AI-built UIs feel crafted.** `ui-motion` is a free, open-source, growing library of 100+ UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
+**Skills and plugins that make AI-built UIs feel crafted.** Eight free, open-source plugins cover motion, loading and empty states, forms, interaction accessibility, optimistic UI, microcopy, haptics and a feel audit, each with a checker your agent runs on its own work. The biggest, `ui-motion`, is a free, open-source, growing library of 100+ UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
 
 AI agents write working UI quickly, but the motion comes out generic: the same fade, the wrong duration, `transition: all`, and no reduced-motion handling. This repo gives your agent taste it can actually apply: a vetted library of micro-interactions (many lifted from shipped products, every one linted and performance-measured), the rules behind them, and a linter that catches janky motion the moment it's written.
 
@@ -23,11 +23,25 @@ claude plugin marketplace add sidhanshumonga/uxe-skills
 claude plugin install ui-motion@uxe-skills
 ```
 
-**Codex, Cursor, Copilot, Gemini CLI and others** (skill only, in the open Agent Skills format):
+Add any of the others the same way:
+
+```bash
+claude plugin install ui-states@uxe-skills      # loading, empty and error states
+claude plugin install ui-forms@uxe-skills       # forms people finish (with a lint hook)
+claude plugin install ui-a11y@uxe-skills        # focus, keyboard, names, targets (with a lint hook)
+claude plugin install ui-optimistic@uxe-skills  # instant writes, rollback, undo, autosave
+claude plugin install ui-copy@uxe-skills        # interface microcopy
+claude plugin install ui-haptics@uxe-skills     # haptics and UI sound
+claude plugin install ui-feel@uxe-skills        # one audit across all of the above
+```
+
+**Codex, Cursor, Copilot, Gemini CLI and others** (skills only, in the open Agent Skills format):
 
 ```bash
 npx skills add sidhanshumonga/uxe-skills --skill motion
 ```
+
+The other skills install the same way: `states`, `forms`, `interaction-a11y`, `optimistic`, `microcopy`, `haptics-sound` and `feel-audit`.
 
 ## What's inside
 
@@ -170,9 +184,27 @@ Every snippet:
 
 Springs are sampled into CSS `linear()` curves, so a sheet gets real spring physics with zero JavaScript.
 
+## More plugins
+
+| Plugin | What it gives your agent | Command and checker |
+|---|---|---|
+| `ui-states` | Rules for loading, empty, error, partial and refreshing states: when to show nothing, a skeleton or progress; empty states with a next step; errors that keep the user's work | `/ui-states:audit-states`, `scan-states.mjs` |
+| `ui-optimistic` | When to update before the server answers, honest rollback, undo instead of "Are you sure?", truthful autosave; patterns for React 19, TanStack Query, SWR and plain JS | `scan-optimistic.mjs` |
+| `ui-forms` | Labels, input types, autofill, mobile keyboards, validation on blur, errors that say how to fix it, focus on the first error, submit states | `/ui-forms:audit-forms`, `lint-forms.mjs` + lint hook |
+| `ui-a11y` | Real controls, names for icon buttons, visible focus, focus management for dialogs, menus and routes, keyboard support, targets, live regions | `/ui-a11y:audit-a11y`, `lint-a11y.mjs` + lint hook |
+| `ui-copy` | Interface copy: buttons that name results, errors and empty states with a next step, confirmations, consistent terms and casing | `/ui-copy:audit-copy`, `lint-copy.mjs` |
+| `ui-haptics` | When haptics and sound earn their place, with the APIs for web, SwiftUI, UIKit, Android and React Native | — |
+| `ui-feel` | One audit across everything: a headless-Chrome pass (focus visibility while tabbing, names, targets, overflow, CLS, blocking time, reduced motion) plus a code review per dimension, as one scorecard | `/ui-feel:feel-audit <url>`, `feel-check.mjs` |
+
+Every checker is plain Node with no dependencies, and `scripts/test-checkers.mjs` runs each one on known-good and known-bad fixtures in CI.
+
 ## Use the tools without an agent
 
 ```bash
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.mjs http://localhost:3000
+node plugins/ui-a11y/skills/interaction-a11y/scripts/lint-a11y.mjs src/
+node plugins/ui-forms/skills/forms/scripts/lint-forms.mjs src/
+node plugins/ui-states/skills/states/scripts/scan-states.mjs src/
 node plugins/ui-motion/skills/motion/scripts/search.mjs "undo after delete"
 node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs src/
 node plugins/ui-motion/skills/motion-perf/scripts/measure-motion.mjs http://localhost:3000 --action click:'#open'
