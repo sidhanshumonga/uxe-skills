@@ -1,6 +1,8 @@
 // mount(root) fires one burst and returns a cleanup function.
+// root can be the .ux-confetti-burst element or any ancestor of it.
 function mount(root) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};
+  root = root.matches('.ux-confetti-burst') ? root : root.querySelector('.ux-confetti-burst') || root;
   const canvas = document.createElement('canvas');
   root.appendChild(canvas);
   const dpr = Math.min(devicePixelRatio || 1, 2);
