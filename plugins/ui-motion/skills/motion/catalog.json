@@ -3100,7 +3100,7 @@
         "article",
         "no js"
       ],
-      "usage": "For a whole page use animation-timeline: scroll(root) on a fixed bar. Here a named scroll-timeline ties the bar to the article's own scroller.",
+      "usage": "For a whole page use animation-timeline: scroll(root) on a fixed bar. Here a named scroll-timeline ties the bar to the article's own scroller; scroll the article to see it fill.",
       "credit": [
         {
           "project": "uxe-skills",
@@ -3115,13 +3115,12 @@
       "badges": {
         "compositorOnly": true,
         "reducedMotion": true,
-        "zeroJs": false
+        "zeroJs": true
       },
-      "bytes": 1719,
+      "bytes": 1064,
       "code": {
-        "html": "<div class=\"ux-scroll-progress\"><div class=\"ux-scroll-progress-bar\" aria-hidden=\"true\"></div><article><h4>Designing calm motion</h4><p>Motion should explain, not decorate. Every animation answers a question: where did this come from, what changed, what can I do next?</p><p>Keep durations short, ease out of entrances, ease into exits, and never animate layout when a transform will do.</p><p>Respect reduced motion: swap movement for fades, keep spinners alive, and remove decorative loops entirely.</p><p>Finally, measure. If it drops frames on a mid-range phone, it isn't finished.</p></article></div>\n",
-        "css": ".ux-scroll-progress { --ux-dur: 1ms; position: relative; width: 270px; height: 200px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }\n.ux-scroll-progress article { height: 100%; overflow-y: auto; padding: 18px 16px; box-sizing: border-box; font: 400 .88rem/1.5 Georgia, serif; color: #3b3847; scroll-timeline: --ux-scroll-progress y; }\n.ux-scroll-progress h4 { margin: 0 0 8px; font: 800 1.05rem system-ui, sans-serif; }\n.ux-scroll-progress-bar { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #7c5cff, #ff5c8a); transform-origin: 0 50%; transform: scaleX(0); }\n@supports (animation-timeline: scroll()) { .ux-scroll-progress { timeline-scope: --ux-scroll-progress; } .ux-scroll-progress-bar { animation: ux-scroll-progress linear both; animation-timeline: --ux-scroll-progress; } }\n@keyframes ux-scroll-progress { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-scroll-progress-bar { transform: scaleX(1); opacity: .25; } }\n",
-        "js": "// Demo only: gently auto-scrolls the article so the bar moves in a preview. Delete in real use: the bar is pure CSS.\nfunction mount(root) {\n  const el = root.matches('.ux-scroll-progress') ? root : root.querySelector('.ux-scroll-progress');\n  const a = el.querySelector('article');\n  let dir = 1;\n  const t = setInterval(() => { a.scrollTop += dir * 2; if (a.scrollTop + a.clientHeight >= a.scrollHeight - 1) dir = -1; if (a.scrollTop <= 0) dir = 1; }, 30);\n  a.addEventListener('pointerdown', () => clearInterval(t), { once: true }); a.addEventListener('wheel', () => clearInterval(t), { once: true, passive: true });\n  return () => clearInterval(t);\n}\n"
+        "html": "<div class=\"ux-scroll-progress\"><div class=\"ux-scroll-progress-bar\" aria-hidden=\"true\"></div><article tabindex=\"0\" aria-label=\"Article, scroll to read\"><h4>Designing calm motion ↓</h4><p>Motion should explain, not decorate. Every animation answers a question: where did this come from, what changed, what can I do next?</p><p>Keep durations short, ease out of entrances, ease into exits, and never animate layout when a transform will do.</p><p>Respect reduced motion: swap movement for fades, keep spinners alive, and remove decorative loops entirely.</p><p>Finally, measure. If it drops frames on a mid-range phone, it isn't finished.</p></article></div>\n",
+        "css": ".ux-scroll-progress { --ux-dur: 1ms; position: relative; width: 270px; height: 200px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); }\n.ux-scroll-progress article { height: 100%; overflow-y: auto; padding: 18px 16px; box-sizing: border-box; font: 400 .88rem/1.5 Georgia, serif; color: #3b3847; scroll-timeline: --ux-scroll-progress y; }\n.ux-scroll-progress h4 { margin: 0 0 8px; font: 800 1.05rem system-ui, sans-serif; }\n.ux-scroll-progress-bar { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 4px; background: linear-gradient(90deg, #7c5cff, #ff5c8a); transform-origin: 0 50%; transform: scaleX(0); }\n@supports (animation-timeline: scroll()) { .ux-scroll-progress { timeline-scope: --ux-scroll-progress; } .ux-scroll-progress-bar { animation: ux-scroll-progress linear both; animation-timeline: --ux-scroll-progress; } }\n@keyframes ux-scroll-progress { to { transform: scaleX(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-scroll-progress-bar { transform: scaleX(1); opacity: .25; } }\n"
       }
     },
     {

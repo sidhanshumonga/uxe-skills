@@ -16,7 +16,7 @@
     "article",
     "no js"
   ],
-  "usage": "For a whole page use animation-timeline: scroll(root) on a fixed bar. Here a named scroll-timeline ties the bar to the article's own scroller.",
+  "usage": "For a whole page use animation-timeline: scroll(root) on a fixed bar. Here a named scroll-timeline ties the bar to the article's own scroller; scroll the article to see it fill.",
   "credit": [
     {
       "project": "uxe-skills",

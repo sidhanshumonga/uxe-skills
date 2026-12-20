@@ -137,7 +137,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `multiplayer-cursor` | Collaboration product heroes, 'invite your team' empty states, demo screens. | Real presence data; drive the transforms from your sync layer instead. | loop · 8s |
 | `orbit` | 'Works with everything' sections, integration pages, team/avatar showcases. | Anywhere the icons need to be clicked; moving targets are hard to hit. | loop · 24s |
 | `scroll-hint` | Full-height hero sections where content continues below the fold. | Pages where the fold is obvious; it's clutter there. | loop · 1800ms · JS |
-| `scroll-progress` | Long articles, docs pages, changelogs. | Short pages and feeds without an end. | loop · scroll-driven · JS |
+| `scroll-progress` | Long articles, docs pages, changelogs. | Short pages and feeds without an end. | loop · scroll-driven |
 | `shine-sweep` | One upgrade or promo CTA per screen. | Regular buttons, or more than one per view. | loop · 3200ms |
 | `sparkle-twinkle` | Highlighting 'new', 'pro', 'AI' or a reward amount. | Body text, or more than one sparkly thing per screen. | loop · 700ms · JS |
 | `spotlight` | Feature grids and bento layouts on dark marketing pages. | Light themes (the effect needs a dark surface) and touch-only devices. | on-event · pointer-driven · JS |
