@@ -44,18 +44,37 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**29 animations**, each with a live demo and copyable code:
+**48 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
+| Feedback & delight | [Notification bell ring](https://www.uxe.fyi/skills/bell-shake) | A new notification arriving while the user is on the page. |
+| Feedback & delight | [Bookmark fill](https://www.uxe.fyi/skills/bookmark-fill) | Save-for-later, reading lists, wishlists. |
+| Feedback & delight | [Pointer ripple](https://www.uxe.fyi/skills/button-ripple) | Material-style buttons, list rows and cards that act as one big button. |
+| Feedback & delight | [Cart bump](https://www.uxe.fyi/skills/cart-bump) | Add-to-cart, add-to-bag, adding items to any collection in the header. |
+| Feedback & delight | [Checkbox draw](https://www.uxe.fyi/skills/checkbox-draw) | To-do items, consent boxes, multi-select lists. |
 | Feedback & delight | [Confetti burst](https://www.uxe.fyi/skills/confetti-burst) | Milestones: first project shipped, payment done, level complete. |
+| Feedback & delight | [Copy confirmation](https://www.uxe.fyi/skills/copy-confirm) | Copy buttons for code, links, invite codes and API keys. |
 | Feedback & delight | [Error shake](https://www.uxe.fyi/skills/error-shake) | Wrong PIN, invalid field on submit, rejected drop target. |
+| Feedback & delight | [Heart burst](https://www.uxe.fyi/skills/heart-burst) | Likes, favourites, saving something the user cares about. |
+| Feedback & delight | [Field valid check](https://www.uxe.fyi/skills/input-valid) | Email, username and code fields that can be validated as you type. |
+| Feedback & delight | [Drawn link underline](https://www.uxe.fyi/skills/link-underline) | Inline links in navigation and editorial text. |
+| Feedback & delight | [Magnetic button](https://www.uxe.fyi/skills/magnetic-button) | One hero call to action on a marketing page. |
+| Feedback & delight | [Password strength meter](https://www.uxe.fyi/skills/password-strength) | Sign-up and change-password forms. |
 | Feedback & delight | [Badge pop](https://www.uxe.fyi/skills/pop-badge) | Cart counts, unread badges, '+1', likes. |
+| Feedback & delight | [Radio pop](https://www.uxe.fyi/skills/radio-pop) | Single-choice lists: plans, shipping options, answers. |
+| Feedback & delight | [Swipe-away dismiss](https://www.uxe.fyi/skills/row-dismiss) | Clearing notifications, archiving inbox rows, removing list items. |
+| Feedback & delight | [Autosave indicator](https://www.uxe.fyi/skills/save-indicator) | Editors and forms that save automatically. |
+| Feedback & delight | [Send fly-away](https://www.uxe.fyi/skills/send-fly) | Send buttons in chat, email and feedback forms. |
 | Feedback & delight | [Spring arrival + haptic](https://www.uxe.fyi/skills/spring-arrival) | Arriving at a goal: workout logged, streak kept, check-in done. |
 | Feedback & delight | [Squash-and-stretch hop](https://www.uxe.fyi/skills/squash-hop) | Mascots, empty states, 'tap me' nudges, playful loaders. |
 | Feedback & delight | [Stamp slam](https://www.uxe.fyi/skills/stamp-slam) | Approvals, 'done', 'verified', winning a round: one decisive moment per screen. |
+| Feedback & delight | [Star rating fill](https://www.uxe.fyi/skills/star-rating) | Reviews, feedback prompts, rating a session. |
+| Feedback & delight | [Submit button morph](https://www.uxe.fyi/skills/submit-morph) | Form submits and payments where the request takes a moment. |
 | Feedback & delight | [Success check sequence](https://www.uxe.fyi/skills/success-check) | Payment or booking confirmation, account created, form sent. |
 | Feedback & delight | [Tap press + haptic](https://www.uxe.fyi/skills/tap-haptic) | Primary buttons in mobile web apps and PWAs. |
+| Feedback & delight | [Spring toggle switch](https://www.uxe.fyi/skills/toggle-spring) | Settings and preferences that apply immediately. |
+| Feedback & delight | [Vote count roll](https://www.uxe.fyi/skills/vote-roll) | Upvotes, likes counts, reaction counters. |
 | Loading & progress | [AI reading sweep](https://www.uxe.fyi/skills/ai-read-sweep) | 'Analysing your video', 'Reading document', any wait where the content itself is the subject. |
 | Loading & progress | [Eased count-up](https://www.uxe.fyi/skills/count-up) | Dashboard stats, results reveals, 'you saved ₹4,200'. |
 | Loading & progress | [Flowing usage meter](https://www.uxe.fyi/skills/flow-meter) | Usage meters, uploads with unknown speed, 'syncing' bars. |

@@ -1,0 +1,13 @@
+.ux-heart-burst { --ux-dur: 600ms; position: relative; display: inline-grid; place-items: center; width: 56px; height: 56px; cursor: pointer; }
+.ux-heart-burst input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ux-heart-burst svg { width: 32px; height: 32px; fill: none; stroke: #8a8794; stroke-width: 2; transition: fill 150ms, stroke 150ms; }
+.ux-heart-burst input:checked ~ svg { fill: #ff3d6e; stroke: #ff3d6e; animation: ux-heart-burst-pop var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }
+.ux-heart-burst input:focus-visible ~ svg { outline: 2px solid #ff3d6e; outline-offset: 6px; border-radius: 8px; }
+.ux-heart-burst i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ff3d6e; opacity: 0; }
+.ux-heart-burst i:nth-of-type(1) { --a: 0deg; } .ux-heart-burst i:nth-of-type(2) { --a: 60deg; background: #ffb800; }
+.ux-heart-burst i:nth-of-type(3) { --a: 120deg; } .ux-heart-burst i:nth-of-type(4) { --a: 180deg; background: #7c5cff; }
+.ux-heart-burst i:nth-of-type(5) { --a: 240deg; } .ux-heart-burst i:nth-of-type(6) { --a: 300deg; background: #2ebd85; }
+.ux-heart-burst input:checked ~ i { animation: ux-heart-burst-spark var(--ux-dur) cubic-bezier(.2,.8,.3,1) 80ms; }
+@keyframes ux-heart-burst-pop { 0% { transform: scale(.6); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }
+@keyframes ux-heart-burst-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-26px) scale(.3); } }
+@media (prefers-reduced-motion: reduce) { .ux-heart-burst input:checked ~ svg, .ux-heart-burst input:checked ~ i { animation: none; } }

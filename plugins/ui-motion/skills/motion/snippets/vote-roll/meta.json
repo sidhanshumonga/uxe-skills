@@ -1,0 +1,26 @@
+{
+  "id": "vote-roll",
+  "name": "Vote count roll",
+  "category": "feedback",
+  "summary": "Upvoting rolls the number up like an odometer instead of just swapping it.",
+  "useWhen": "Upvotes, likes counts, reaction counters.",
+  "avoidWhen": "Numbers that change more than once a second.",
+  "trigger": "on-event",
+  "duration": "320ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "counter",
+    "vote",
+    "upvote",
+    "number",
+    "odometer"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

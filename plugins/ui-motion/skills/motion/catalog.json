@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 29,
+  "count": 48,
   "snippets": [
     {
       "id": "ai-read-sweep",
@@ -39,6 +39,86 @@
       "code": {
         "html": "<div class=\"ux-ai-read-sweep\" role=\"status\" aria-label=\"Analysing\">\n  <p>Hook lands in 1.2s. Retention dips at the cut to b-roll…</p>\n</div>\n",
         "css": ".ux-ai-read-sweep {\n  --ux-dur: 1800ms;\n  position: relative;\n  overflow: hidden;\n  max-width: 320px;\n  padding: 16px 18px;\n  border-radius: 14px;\n  background: #16161a;\n  color: #cfcfd6;\n  font: 500 .95rem/1.5 system-ui, sans-serif;\n  isolation: isolate;\n}\n.ux-ai-read-sweep p { margin: 0; }\n.ux-ai-read-sweep::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(100deg, transparent 30%, rgba(160,140,255,.35) 50%, transparent 70%);\n  transform: translate3d(-130%, 0, 0);\n  animation: ux-ai-read-sweep var(--ux-dur) cubic-bezier(.4,0,.2,1) infinite;\n  pointer-events: none;\n}\n@keyframes ux-ai-read-sweep {\n  0%   { opacity: 0; transform: translate3d(-130%, 0, 0); }\n  12%  { opacity: 1; }\n  88%  { opacity: 1; }\n  100% { opacity: 0; transform: translate3d(130%, 0, 0); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-ai-read-sweep::after { animation: none; opacity: .35; transform: none; }\n}\n"
+      }
+    },
+    {
+      "id": "bell-shake",
+      "name": "Notification bell ring",
+      "category": "feedback",
+      "summary": "The bell swings on its hinge with damping, the way a real bell settles.",
+      "useWhen": "A new notification arriving while the user is on the page.",
+      "avoidWhen": "Repeating every few seconds; ring once per new notification.",
+      "trigger": "on-event",
+      "duration": "800ms",
+      "easing": "ease-out",
+      "tags": [
+        "notification",
+        "bell",
+        "alert",
+        "header"
+      ],
+      "usage": "Each swing is smaller than the last (16° → 3°), which reads as a physical bell rather than a shake.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1013,
+      "code": {
+        "html": "<button class=\"ux-bell-shake\" type=\"button\" aria-label=\"Notifications, 1 new\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 17V11a6 6 0 1 1 12 0v6l1.5 2h-15z\"/><path d=\"M10 21a2 2 0 0 0 4 0\"/></svg><i></i></button>\n",
+        "css": ".ux-bell-shake { --ux-dur: 800ms; position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: #f1eff6; cursor: pointer; }\n.ux-bell-shake svg { width: 24px; height: 24px; fill: none; stroke: #1f1f1f; stroke-width: 1.8; stroke-linejoin: round; transform-origin: 50% 8%; animation: ux-bell-shake var(--ux-dur) ease-out 200ms; }\n.ux-bell-shake i { position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border: 2px solid #f1eff6; border-radius: 50%; background: #ff3d6e; animation: ux-bell-shake-dot 300ms cubic-bezier(.34,1.56,.64,1) both; }\n@keyframes ux-bell-shake { 0%, 100% { transform: none; } 15% { transform: rotate(16deg); } 30% { transform: rotate(-13deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }\n@keyframes ux-bell-shake-dot { from { transform: scale(0); } }\n@media (prefers-reduced-motion: reduce) { .ux-bell-shake svg, .ux-bell-shake i { animation: none; } }\n"
+      }
+    },
+    {
+      "id": "bookmark-fill",
+      "name": "Bookmark fill",
+      "category": "feedback",
+      "summary": "The bookmark fills from the bottom up like liquid, with a small settle.",
+      "useWhen": "Save-for-later, reading lists, wishlists.",
+      "avoidWhen": "Primary actions; it is a secondary, quiet confirmation.",
+      "trigger": "on-event",
+      "duration": "420ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "bookmark",
+        "save",
+        "wishlist",
+        "toggle"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1197,
+      "code": {
+        "html": "<label class=\"ux-bookmark-fill\"><input type=\"checkbox\" checked aria-label=\"Save for later\" /><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><clipPath id=\"ux-bookmark-fill-clip\"><path d=\"M6 3h12v18l-6-4-6 4z\"/></clipPath><path class=\"ux-bookmark-fill-outline\" d=\"M6 3h12v18l-6-4-6 4z\"/><rect class=\"ux-bookmark-fill-liquid\" clip-path=\"url(#ux-bookmark-fill-clip)\" x=\"0\" y=\"0\" width=\"24\" height=\"24\"/></svg></label>\n",
+        "css": ".ux-bookmark-fill { --ux-dur: 420ms; position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }\n.ux-bookmark-fill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }\n.ux-bookmark-fill svg { width: 30px; height: 30px; overflow: visible; }\n.ux-bookmark-fill-outline { fill: none; stroke: #3b3847; stroke-width: 2; stroke-linejoin: round; }\n.ux-bookmark-fill-liquid { fill: #7c5cff; transform: translateY(100%); transform-box: fill-box; transition: transform 200ms ease-in; }\n.ux-bookmark-fill input:checked + svg .ux-bookmark-fill-liquid { transform: none; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }\n.ux-bookmark-fill input:checked + svg { animation: ux-bookmark-fill 360ms ease-out var(--ux-dur); }\n.ux-bookmark-fill input:focus-visible + svg { outline: 2px solid #7c5cff; outline-offset: 6px; border-radius: 6px; }\n@keyframes ux-bookmark-fill { 40% { transform: translateY(-3px); } }\n@media (prefers-reduced-motion: reduce) { .ux-bookmark-fill-liquid, .ux-bookmark-fill input:checked + svg .ux-bookmark-fill-liquid { transition: none; } .ux-bookmark-fill input:checked + svg { animation: none; } }\n"
       }
     },
     {
@@ -149,6 +229,47 @@
       }
     },
     {
+      "id": "button-ripple",
+      "name": "Pointer ripple",
+      "category": "feedback",
+      "summary": "A soft circle expands from exactly where the button was pressed.",
+      "useWhen": "Material-style buttons, list rows and cards that act as one big button.",
+      "avoidWhen": "Text links, and tiny icon buttons where the ripple is barely visible.",
+      "trigger": "on-event",
+      "duration": "550ms",
+      "easing": "cubic-bezier(.2,.6,.3,1)",
+      "tags": [
+        "ripple",
+        "material",
+        "button",
+        "press",
+        "touch"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1565,
+      "code": {
+        "html": "<button class=\"ux-button-ripple\" type=\"button\">Continue</button>\n",
+        "css": ".ux-button-ripple { --ux-dur: 550ms; position: relative; overflow: hidden; isolation: isolate; padding: .85em 1.6em; border: 0; border-radius: 12px; background: #3d2fbf; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer; }\n.ux-button-ripple-wave { position: absolute; z-index: -1; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: rgba(255,255,255,.35); pointer-events: none; animation: ux-button-ripple var(--ux-dur) cubic-bezier(.2,.6,.3,1) forwards; }\n@keyframes ux-button-ripple { from { opacity: 1; transform: scale(0); } to { opacity: 0; transform: scale(var(--s, 20)); } }\n@media (prefers-reduced-motion: reduce) { .ux-button-ripple-wave { animation-duration: 1ms; } }\n",
+        "js": "// Adds a ripple at the pointer position; keyboard presses ripple from the centre.\nfunction mount(root) {\n  const btn = root.matches('.ux-button-ripple') ? root : root.querySelector('.ux-button-ripple');\n  const onDown = (e) => {\n    const r = btn.getBoundingClientRect();\n    const x = e.clientX ? e.clientX - r.left : r.width / 2, y = e.clientY ? e.clientY - r.top : r.height / 2;\n    const w = document.createElement('span');\n    w.className = 'ux-button-ripple-wave';\n    w.style.left = x + 'px'; w.style.top = y + 'px';\n    w.style.setProperty('--s', String(Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y)) / 10 + 1));\n    btn.appendChild(w);\n    w.addEventListener('animationend', () => w.remove());\n  };\n  btn.addEventListener('pointerdown', onDown);\n  return () => btn.removeEventListener('pointerdown', onDown);\n}\n"
+      }
+    },
+    {
       "id": "card-deal",
       "name": "Card deal",
       "category": "playful",
@@ -185,6 +306,88 @@
       "code": {
         "html": "<div class=\"ux-card-deal\">\n  <span style=\"--i:0;--rot:-16deg;--x:-96px\">A</span>\n  <span style=\"--i:1;--rot:-8deg;--x:-48px\">K</span>\n  <span style=\"--i:2;--rot:0deg;--x:0px\">Q</span>\n  <span style=\"--i:3;--rot:8deg;--x:48px\">J</span>\n  <span style=\"--i:4;--rot:16deg;--x:96px\">10</span>\n</div>\n",
         "css": ".ux-card-deal {\n  --ux-dur: 520ms;\n  position: relative;\n  width: 300px;\n  height: 170px;\n}\n.ux-card-deal > * {\n  position: absolute;\n  left: calc(50% - 38px);\n  bottom: 0;\n  display: grid;\n  place-items: center;\n  width: 76px;\n  height: 108px;\n  border-radius: 10px;\n  background: #fff;\n  box-shadow: 0 2px 10px rgba(0,0,0,.18);\n  font: 800 1.4rem system-ui, sans-serif;\n  transform-origin: 50% 120%;\n  transform: translateX(var(--x)) rotate(var(--rot));\n  animation: ux-card-deal var(--ux-dur) cubic-bezier(.2,.9,.3,1.1) both;\n  animation-delay: calc(var(--i) * 90ms);\n}\n@keyframes ux-card-deal {\n  from { opacity: 0; transform: translateX(0) translateY(190px) rotate(0deg) scale(.7); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-card-deal > * { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "cart-bump",
+      "name": "Cart bump",
+      "category": "feedback",
+      "summary": "The cart icon bounces and its badge ticks up when something is added.",
+      "useWhen": "Add-to-cart, add-to-bag, adding items to any collection in the header.",
+      "avoidWhen": "When the user can see the cart contents change anyway.",
+      "trigger": "on-event",
+      "duration": "500ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "cart",
+        "ecommerce",
+        "shop",
+        "badge",
+        "header"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1758,
+      "code": {
+        "html": "<div class=\"ux-cart-bump is-bumped\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 4h2l2.4 11h10.2L20 7H6.2\"/><circle cx=\"9\" cy=\"19.5\" r=\"1.5\"/><circle cx=\"17\" cy=\"19.5\" r=\"1.5\"/></svg><span class=\"ux-cart-bump-count\" aria-live=\"polite\">3</span><button type=\"button\">Add to cart</button></div>\n",
+        "css": ".ux-cart-bump { --ux-dur: 500ms; display: inline-flex; align-items: center; gap: 22px; font: 600 1rem system-ui, sans-serif; }\n.ux-cart-bump svg { width: 30px; height: 30px; fill: none; stroke: #1f1f1f; stroke-width: 1.8; stroke-linejoin: round; }\n.ux-cart-bump-count { position: relative; left: -32px; top: -12px; min-width: 18px; height: 18px; padding: 0 5px; margin-right: -32px; border-radius: 9px; background: #ff3d6e; color: #fff; font-size: .7rem; line-height: 18px; text-align: center; }\n.ux-cart-bump button { padding: .7em 1.2em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: inherit; cursor: pointer; }\n.ux-cart-bump.is-bumped svg { animation: ux-cart-bump var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }\n.ux-cart-bump.is-bumped .ux-cart-bump-count { animation: ux-cart-bump-count 360ms cubic-bezier(.34,1.56,.64,1) 120ms; }\n@keyframes ux-cart-bump { 0% { transform: none; } 30% { transform: translateY(-6px) rotate(-8deg); } 60% { transform: translateY(0) rotate(4deg); } 100% { transform: none; } }\n@keyframes ux-cart-bump-count { 0% { transform: scale(.4); } 100% { transform: scale(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-cart-bump.is-bumped svg, .ux-cart-bump.is-bumped .ux-cart-bump-count { animation: none; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-cart-bump') ? root : root.querySelector('.ux-cart-bump');\n  const count = el.querySelector('.ux-cart-bump-count');\n  const onClick = () => { count.textContent = Number(count.textContent) + 1; el.classList.remove('is-bumped'); requestAnimationFrame(() => el.classList.add('is-bumped')); };\n  el.querySelector('button').addEventListener('click', onClick);\n  return () => el.querySelector('button').removeEventListener('click', onClick);\n}\n"
+      }
+    },
+    {
+      "id": "checkbox-draw",
+      "name": "Checkbox draw",
+      "category": "feedback",
+      "summary": "The box fills and the check mark draws itself in a single stroke.",
+      "useWhen": "To-do items, consent boxes, multi-select lists.",
+      "avoidWhen": "Dense tables with hundreds of checkboxes toggled at once (select all).",
+      "trigger": "on-event",
+      "duration": "320ms",
+      "easing": "cubic-bezier(.65,0,.35,1)",
+      "tags": [
+        "checkbox",
+        "todo",
+        "form",
+        "check",
+        "svg"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "background-color",
+        "border-color",
+        "stroke-dashoffset",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1305,
+      "code": {
+        "html": "<label class=\"ux-checkbox-draw\"><input type=\"checkbox\" checked /><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path pathLength=\"1\" d=\"M6 12.5l4 4 8-9\"/></svg>Ship the release</label>\n",
+        "css": ".ux-checkbox-draw { --ux-dur: 320ms; position: relative; display: inline-flex; align-items: center; gap: 12px; font: 500 1rem system-ui, sans-serif; cursor: pointer; }\n.ux-checkbox-draw input { appearance: none; margin: 0; width: 24px; height: 24px; border: 2px solid #b9b5c2; border-radius: 7px; background: #fff; cursor: pointer; transition: background-color 150ms, border-color 150ms; }\n.ux-checkbox-draw input:checked { background: #7c5cff; border-color: #7c5cff; animation: ux-checkbox-draw-press 220ms ease-out; }\n.ux-checkbox-draw input:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }\n.ux-checkbox-draw svg { position: absolute; left: 3px; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; pointer-events: none; }\n.ux-checkbox-draw input:checked + svg { animation: ux-checkbox-draw var(--ux-dur) cubic-bezier(.65,0,.35,1) 60ms forwards; }\n@keyframes ux-checkbox-draw { to { stroke-dashoffset: 0; } }\n@keyframes ux-checkbox-draw-press { 50% { transform: scale(.88); } }\n@media (prefers-reduced-motion: reduce) { .ux-checkbox-draw input:checked, .ux-checkbox-draw input:checked + svg { animation: none; } .ux-checkbox-draw input:checked + svg { stroke-dashoffset: 0; } }\n"
       }
     },
     {
@@ -228,6 +431,50 @@
         "html": "<div class=\"ux-confetti-burst\"><strong>You shipped it</strong></div>\n",
         "css": ".ux-confetti-burst {\n  position: relative;\n  display: grid;\n  place-items: center;\n  min-height: 160px;\n  font: 700 1.25rem system-ui, sans-serif;\n}\n.ux-confetti-burst canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-confetti-burst canvas { display: none; }\n}\n",
         "js": "// mount(root) fires one burst and returns a cleanup function.\n// root can be the .ux-confetti-burst element or any ancestor of it.\nfunction mount(root) {\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  root = root.matches('.ux-confetti-burst') ? root : root.querySelector('.ux-confetti-burst') || root;\n  const canvas = document.createElement('canvas');\n  root.appendChild(canvas);\n  const dpr = Math.min(devicePixelRatio || 1, 2);\n  const { width, height } = root.getBoundingClientRect();\n  canvas.width = width * dpr;\n  canvas.height = height * dpr;\n  const ctx = canvas.getContext('2d');\n  ctx.scale(dpr, dpr);\n  const colors = ['#FF4D2E', '#FFD23F', '#3DDC84', '#6FD3FF', '#F4538A', '#2EBD85'];\n  const parts = Array.from({ length: 90 }, () => ({\n    x: width / 2, y: height / 2,\n    vx: (Math.random() - 0.5) * 9, vy: Math.random() * -9 - 3,\n    s: Math.random() * 6 + 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,\n    c: colors[(Math.random() * colors.length) | 0],\n  }));\n  const start = performance.now();\n  let raf = 0;\n  const frame = (now) => {\n    const t = (now - start) / 1600;\n    ctx.clearRect(0, 0, width, height);\n    for (const p of parts) {\n      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;\n      ctx.save();\n      ctx.globalAlpha = Math.max(0, 1 - t);\n      ctx.translate(p.x, p.y);\n      ctx.rotate(p.r);\n      ctx.fillStyle = p.c;\n      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);\n      ctx.restore();\n    }\n    if (t < 1) raf = requestAnimationFrame(frame); else canvas.remove();\n  };\n  raf = requestAnimationFrame(frame);\n  return () => { cancelAnimationFrame(raf); canvas.remove(); };\n}\n"
+      }
+    },
+    {
+      "id": "copy-confirm",
+      "name": "Copy confirmation",
+      "category": "feedback",
+      "summary": "The copy icon swaps to a check with a quick rotate-in, then swaps back.",
+      "useWhen": "Copy buttons for code, links, invite codes and API keys.",
+      "avoidWhen": "Buttons whose action can fail silently; show an error state instead.",
+      "trigger": "on-event",
+      "duration": "1600ms",
+      "easing": "cubic-bezier(.2,.9,.3,1.3)",
+      "tags": [
+        "copy",
+        "clipboard",
+        "code",
+        "button",
+        "check"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".3",
+        ".9",
+        "1.3)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1649,
+      "code": {
+        "html": "<button class=\"ux-copy-confirm\" type=\"button\" aria-label=\"Copy link\">\n  <svg class=\"ux-copy-confirm-copy\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"8\" y=\"8\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3\"/></svg>\n  <svg class=\"ux-copy-confirm-check\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg>\n  <span class=\"ux-copy-confirm-label\" aria-live=\"polite\"></span>\n</button>\n",
+        "css": ".ux-copy-confirm { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; border: 1px solid #dcd8e2; border-radius: 10px; background: #fff; cursor: pointer; }\n.ux-copy-confirm svg { grid-area: 1 / 1; width: 20px; height: 20px; fill: none; stroke: #3b3847; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 160ms, transform 260ms cubic-bezier(.2,.9,.3,1.3); }\n.ux-copy-confirm-check { stroke: #2ebd85; opacity: 0; transform: scale(.4) rotate(-45deg); }\n.ux-copy-confirm.is-copied .ux-copy-confirm-copy { opacity: 0; transform: scale(.4) rotate(45deg); }\n.ux-copy-confirm.is-copied .ux-copy-confirm-check { opacity: 1; transform: none; }\n.ux-copy-confirm-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n@media (prefers-reduced-motion: reduce) { .ux-copy-confirm svg { transition: opacity 120ms; transform: none !important; } }\n",
+        "js": "// Copies data-copy (or the page URL), shows the check for 1.6s, announces \"Copied\".\nfunction mount(root) {\n  const btn = root.matches('.ux-copy-confirm') ? root : root.querySelector('.ux-copy-confirm');\n  const label = btn.querySelector('.ux-copy-confirm-label');\n  let t;\n  const onClick = async () => {\n    try { await navigator.clipboard.writeText(btn.dataset.copy || location.href); } catch {}\n    btn.classList.add('is-copied'); label.textContent = 'Copied';\n    clearTimeout(t); t = setTimeout(() => { btn.classList.remove('is-copied'); label.textContent = ''; }, 1600);\n  };\n  btn.addEventListener('click', onClick);\n  return () => { clearTimeout(t); btn.removeEventListener('click', onClick); };\n}\n"
       }
     },
     {
@@ -429,6 +676,49 @@
       }
     },
     {
+      "id": "heart-burst",
+      "name": "Heart burst",
+      "category": "feedback",
+      "summary": "Tapping the heart fills it with a springy pop and a ring of sparks bursting outward.",
+      "useWhen": "Likes, favourites, saving something the user cares about.",
+      "avoidWhen": "Destructive or serious actions; anything toggled dozens of times in a row.",
+      "trigger": "on-event",
+      "duration": "600ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "like",
+        "favourite",
+        "heart",
+        "toggle",
+        "social"
+      ],
+      "usage": "A real checkbox underneath, so it is keyboard and screen-reader accessible for free.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "fill",
+        "opacity",
+        "stroke",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1677,
+      "code": {
+        "html": "<label class=\"ux-heart-burst\">\n  <input type=\"checkbox\" checked aria-label=\"Like\" />\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4h2c.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z\"/></svg>\n  <i></i><i></i><i></i><i></i><i></i><i></i>\n</label>\n",
+        "css": ".ux-heart-burst { --ux-dur: 600ms; position: relative; display: inline-grid; place-items: center; width: 56px; height: 56px; cursor: pointer; }\n.ux-heart-burst input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }\n.ux-heart-burst svg { width: 32px; height: 32px; fill: none; stroke: #8a8794; stroke-width: 2; transition: fill 150ms, stroke 150ms; }\n.ux-heart-burst input:checked ~ svg { fill: #ff3d6e; stroke: #ff3d6e; animation: ux-heart-burst-pop var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }\n.ux-heart-burst input:focus-visible ~ svg { outline: 2px solid #ff3d6e; outline-offset: 6px; border-radius: 8px; }\n.ux-heart-burst i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ff3d6e; opacity: 0; }\n.ux-heart-burst i:nth-of-type(1) { --a: 0deg; } .ux-heart-burst i:nth-of-type(2) { --a: 60deg; background: #ffb800; }\n.ux-heart-burst i:nth-of-type(3) { --a: 120deg; } .ux-heart-burst i:nth-of-type(4) { --a: 180deg; background: #7c5cff; }\n.ux-heart-burst i:nth-of-type(5) { --a: 240deg; } .ux-heart-burst i:nth-of-type(6) { --a: 300deg; background: #2ebd85; }\n.ux-heart-burst input:checked ~ i { animation: ux-heart-burst-spark var(--ux-dur) cubic-bezier(.2,.8,.3,1) 80ms; }\n@keyframes ux-heart-burst-pop { 0% { transform: scale(.6); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }\n@keyframes ux-heart-burst-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-26px) scale(.3); } }\n@media (prefers-reduced-motion: reduce) { .ux-heart-burst input:checked ~ svg, .ux-heart-burst input:checked ~ i { animation: none; } }\n"
+      }
+    },
+    {
       "id": "highlighter-wipe",
       "name": "Highlighter wipe",
       "category": "entrance",
@@ -467,6 +757,50 @@
       }
     },
     {
+      "id": "input-valid",
+      "name": "Field valid check",
+      "category": "feedback",
+      "summary": "Once a field is valid, a check slides into its edge and the border turns green.",
+      "useWhen": "Email, username and code fields that can be validated as you type.",
+      "avoidWhen": "Fields validated on every keystroke from the first character; wait until blur or a valid value.",
+      "trigger": "on-event",
+      "duration": "260ms",
+      "easing": "cubic-bezier(.2,.9,.3,1.3)",
+      "tags": [
+        "form",
+        "validation",
+        "input",
+        "success"
+      ],
+      "usage": "Driven by the browser's own :valid state, so no JS. Keep the visible error message for invalid values too.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".3",
+        ".9",
+        "1.3)",
+        "border-color",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1077,
+      "code": {
+        "html": "<label class=\"ux-input-valid\"><span>Email</span><span class=\"ux-input-valid-field\"><input type=\"email\" value=\"sid@uxe.fyi\" required /><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg></span></label>\n",
+        "css": ".ux-input-valid { --ux-dur: 260ms; display: grid; gap: 6px; width: 260px; font: 600 .9rem system-ui, sans-serif; }\n.ux-input-valid-field { position: relative; display: block; }\n.ux-input-valid input { box-sizing: border-box; width: 100%; padding: .7em 2.4em .7em .8em; border: 2px solid #d6d3dc; border-radius: 10px; font: 500 1rem system-ui, sans-serif; outline: none; transition: border-color 200ms; }\n.ux-input-valid input:focus { border-color: #7c5cff; }\n.ux-input-valid input:valid:not(:placeholder-shown) { border-color: #2ebd85; }\n.ux-input-valid svg { position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: #2ebd85; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px) scale(.6); transition: opacity 160ms, transform var(--ux-dur) cubic-bezier(.2,.9,.3,1.3); }\n.ux-input-valid input:valid:not(:placeholder-shown) + svg { opacity: 1; transform: none; }\n@media (prefers-reduced-motion: reduce) { .ux-input-valid svg { transition: opacity 120ms; transform: none; } }\n"
+      }
+    },
+    {
       "id": "ken-burns",
       "name": "Ken Burns photo",
       "category": "entrance",
@@ -502,6 +836,49 @@
       "code": {
         "html": "<div class=\"ux-ken-burns\">\n  <div class=\"ux-ken-burns-img\" role=\"img\" aria-label=\"Sunset over the hills\"></div>\n</div>\n",
         "css": ".ux-ken-burns {\n  --ux-dur: 16000ms;\n  width: 320px;\n  aspect-ratio: 16 / 10;\n  overflow: hidden;\n  border-radius: 16px;\n}\n.ux-ken-burns-img {\n  width: 100%;\n  height: 100%;\n  background: radial-gradient(circle at 70% 35%, #ffd27a 0 9%, transparent 10%),\n              linear-gradient(180deg, #ff9a62 0%, #e2557b 45%, #5b3a7a 46%, #2d2148 100%);\n  background-size: cover;\n  animation: ux-ken-burns var(--ux-dur) ease-in-out infinite alternate;\n}\n@keyframes ux-ken-burns {\n  from { transform: scale(1) translate(0, 0); }\n  to   { transform: scale(1.12) translate(-2%, -1.5%); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-ken-burns-img { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "link-underline",
+      "name": "Drawn link underline",
+      "category": "feedback",
+      "summary": "On hover or focus, the underline draws in from the left and leaves to the right.",
+      "useWhen": "Inline links in navigation and editorial text.",
+      "avoidWhen": "Links in dense body text; keep a permanent underline there for accessibility.",
+      "trigger": "on-event",
+      "duration": "280ms",
+      "easing": "cubic-bezier(.65,0,.35,1)",
+      "tags": [
+        "link",
+        "hover",
+        "underline",
+        "navigation",
+        "text"
+      ],
+      "usage": "Swapping transform-origin between states makes the line enter from the left and exit to the right.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".35",
+        "0",
+        "1)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 783,
+      "code": {
+        "html": "<nav class=\"ux-link-underline\"><a href=\"#\">Work</a><a href=\"#\">Writing</a><a href=\"#\">About</a></nav>\n",
+        "css": ".ux-link-underline { --ux-dur: 280ms; display: flex; gap: 24px; font: 600 1.1rem system-ui, sans-serif; }\n.ux-link-underline a { position: relative; color: #1f1f1f; text-decoration: none; padding-bottom: 2px; }\n.ux-link-underline a::after { content: \"\"; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: #ff3d88; transform: scaleX(0); transform-origin: 100% 50%; transition: transform var(--ux-dur) cubic-bezier(.65,0,.35,1); }\n.ux-link-underline a:hover::after, .ux-link-underline a:focus-visible::after { transform: scaleX(1); transform-origin: 0 50%; }\n.ux-link-underline a:focus-visible { outline: 2px solid #ff3d88; outline-offset: 4px; border-radius: 2px; }\n@media (prefers-reduced-motion: reduce) { .ux-link-underline a::after { transition: none; } }\n"
       }
     },
     {
@@ -586,6 +963,49 @@
       "code": {
         "html": "<span class=\"ux-logo-settle\" role=\"img\" aria-label=\"Loading\">\n  <span class=\"ux-logo-settle-base\"></span>\n  <span class=\"ux-logo-settle-dot\"></span>\n</span>\n",
         "css": ".ux-logo-settle {\n  --ux-dur: 2400ms;\n  position: relative;\n  display: inline-block;\n  width: 56px;\n  height: 56px;\n}\n.ux-logo-settle-base { position: absolute; inset: 8px; border-radius: 14px; background: #16140f; }\n.ux-logo-settle-dot {\n  position: absolute;\n  right: 4px;\n  top: 4px;\n  width: 18px;\n  height: 18px;\n  border-radius: 50%;\n  background: #ff3d88;\n  animation: ux-logo-settle var(--ux-dur) cubic-bezier(.22,.61,.36,1) infinite;\n}\n@keyframes ux-logo-settle {\n  0%   { transform: translate(9px, -4px) scale(.6); opacity: 0; }\n  18%  { transform: none; opacity: 1; }\n  82%  { transform: none; opacity: 1; }\n  100% { transform: translate(9px, -4px) scale(.6); opacity: 0; }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-logo-settle-dot { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "magnetic-button",
+      "name": "Magnetic button",
+      "category": "feedback",
+      "summary": "The button leans toward the cursor as it approaches, then springs back when it leaves.",
+      "useWhen": "One hero call to action on a marketing page.",
+      "avoidWhen": "Forms, dense UIs, and touch devices (it only runs with a fine pointer).",
+      "trigger": "on-event",
+      "duration": "350ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "cta",
+        "hover",
+        "cursor",
+        "marketing",
+        "magnetic"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1539,
+      "code": {
+        "html": "<div class=\"ux-magnetic-button\"><button type=\"button\">Start free trial</button></div>\n",
+        "css": ".ux-magnetic-button { --ux-dur: 350ms; display: inline-block; padding: 30px; }\n.ux-magnetic-button button { padding: 1em 1.8em; border: 0; border-radius: 999px; background: #1f1f1f; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer; transform: translate(var(--x, 0), var(--y, 0)); transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }\n.ux-magnetic-button.is-near button { transition-duration: 120ms; }\n@media (prefers-reduced-motion: reduce) { .ux-magnetic-button button { transform: none; transition: none; } }\n",
+        "js": "// Pulls the button up to 30% of the pointer offset. Skipped for touch and reduced motion.\nfunction mount(root) {\n  const area = root.matches('.ux-magnetic-button') ? root : root.querySelector('.ux-magnetic-button');\n  const btn = area.querySelector('button');\n  if (!matchMedia('(pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  const move = (e) => {\n    const r = btn.getBoundingClientRect();\n    area.classList.add('is-near');\n    btn.style.setProperty('--x', (e.clientX - r.left - r.width / 2) * 0.3 + 'px');\n    btn.style.setProperty('--y', (e.clientY - r.top - r.height / 2) * 0.3 + 'px');\n  };\n  const leave = () => { area.classList.remove('is-near'); btn.style.setProperty('--x', '0px'); btn.style.setProperty('--y', '0px'); };\n  area.addEventListener('pointermove', move); area.addEventListener('pointerleave', leave);\n  return () => { area.removeEventListener('pointermove', move); area.removeEventListener('pointerleave', leave); };\n}\n"
       }
     },
     {
@@ -712,6 +1132,50 @@
       }
     },
     {
+      "id": "password-strength",
+      "name": "Password strength meter",
+      "category": "feedback",
+      "summary": "Four segments fill (via scaleX) and change colour as the password gets stronger.",
+      "useWhen": "Sign-up and change-password forms.",
+      "avoidWhen": "Login forms; strength is irrelevant there.",
+      "trigger": "on-event",
+      "duration": "300ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "password",
+        "form",
+        "security",
+        "meter",
+        "signup"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "background-color",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2390,
+      "code": {
+        "html": "<label class=\"ux-password-strength\"><span>Password</span><input type=\"password\" value=\"hunter2-Purple\" autocomplete=\"new-password\" /><span class=\"ux-password-strength-bar\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i></span><span class=\"ux-password-strength-text\" aria-live=\"polite\"></span></label>\n",
+        "css": ".ux-password-strength { --ux-dur: 300ms; --c: #e5484d; display: grid; gap: 6px; width: 260px; font: 600 .9rem system-ui, sans-serif; }\n.ux-password-strength input { padding: .7em .8em; border: 2px solid #d6d3dc; border-radius: 10px; font: 500 1rem system-ui, sans-serif; }\n.ux-password-strength-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; height: 6px; }\n.ux-password-strength-bar i { border-radius: 3px; background: #e9e6ef; overflow: hidden; position: relative; }\n.ux-password-strength-bar i::after { content: \"\"; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), background-color 200ms; }\n.ux-password-strength[data-score=\"1\"] { --c: #e5484d; } .ux-password-strength[data-score=\"2\"] { --c: #f59e0b; }\n.ux-password-strength[data-score=\"3\"] { --c: #84cc16; } .ux-password-strength[data-score=\"4\"] { --c: #2ebd85; }\n.ux-password-strength[data-score=\"1\"] i:nth-child(-n+1)::after, .ux-password-strength[data-score=\"2\"] i:nth-child(-n+2)::after,\n.ux-password-strength[data-score=\"3\"] i:nth-child(-n+3)::after, .ux-password-strength[data-score=\"4\"] i::after { transform: none; }\n.ux-password-strength i:nth-child(2)::after { transition-delay: 40ms; } .ux-password-strength i:nth-child(3)::after { transition-delay: 80ms; } .ux-password-strength i:nth-child(4)::after { transition-delay: 120ms; }\n.ux-password-strength-text { font-weight: 500; color: #6d6a75; }\n@media (prefers-reduced-motion: reduce) { .ux-password-strength-bar i::after { transition: none; } }\n",
+        "js": "// A simple length + variety score from 0–4. Swap in zxcvbn or your server's rules for real use.\nfunction mount(root) {\n  const el = root.matches('.ux-password-strength') ? root : root.querySelector('.ux-password-strength');\n  const input = el.querySelector('input'), text = el.querySelector('.ux-password-strength-text');\n  const words = ['Too short', 'Weak', 'Fair', 'Good', 'Strong'];\n  const score = (v) => v.length < 6 ? 0 : Math.min(4, (v.length >= 10) + /[a-z]/.test(v) * /[A-Z]/.test(v) + /\\d/.test(v) + /[^\\w]/.test(v));\n  const update = () => { const s = score(input.value); el.dataset.score = s; text.textContent = input.value ? words[s] : ''; };\n  input.addEventListener('input', update); requestAnimationFrame(update);\n  return () => input.removeEventListener('input', update);\n}\n"
+      }
+    },
+    {
       "id": "pop-badge",
       "name": "Badge pop",
       "category": "feedback",
@@ -751,6 +1215,171 @@
       "code": {
         "html": "<button class=\"ux-pop-badge-btn\">Cart <span class=\"ux-pop-badge\" aria-live=\"polite\">3</span></button>\n",
         "css": ".ux-pop-badge-btn {\n  position: relative;\n  font: 600 1rem system-ui, sans-serif;\n  padding: .7em 1.2em;\n  border: 0;\n  border-radius: 999px;\n  background: #1f1f1f;\n  color: #fff;\n}\n.ux-pop-badge {\n  --ux-dur: 360ms;\n  position: absolute;\n  top: -6px;\n  right: -6px;\n  min-width: 22px;\n  height: 22px;\n  padding: 0 6px;\n  border-radius: 999px;\n  background: #ff3d88;\n  color: #fff;\n  font: 700 .75rem/22px system-ui, sans-serif;\n  animation: ux-pop-badge var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both;\n}\n@keyframes ux-pop-badge {\n  0%   { opacity: 0; transform: scale(0); }\n  100% { opacity: 1; transform: scale(1); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-pop-badge { animation: none; }\n}\n"
+      }
+    },
+    {
+      "id": "radio-pop",
+      "name": "Radio pop",
+      "category": "feedback",
+      "summary": "The selected dot springs in from nothing; the previous one shrinks away.",
+      "useWhen": "Single-choice lists: plans, shipping options, answers.",
+      "avoidWhen": "More than about 7 options; use a select or a list.",
+      "trigger": "on-event",
+      "duration": "300ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "radio",
+        "form",
+        "choice",
+        "select"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".64",
+        "1)",
+        "1.56",
+        "border-color",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1059,
+      "code": {
+        "html": "<fieldset class=\"ux-radio-pop\"><legend>Plan</legend>\n  <label><input type=\"radio\" name=\"plan\" />Free</label>\n  <label><input type=\"radio\" name=\"plan\" checked />Pro</label>\n  <label><input type=\"radio\" name=\"plan\" />Team</label>\n</fieldset>\n",
+        "css": ".ux-radio-pop { --ux-dur: 300ms; display: grid; gap: 10px; border: 0; padding: 0; margin: 0; font: 500 1rem system-ui, sans-serif; }\n.ux-radio-pop legend { font-weight: 700; margin-bottom: 4px; }\n.ux-radio-pop label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }\n.ux-radio-pop input { appearance: none; position: relative; margin: 0; width: 22px; height: 22px; border: 2px solid #b9b5c2; border-radius: 50%; cursor: pointer; transition: border-color 150ms; }\n.ux-radio-pop input::after { content: \"\"; position: absolute; inset: 3px; border-radius: 50%; background: #7c5cff; transform: scale(0); transition: transform 160ms ease-in; }\n.ux-radio-pop input:checked { border-color: #7c5cff; }\n.ux-radio-pop input:checked::after { transform: scale(1); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }\n.ux-radio-pop input:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ux-radio-pop input::after, .ux-radio-pop input:checked::after { transition: none; } }\n"
+      }
+    },
+    {
+      "id": "row-dismiss",
+      "name": "Swipe-away dismiss",
+      "category": "feedback",
+      "summary": "A dismissed row slides off and fades; the rows below glide up into its place.",
+      "useWhen": "Clearing notifications, archiving inbox rows, removing list items.",
+      "avoidWhen": "Deleting something irreversible without undo; pair with the undo toast.",
+      "trigger": "on-event",
+      "duration": "360ms",
+      "easing": "cubic-bezier(.4,0,.2,1)",
+      "tags": [
+        "list",
+        "dismiss",
+        "swipe",
+        "delete",
+        "notification"
+      ],
+      "usage": "The rows below never animate height: they jump into place and are translated back, then animate to zero (the FLIP technique).",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1931,
+      "code": {
+        "html": "<ul class=\"ux-row-dismiss\">\n  <li>New comment on your post <button type=\"button\" aria-label=\"Dismiss\">✕</button></li>\n  <li>Your export is ready <button type=\"button\" aria-label=\"Dismiss\">✕</button></li>\n  <li>3 people joined your team <button type=\"button\" aria-label=\"Dismiss\">✕</button></li>\n</ul>\n",
+        "css": ".ux-row-dismiss { --ux-dur: 360ms; display: grid; gap: 8px; width: 280px; margin: 0; padding: 0; list-style: none; font: 500 .95rem system-ui, sans-serif; }\n.ux-row-dismiss li { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }\n.ux-row-dismiss button { border: 0; background: none; color: #8a8794; cursor: pointer; font-size: .9rem; }\n.ux-row-dismiss li.is-leaving { animation: ux-row-dismiss-out var(--ux-dur) cubic-bezier(.4,0,.2,1) forwards; }\n.ux-row-dismiss li.is-shifting { animation: ux-row-dismiss-up 280ms cubic-bezier(.2,.8,.2,1); }\n@keyframes ux-row-dismiss-out { to { transform: translateX(110%); opacity: 0; } }\n@keyframes ux-row-dismiss-up { from { transform: translateY(var(--dy)); } }\n@media (prefers-reduced-motion: reduce) { .ux-row-dismiss li.is-leaving { animation-duration: 1ms; } .ux-row-dismiss li.is-shifting { animation: none; } }\n",
+        "js": "// Slides the row out, removes it, then FLIP-animates the rows below into place (transform only).\nfunction mount(root) {\n  const list = root.matches('.ux-row-dismiss') ? root : root.querySelector('.ux-row-dismiss');\n  const onClick = (e) => {\n    const li = e.target.closest('button') && e.target.closest('li');\n    if (!li) return;\n    const below = [...list.children].filter((x) => x.compareDocumentPosition(li) & Node.DOCUMENT_POSITION_PRECEDING);\n    const before = below.map((x) => x.getBoundingClientRect().top);\n    li.classList.add('is-leaving');\n    li.addEventListener('animationend', () => {\n      li.remove();\n      below.forEach((x, i) => { x.style.setProperty('--dy', before[i] - x.getBoundingClientRect().top + 'px'); x.classList.remove('is-shifting'); void x.offsetWidth; x.classList.add('is-shifting'); });\n    }, { once: true });\n  };\n  list.addEventListener('click', onClick);\n  return () => list.removeEventListener('click', onClick);\n}\n"
+      }
+    },
+    {
+      "id": "save-indicator",
+      "name": "Autosave indicator",
+      "category": "feedback",
+      "summary": "\"Saving…\" with a gentle pulse becomes \"Saved\" with a check, then quietly fades.",
+      "useWhen": "Editors and forms that save automatically.",
+      "avoidWhen": "Manual save buttons; give the button itself the feedback instead.",
+      "trigger": "loop",
+      "duration": "2400ms",
+      "easing": "ease-out",
+      "tags": [
+        "autosave",
+        "saved",
+        "status",
+        "editor"
+      ],
+      "usage": "The demo loops. In an app, toggle classes per state instead: show 'Saving…' while the request is in flight, then 'Saved' for ~2s.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 796,
+      "code": {
+        "html": "<span class=\"ux-save-indicator\" role=\"status\"><span class=\"ux-save-indicator-saving\">Saving…</span><span class=\"ux-save-indicator-saved\">✓ Saved</span></span>\n",
+        "css": ".ux-save-indicator { --ux-dur: 2400ms; display: inline-grid; font: 500 .9rem system-ui, sans-serif; color: #6d6a75; }\n.ux-save-indicator > span { grid-area: 1 / 1; }\n.ux-save-indicator-saving { animation: ux-save-indicator-out var(--ux-dur) ease-out infinite; }\n.ux-save-indicator-saved { color: #2a9d6f; opacity: 0; animation: ux-save-indicator-in var(--ux-dur) ease-out infinite; }\n@keyframes ux-save-indicator-out { 0%, 30% { opacity: 1; } 10%, 20% { opacity: .45; } 36%, 100% { opacity: 0; } }\n@keyframes ux-save-indicator-in { 0%, 34% { opacity: 0; transform: translateY(4px); } 42%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-save-indicator-saving { display: none; } .ux-save-indicator-saved { animation: none; opacity: 1; } }\n"
+      }
+    },
+    {
+      "id": "send-fly",
+      "name": "Send fly-away",
+      "category": "feedback",
+      "summary": "The paper plane tilts back, then flies off up and to the right as the message sends.",
+      "useWhen": "Send buttons in chat, email and feedback forms.",
+      "avoidWhen": "Sends that may fail validation; only fly once the send is accepted.",
+      "trigger": "on-event",
+      "duration": "650ms",
+      "easing": "cubic-bezier(.6,-0.3,.7,0)",
+      "tags": [
+        "send",
+        "chat",
+        "message",
+        "button",
+        "plane"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1289,
+      "code": {
+        "html": "<button class=\"ux-send-fly is-sent\" type=\"button\" aria-label=\"Send\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 11.5L21 3l-6.5 18-3.2-7.3z\"/><path d=\"M11.3 13.7L21 3\"/></svg></button>\n",
+        "css": ".ux-send-fly { --ux-dur: 650ms; position: relative; display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 0; border-radius: 50%; background: #3d2fbf; cursor: pointer; }\n.ux-send-fly svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }\n.ux-send-fly.is-sent svg { animation: ux-send-fly var(--ux-dur) cubic-bezier(.6,-0.3,.7,0) both, ux-send-fly-back 360ms cubic-bezier(.2,.8,.2,1) var(--ux-dur) both; }\n@keyframes ux-send-fly { 0% { transform: none; } 25% { transform: translate(-3px, 3px) rotate(-8deg); } 100% { transform: translate(40px, -40px) rotate(12deg); opacity: 0; } }\n@keyframes ux-send-fly-back { from { transform: translate(-30px, 30px); opacity: 0; } to { transform: none; opacity: 1; } }\n@media (prefers-reduced-motion: reduce) { .ux-send-fly.is-sent svg { animation: none; } }\n",
+        "js": "// Re-plays the flight on each click. Call only after the message is accepted.\nfunction mount(root) {\n  const btn = root.matches('.ux-send-fly') ? root : root.querySelector('.ux-send-fly');\n  const onClick = () => { btn.classList.remove('is-sent'); requestAnimationFrame(() => btn.classList.add('is-sent')); };\n  btn.addEventListener('click', onClick);\n  return () => btn.removeEventListener('click', onClick);\n}\n"
       }
     },
     {
@@ -1002,6 +1631,92 @@
       }
     },
     {
+      "id": "star-rating",
+      "name": "Star rating fill",
+      "category": "feedback",
+      "summary": "Picking a star fills every star up to it in a quick left-to-right wave.",
+      "useWhen": "Reviews, feedback prompts, rating a session.",
+      "avoidWhen": "Anywhere a rating is shown read-only; keep those static.",
+      "trigger": "on-event",
+      "duration": "360ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "rating",
+        "stars",
+        "review",
+        "feedback",
+        "form"
+      ],
+      "usage": "Stars are listed 5→1 in the DOM and reversed visually, so the CSS sibling selector can fill 'this one and everything before it'.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "color",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1360,
+      "code": {
+        "html": "<fieldset class=\"ux-star-rating\"><legend>Rate it</legend>\n  <input type=\"radio\" name=\"r\" id=\"s5\" value=\"5\" /><label for=\"s5\" title=\"5 stars\">★</label>\n  <input type=\"radio\" name=\"r\" id=\"s4\" value=\"4\" checked /><label for=\"s4\" title=\"4 stars\">★</label>\n  <input type=\"radio\" name=\"r\" id=\"s3\" value=\"3\" /><label for=\"s3\" title=\"3 stars\">★</label>\n  <input type=\"radio\" name=\"r\" id=\"s2\" value=\"2\" /><label for=\"s2\" title=\"2 stars\">★</label>\n  <input type=\"radio\" name=\"r\" id=\"s1\" value=\"1\" /><label for=\"s1\" title=\"1 star\">★</label>\n</fieldset>\n",
+        "css": ".ux-star-rating { --ux-dur: 360ms; display: inline-flex; flex-direction: row-reverse; justify-content: flex-end; gap: 4px; border: 0; padding: 0; margin: 0; }\n.ux-star-rating legend { width: 100%; font: 700 1rem system-ui, sans-serif; margin-bottom: 4px; }\n.ux-star-rating input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.ux-star-rating label { font-size: 2rem; line-height: 1; color: #d6d3dc; cursor: pointer; transition: color 120ms; }\n.ux-star-rating input:checked ~ label, .ux-star-rating label:hover, .ux-star-rating label:hover ~ label { color: #ffb800; }\n.ux-star-rating input:checked ~ label { animation: ux-star-rating var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both; }\n.ux-star-rating input:checked ~ label:nth-of-type(2) { animation-delay: 40ms; } .ux-star-rating input:checked ~ label:nth-of-type(3) { animation-delay: 80ms; }\n.ux-star-rating input:checked ~ label:nth-of-type(4) { animation-delay: 120ms; } .ux-star-rating input:checked ~ label:nth-of-type(5) { animation-delay: 160ms; }\n.ux-star-rating input:focus-visible + label { outline: 2px solid #ffb800; outline-offset: 2px; border-radius: 4px; }\n@keyframes ux-star-rating { 0% { transform: scale(.7); } 60% { transform: scale(1.2); } 100% { transform: scale(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-star-rating input:checked ~ label { animation: none; } }\n"
+      }
+    },
+    {
+      "id": "submit-morph",
+      "name": "Submit button morph",
+      "category": "feedback",
+      "summary": "The button label gives way to a spinner while sending, then a check on success.",
+      "useWhen": "Form submits and payments where the request takes a moment.",
+      "avoidWhen": "Instant actions; a spinner that flashes for 50ms looks like a glitch.",
+      "trigger": "on-event",
+      "duration": "2200ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "submit",
+        "loading",
+        "button",
+        "form",
+        "success"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "background-color",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2311,
+      "code": {
+        "html": "<button class=\"ux-submit-morph\" type=\"button\"><span class=\"ux-submit-morph-label\">Send invite</span><span class=\"ux-submit-morph-spin\" aria-hidden=\"true\"></span><span class=\"ux-submit-morph-done\" aria-hidden=\"true\">✓</span><span class=\"ux-submit-morph-sr\" aria-live=\"polite\"></span></button>\n",
+        "css": ".ux-submit-morph { position: relative; display: inline-grid; place-items: center; min-width: 150px; padding: .85em 1.4em; border: 0; border-radius: 12px; background: #1f1f1f; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer; transition: background-color 200ms; }\n.ux-submit-morph > span { grid-area: 1 / 1; transition: opacity 180ms, transform 260ms cubic-bezier(.2,.8,.2,1); }\n.ux-submit-morph-spin { width: 18px; height: 18px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; opacity: 0; transform: scale(.5); }\n.ux-submit-morph-done { font-size: 1.2rem; opacity: 0; transform: scale(.5); }\n.ux-submit-morph-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n.ux-submit-morph.is-busy .ux-submit-morph-label, .ux-submit-morph.is-done .ux-submit-morph-label { opacity: 0; transform: translateY(-6px); }\n.ux-submit-morph.is-busy .ux-submit-morph-spin { opacity: 1; transform: none; animation: ux-submit-morph-spin 700ms linear infinite; }\n.ux-submit-morph.is-done { background: #2a9d6f; }\n.ux-submit-morph.is-done .ux-submit-morph-done { opacity: 1; transform: none; }\n@keyframes ux-submit-morph-spin { to { transform: rotate(360deg); } }\n@media (prefers-reduced-motion: reduce) { .ux-submit-morph > span { transition: opacity 120ms; transform: none !important; } .ux-submit-morph.is-busy .ux-submit-morph-spin { animation-duration: 2s; } }\n",
+        "js": "// Demo: click → busy for 1.2s → done for 1.5s → idle. Swap the timer for your real request.\nfunction mount(root, { work = () => new Promise((r) => setTimeout(r, 1200)) } = {}) {\n  const btn = root.matches('.ux-submit-morph') ? root : root.querySelector('.ux-submit-morph');\n  const sr = btn.querySelector('.ux-submit-morph-sr');\n  let t;\n  const onClick = async () => {\n    if (btn.classList.contains('is-busy')) return;\n    btn.classList.add('is-busy'); btn.setAttribute('aria-busy', 'true'); sr.textContent = 'Sending';\n    await work();\n    btn.classList.replace('is-busy', 'is-done'); btn.removeAttribute('aria-busy'); sr.textContent = 'Sent';\n    t = setTimeout(() => { btn.classList.remove('is-done'); sr.textContent = ''; }, 1500);\n  };\n  btn.addEventListener('click', onClick);\n  return () => { clearTimeout(t); btn.removeEventListener('click', onClick); };\n}\n"
+      }
+    },
+    {
       "id": "success-check",
       "name": "Success check sequence",
       "category": "feedback",
@@ -1122,6 +1837,60 @@
       }
     },
     {
+      "id": "toggle-spring",
+      "name": "Spring toggle switch",
+      "category": "feedback",
+      "summary": "A switch whose thumb travels on a spring curve and stretches slightly mid-flight.",
+      "useWhen": "Settings and preferences that apply immediately.",
+      "avoidWhen": "Choices that need a Save button; use a checkbox there.",
+      "trigger": "on-event",
+      "duration": "420ms",
+      "easing": "linear() spring",
+      "tags": [
+        "switch",
+        "toggle",
+        "settings",
+        "spring",
+        "form"
+      ],
+      "usage": "Uses a native checkbox with role=\"switch\". The spring is a sampled linear() curve, no JS.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "0.157",
+        "0.48",
+        "0.799",
+        "0.975",
+        "0.977",
+        "0.99",
+        "1)",
+        "1.023",
+        "1.027",
+        "1.072",
+        "1.127",
+        "1.141",
+        "1.161",
+        "background-color",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1318,
+      "code": {
+        "html": "<label class=\"ux-toggle-spring\"><input type=\"checkbox\" role=\"switch\" checked /><span class=\"ux-toggle-spring-track\"><span class=\"ux-toggle-spring-thumb\"></span></span>Dark mode</label>\n",
+        "css": ".ux-toggle-spring { --ux-dur: 420ms; display: inline-flex; align-items: center; gap: 12px; font: 500 1rem system-ui, sans-serif; cursor: pointer; }\n.ux-toggle-spring input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.ux-toggle-spring-track { position: relative; width: 52px; height: 32px; border-radius: 999px; background: #d6d3dc; transition: background-color 200ms; }\n.ux-toggle-spring-thumb { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);\n  transition: transform var(--ux-dur) linear(0, 0.157, 0.48, 0.799, 1.027, 1.141, 1.161, 1.127, 1.072, 1.023, 0.99, 0.975, 0.977, 0.99, 1); }\n.ux-toggle-spring input:checked + .ux-toggle-spring-track { background: #2ebd85; }\n.ux-toggle-spring input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(20px); }\n.ux-toggle-spring:active .ux-toggle-spring-thumb { transform: scaleX(1.15); }\n.ux-toggle-spring:active input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(16px) scaleX(1.15); }\n.ux-toggle-spring input:focus-visible + .ux-toggle-spring-track { outline: 2px solid #2ebd85; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ux-toggle-spring-thumb { transition: none; } }\n"
+      }
+    },
+    {
       "id": "typing-dots",
       "name": "Typing dots",
       "category": "loading",
@@ -1205,6 +1974,47 @@
         "html": "<div class=\"ux-undo-toast-drain\" role=\"status\">\n  <span>Message archived</span>\n  <button type=\"button\">Undo</button>\n  <i class=\"ux-undo-toast-drain-bar\" aria-hidden=\"true\"></i>\n</div>\n",
         "css": ".ux-undo-toast-drain {\n  --ux-dur: 5000ms;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 18px;\n  overflow: hidden;\n  padding: 12px 14px 14px 18px;\n  border-radius: 12px;\n  background: #1c1c1f;\n  color: #f2f2f2;\n  font: 500 .95rem system-ui, sans-serif;\n  animation: ux-undo-toast-drain-in 280ms cubic-bezier(.22,.61,.36,1) both;\n}\n.ux-undo-toast-drain button { border: 0; background: none; color: #ff6fa6; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }\n.ux-undo-toast-drain-bar {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 3px;\n  background: #ff3d88;\n  transform-origin: 0 50%;\n  animation: ux-undo-toast-drain-bar var(--ux-dur) linear forwards;\n}\n.ux-undo-toast-drain:hover .ux-undo-toast-drain-bar,\n.ux-undo-toast-drain:focus-within .ux-undo-toast-drain-bar { animation-play-state: paused; }\n@keyframes ux-undo-toast-drain-in { from { opacity: 0; transform: translateY(8px); } }\n@keyframes ux-undo-toast-drain-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-undo-toast-drain { animation: none; }\n}\n",
         "js": "// Commit the action when the bar finishes; cancel it on Undo.\nfunction mount(root, { onCommit = () => {}, onUndo = () => {} } = {}) {\n  const toast = root.querySelector('.ux-undo-toast-drain');\n  const bar = toast.querySelector('.ux-undo-toast-drain-bar');\n  const done = () => { onCommit(); toast.remove(); };\n  const undo = () => { bar.removeEventListener('animationend', done); onUndo(); toast.remove(); };\n  bar.addEventListener('animationend', done);\n  toast.querySelector('button').addEventListener('click', undo);\n  return () => bar.removeEventListener('animationend', done);\n}\n"
+      }
+    },
+    {
+      "id": "vote-roll",
+      "name": "Vote count roll",
+      "category": "feedback",
+      "summary": "Upvoting rolls the number up like an odometer instead of just swapping it.",
+      "useWhen": "Upvotes, likes counts, reaction counters.",
+      "avoidWhen": "Numbers that change more than once a second.",
+      "trigger": "on-event",
+      "duration": "320ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "counter",
+        "vote",
+        "upvote",
+        "number",
+        "odometer"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "color",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2423,
+      "code": {
+        "html": "<div class=\"ux-vote-roll\"><button type=\"button\" aria-label=\"Upvote\">▲</button><span class=\"ux-vote-roll-num\" aria-live=\"polite\"><span>128</span></span></div>\n",
+        "css": ".ux-vote-roll { --ux-dur: 320ms; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #f1eff6; font: 700 1.1rem system-ui, sans-serif; }\n.ux-vote-roll button { border: 0; background: none; color: #6d6a75; font-size: 1rem; cursor: pointer; transition: color 150ms; }\n.ux-vote-roll.is-voted button { color: #ff6a2b; }\n.ux-vote-roll-num { display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; font-variant-numeric: tabular-nums; }\n.ux-vote-roll-num > span { grid-area: 1 / 1; }\n.ux-vote-roll-num .ux-vote-roll-in { animation: ux-vote-roll-in var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }\n.ux-vote-roll-num .ux-vote-roll-out { animation: ux-vote-roll-out var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }\n.ux-vote-roll-num.is-down .ux-vote-roll-in { animation-name: ux-vote-roll-in-down; } .ux-vote-roll-num.is-down .ux-vote-roll-out { animation-name: ux-vote-roll-out-down; }\n@keyframes ux-vote-roll-in { from { transform: translateY(100%); } } @keyframes ux-vote-roll-out { to { transform: translateY(-100%); } }\n@keyframes ux-vote-roll-in-down { from { transform: translateY(-100%); } } @keyframes ux-vote-roll-out-down { to { transform: translateY(100%); } }\n@media (prefers-reduced-motion: reduce) { .ux-vote-roll-num .ux-vote-roll-in, .ux-vote-roll-num .ux-vote-roll-out { animation: none; } .ux-vote-roll-out { display: none; } }\n",
+        "js": "// Toggles the vote and rolls the number up (or down when un-voting).\nfunction mount(root) {\n  const el = root.matches('.ux-vote-roll') ? root : root.querySelector('.ux-vote-roll');\n  const btn = el.querySelector('button'), num = el.querySelector('.ux-vote-roll-num');\n  const set = (next, down) => {\n    const old = num.lastElementChild, neu = document.createElement('span');\n    neu.textContent = next; neu.className = 'ux-vote-roll-in';\n    num.classList.toggle('is-down', down);\n    old.className = 'ux-vote-roll-out';\n    num.appendChild(neu);\n    old.addEventListener('animationend', () => old.remove(), { once: true });\n    if (matchMedia('(prefers-reduced-motion: reduce)').matches) old.remove();\n  };\n  const onClick = () => {\n    const voted = el.classList.toggle('is-voted');\n    btn.setAttribute('aria-pressed', voted);\n    set(Number(num.lastElementChild.textContent) + (voted ? 1 : -1), !voted);\n  };\n  btn.addEventListener('click', onClick);\n  return () => btn.removeEventListener('click', onClick);\n}\n"
       }
     }
   ]

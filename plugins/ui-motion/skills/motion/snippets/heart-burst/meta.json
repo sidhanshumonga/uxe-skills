@@ -1,0 +1,27 @@
+{
+  "id": "heart-burst",
+  "name": "Heart burst",
+  "category": "feedback",
+  "summary": "Tapping the heart fills it with a springy pop and a ring of sparks bursting outward.",
+  "useWhen": "Likes, favourites, saving something the user cares about.",
+  "avoidWhen": "Destructive or serious actions; anything toggled dozens of times in a row.",
+  "trigger": "on-event",
+  "duration": "600ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "like",
+    "favourite",
+    "heart",
+    "toggle",
+    "social"
+  ],
+  "usage": "A real checkbox underneath, so it is keyboard and screen-reader accessible for free.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

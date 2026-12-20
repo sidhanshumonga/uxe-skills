@@ -1,0 +1,27 @@
+{
+  "id": "link-underline",
+  "name": "Drawn link underline",
+  "category": "feedback",
+  "summary": "On hover or focus, the underline draws in from the left and leaves to the right.",
+  "useWhen": "Inline links in navigation and editorial text.",
+  "avoidWhen": "Links in dense body text; keep a permanent underline there for accessibility.",
+  "trigger": "on-event",
+  "duration": "280ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "link",
+    "hover",
+    "underline",
+    "navigation",
+    "text"
+  ],
+  "usage": "Swapping transform-origin between states makes the line enter from the left and exit to the right.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

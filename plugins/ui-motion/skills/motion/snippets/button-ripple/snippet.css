@@ -1,0 +1,4 @@
+.ux-button-ripple { --ux-dur: 550ms; position: relative; overflow: hidden; isolation: isolate; padding: .85em 1.6em; border: 0; border-radius: 12px; background: #3d2fbf; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer; }
+.ux-button-ripple-wave { position: absolute; z-index: -1; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: rgba(255,255,255,.35); pointer-events: none; animation: ux-button-ripple var(--ux-dur) cubic-bezier(.2,.6,.3,1) forwards; }
+@keyframes ux-button-ripple { from { opacity: 1; transform: scale(0); } to { opacity: 0; transform: scale(var(--s, 20)); } }
+@media (prefers-reduced-motion: reduce) { .ux-button-ripple-wave { animation-duration: 1ms; } }

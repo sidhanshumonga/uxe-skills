@@ -1,0 +1,26 @@
+{
+  "id": "checkbox-draw",
+  "name": "Checkbox draw",
+  "category": "feedback",
+  "summary": "The box fills and the check mark draws itself in a single stroke.",
+  "useWhen": "To-do items, consent boxes, multi-select lists.",
+  "avoidWhen": "Dense tables with hundreds of checkboxes toggled at once (select all).",
+  "trigger": "on-event",
+  "duration": "320ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "checkbox",
+    "todo",
+    "form",
+    "check",
+    "svg"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

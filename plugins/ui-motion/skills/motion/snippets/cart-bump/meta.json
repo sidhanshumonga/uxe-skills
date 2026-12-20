@@ -1,0 +1,26 @@
+{
+  "id": "cart-bump",
+  "name": "Cart bump",
+  "category": "feedback",
+  "summary": "The cart icon bounces and its badge ticks up when something is added.",
+  "useWhen": "Add-to-cart, add-to-bag, adding items to any collection in the header.",
+  "avoidWhen": "When the user can see the cart contents change anyway.",
+  "trigger": "on-event",
+  "duration": "500ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "cart",
+    "ecommerce",
+    "shop",
+    "badge",
+    "header"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

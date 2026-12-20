@@ -1,0 +1,27 @@
+{
+  "id": "toggle-spring",
+  "name": "Spring toggle switch",
+  "category": "feedback",
+  "summary": "A switch whose thumb travels on a spring curve and stretches slightly mid-flight.",
+  "useWhen": "Settings and preferences that apply immediately.",
+  "avoidWhen": "Choices that need a Save button; use a checkbox there.",
+  "trigger": "on-event",
+  "duration": "420ms",
+  "easing": "linear() spring",
+  "tags": [
+    "switch",
+    "toggle",
+    "settings",
+    "spring",
+    "form"
+  ],
+  "usage": "Uses a native checkbox with role=\"switch\". The spring is a sampled linear() curve, no JS.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

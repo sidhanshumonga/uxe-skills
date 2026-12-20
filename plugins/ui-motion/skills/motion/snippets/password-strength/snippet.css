@@ -1,0 +1,12 @@
+.ux-password-strength { --ux-dur: 300ms; --c: #e5484d; display: grid; gap: 6px; width: 260px; font: 600 .9rem system-ui, sans-serif; }
+.ux-password-strength input { padding: .7em .8em; border: 2px solid #d6d3dc; border-radius: 10px; font: 500 1rem system-ui, sans-serif; }
+.ux-password-strength-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; height: 6px; }
+.ux-password-strength-bar i { border-radius: 3px; background: #e9e6ef; overflow: hidden; position: relative; }
+.ux-password-strength-bar i::after { content: ""; position: absolute; inset: 0; background: var(--c); transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), background-color 200ms; }
+.ux-password-strength[data-score="1"] { --c: #e5484d; } .ux-password-strength[data-score="2"] { --c: #f59e0b; }
+.ux-password-strength[data-score="3"] { --c: #84cc16; } .ux-password-strength[data-score="4"] { --c: #2ebd85; }
+.ux-password-strength[data-score="1"] i:nth-child(-n+1)::after, .ux-password-strength[data-score="2"] i:nth-child(-n+2)::after,
+.ux-password-strength[data-score="3"] i:nth-child(-n+3)::after, .ux-password-strength[data-score="4"] i::after { transform: none; }
+.ux-password-strength i:nth-child(2)::after { transition-delay: 40ms; } .ux-password-strength i:nth-child(3)::after { transition-delay: 80ms; } .ux-password-strength i:nth-child(4)::after { transition-delay: 120ms; }
+.ux-password-strength-text { font-weight: 500; color: #6d6a75; }
+@media (prefers-reduced-motion: reduce) { .ux-password-strength-bar i::after { transition: none; } }

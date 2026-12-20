@@ -1,0 +1,26 @@
+{
+  "id": "save-indicator",
+  "name": "Autosave indicator",
+  "category": "feedback",
+  "summary": "\"Saving…\" with a gentle pulse becomes \"Saved\" with a check, then quietly fades.",
+  "useWhen": "Editors and forms that save automatically.",
+  "avoidWhen": "Manual save buttons; give the button itself the feedback instead.",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "ease-out",
+  "tags": [
+    "autosave",
+    "saved",
+    "status",
+    "editor"
+  ],
+  "usage": "The demo loops. In an app, toggle classes per state instead: show 'Saving…' while the request is in flight, then 'Saved' for ~2s.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,8 @@
+.ux-input-valid { --ux-dur: 260ms; display: grid; gap: 6px; width: 260px; font: 600 .9rem system-ui, sans-serif; }
+.ux-input-valid-field { position: relative; display: block; }
+.ux-input-valid input { box-sizing: border-box; width: 100%; padding: .7em 2.4em .7em .8em; border: 2px solid #d6d3dc; border-radius: 10px; font: 500 1rem system-ui, sans-serif; outline: none; transition: border-color 200ms; }
+.ux-input-valid input:focus { border-color: #7c5cff; }
+.ux-input-valid input:valid:not(:placeholder-shown) { border-color: #2ebd85; }
+.ux-input-valid svg { position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: #2ebd85; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px) scale(.6); transition: opacity 160ms, transform var(--ux-dur) cubic-bezier(.2,.9,.3,1.3); }
+.ux-input-valid input:valid:not(:placeholder-shown) + svg { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .ux-input-valid svg { transition: opacity 120ms; transform: none; } }

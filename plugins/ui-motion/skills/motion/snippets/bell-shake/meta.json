@@ -1,0 +1,26 @@
+{
+  "id": "bell-shake",
+  "name": "Notification bell ring",
+  "category": "feedback",
+  "summary": "The bell swings on its hinge with damping, the way a real bell settles.",
+  "useWhen": "A new notification arriving while the user is on the page.",
+  "avoidWhen": "Repeating every few seconds; ring once per new notification.",
+  "trigger": "on-event",
+  "duration": "800ms",
+  "easing": "ease-out",
+  "tags": [
+    "notification",
+    "bell",
+    "alert",
+    "header"
+  ],
+  "usage": "Each swing is smaller than the last (16° → 3°), which reads as a physical bell rather than a shake.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

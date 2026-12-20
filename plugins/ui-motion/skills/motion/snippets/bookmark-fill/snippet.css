@@ -1,0 +1,10 @@
+.ux-bookmark-fill { --ux-dur: 420ms; position: relative; display: inline-grid; place-items: center; width: 48px; height: 48px; cursor: pointer; }
+.ux-bookmark-fill input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; }
+.ux-bookmark-fill svg { width: 30px; height: 30px; overflow: visible; }
+.ux-bookmark-fill-outline { fill: none; stroke: #3b3847; stroke-width: 2; stroke-linejoin: round; }
+.ux-bookmark-fill-liquid { fill: #7c5cff; transform: translateY(100%); transform-box: fill-box; transition: transform 200ms ease-in; }
+.ux-bookmark-fill input:checked + svg .ux-bookmark-fill-liquid { transform: none; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-bookmark-fill input:checked + svg { animation: ux-bookmark-fill 360ms ease-out var(--ux-dur); }
+.ux-bookmark-fill input:focus-visible + svg { outline: 2px solid #7c5cff; outline-offset: 6px; border-radius: 6px; }
+@keyframes ux-bookmark-fill { 40% { transform: translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) { .ux-bookmark-fill-liquid, .ux-bookmark-fill input:checked + svg .ux-bookmark-fill-liquid { transition: none; } .ux-bookmark-fill input:checked + svg { animation: none; } }
