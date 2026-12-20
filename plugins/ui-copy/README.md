@@ -14,5 +14,5 @@ The words in an interface are part of the interaction. AI-written UIs default to
 - `/ui-copy:audit-copy [path]` reviews the copy in a codebase and proposes rewrites.
 
 ```bash
-node plugins/ui-copy/skills/microcopy/scripts/lint-copy.mjs src/
+node plugins/ui-copy/skills/microcopy/scripts/lint-copy.js src/
 ```

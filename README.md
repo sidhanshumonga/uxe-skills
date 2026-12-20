@@ -189,23 +189,23 @@ Springs are sampled into CSS `linear()` curves, so a sheet gets real spring phys
 
 | Plugin | What it gives your agent | Command and checker |
 |---|---|---|
-| `ui-states` | Rules for loading, empty, error, partial and refreshing states: when to show nothing, a skeleton or progress; empty states with a next step; errors that keep the user's work | `/ui-states:audit-states`, `scan-states.mjs` |
-| `ui-optimistic` | When to update before the server answers, honest rollback, undo instead of "Are you sure?", truthful autosave; patterns for React 19, TanStack Query, SWR and plain JS | `scan-optimistic.mjs` |
-| `ui-forms` | Labels, input types, autofill, mobile keyboards, validation on blur, errors that say how to fix it, focus on the first error, submit states | `/ui-forms:audit-forms`, `lint-forms.mjs` + lint hook |
-| `ui-a11y` | Real controls, names for icon buttons, visible focus, focus management for dialogs, menus and routes, keyboard support, targets, live regions | `/ui-a11y:audit-a11y`, `lint-a11y.mjs` + lint hook |
-| `ui-copy` | Interface copy: buttons that name results, errors and empty states with a next step, confirmations, consistent terms and casing | `/ui-copy:audit-copy`, `lint-copy.mjs` |
+| `ui-states` | Rules for loading, empty, error, partial and refreshing states: when to show nothing, a skeleton or progress; empty states with a next step; errors that keep the user's work | `/ui-states:audit-states`, `scan-states.js` |
+| `ui-optimistic` | When to update before the server answers, honest rollback, undo instead of "Are you sure?", truthful autosave; patterns for React 19, TanStack Query, SWR and plain JS | `scan-optimistic.js` |
+| `ui-forms` | Labels, input types, autofill, mobile keyboards, validation on blur, errors that say how to fix it, focus on the first error, submit states | `/ui-forms:audit-forms`, `lint-forms.js` + lint hook |
+| `ui-a11y` | Real controls, names for icon buttons, visible focus, focus management for dialogs, menus and routes, keyboard support, targets, live regions | `/ui-a11y:audit-a11y`, `lint-a11y.js` + lint hook |
+| `ui-copy` | Interface copy: buttons that name results, errors and empty states with a next step, confirmations, consistent terms and casing | `/ui-copy:audit-copy`, `lint-copy.js` |
 | `ui-haptics` | When haptics and sound earn their place, with the APIs for web, SwiftUI, UIKit, Android and React Native | — |
-| `ui-feel` | One audit across everything: a headless-Chrome pass (focus visibility while tabbing, names, targets, overflow, CLS, blocking time, reduced motion) plus a code review per dimension, as one scorecard | `/ui-feel:feel-audit <url>`, `feel-check.mjs` |
+| `ui-feel` | One audit across everything: a headless-Chrome pass (focus visibility while tabbing, names, targets, overflow, CLS, blocking time, reduced motion) plus a code review per dimension, as one scorecard | `/ui-feel:feel-audit <url>`, `feel-check.js` |
 
 Every checker is plain Node with no dependencies, and `scripts/test-checkers.mjs` runs each one on known-good and known-bad fixtures in CI.
 
 ## Use the tools without an agent
 
 ```bash
-node plugins/ui-feel/skills/feel-audit/scripts/feel-check.mjs http://localhost:3000
-node plugins/ui-a11y/skills/interaction-a11y/scripts/lint-a11y.mjs src/
-node plugins/ui-forms/skills/forms/scripts/lint-forms.mjs src/
-node plugins/ui-states/skills/states/scripts/scan-states.mjs src/
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js http://localhost:3000
+node plugins/ui-a11y/skills/interaction-a11y/scripts/lint-a11y.js src/
+node plugins/ui-forms/skills/forms/scripts/lint-forms.js src/
+node plugins/ui-states/skills/states/scripts/scan-states.js src/
 node plugins/ui-motion/skills/motion/scripts/search.mjs "undo after delete"
 node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs src/
 node plugins/ui-motion/skills/motion-perf/scripts/measure-motion.mjs http://localhost:3000 --action click:'#open'
@@ -225,6 +225,10 @@ Layouts / s      60.3          0         60.3
 ```
 
 Pull requests measure the snippets they add or change with `node scripts/perf-catalog.mjs <ids>`; run it without ids to measure the whole catalog.
+
+## Security and trust
+
+Lint hooks only read the file that was just edited and print findings; checkers only read what you pass them; nothing sends data anywhere or installs dependencies. Browser checks keep Chrome's sandbox on and hide tokens in URLs. Details, and how to report a vulnerability, are in [SECURITY.md](SECURITY.md).
 
 ## Contributing
 

@@ -2,7 +2,7 @@
 // scan-states: finds UI files that fetch data but don't handle loading, error or empty states.
 // Heuristic and zero-dependency. It reads one file at a time, so a state handled in a parent
 // component shows up here as a finding: treat results as places to look, not verdicts.
-//   node scan-states.mjs [--json] [--strict] <file|dir>...
+//   node scan-states.js [--json] [--strict] <file|dir>...
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -45,7 +45,7 @@ function walk(p, out) {
 function main() {
   const args = process.argv.slice(2);
   const targets = args.filter((a) => !a.startsWith('--'));
-  if (!targets.length) { console.error('usage: scan-states.mjs [--json] [--strict] <file|dir>...'); process.exit(2); }
+  if (!targets.length) { console.error('usage: scan-states.js [--json] [--strict] <file|dir>...'); process.exit(2); }
   const files = targets.flatMap((t) => walk(t, []));
   const all = files.flatMap((f) => scanSource(readFileSync(f, 'utf8'), f));
   if (args.includes('--json')) console.log(JSON.stringify(all, null, 2));

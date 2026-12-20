@@ -63,5 +63,5 @@ Interface text has one job: help someone finish what they came to do. Be specifi
 
 - Read each screen's text alone, top to bottom: can someone tell what this place is and what to do next?
 - Trigger every error state and read the message. Does it say how to fix it?
-- Run `node scripts/lint-copy.mjs <files>` (relative to this skill's folder) and fix or explain each warning.
+- Run `node scripts/lint-copy.js <files>` (relative to this skill's folder) and fix or explain each warning.
 - More before/after examples are in `references/examples.md`.

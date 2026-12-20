@@ -14,5 +14,5 @@ Most actions succeed. Making the user wait for the server to say so is the singl
 - Scan for mutations without rollback and for confirmation dialogs that should be undo:
 
 ```bash
-node plugins/ui-optimistic/skills/optimistic/scripts/scan-optimistic.mjs src/
+node plugins/ui-optimistic/skills/optimistic/scripts/scan-optimistic.js src/
 ```

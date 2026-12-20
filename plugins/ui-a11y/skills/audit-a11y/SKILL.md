@@ -8,7 +8,7 @@ argument-hint: "[path, defaults to the project root]"
 
 Target: **$ARGUMENTS** (or the project root if empty).
 
-1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/interaction-a11y/scripts/lint-a11y.mjs" <target>`.
+1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/interaction-a11y/scripts/lint-a11y.js" <target>`.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/interaction-a11y/SKILL.md` for the rules.
 3. Beyond the linter, read the components for dialogs, menus, popovers, tabs, toasts and routing and check:
    - focus moves in on open and back to the trigger on close; Escape closes

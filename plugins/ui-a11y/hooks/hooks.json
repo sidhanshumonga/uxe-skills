@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/interaction-a11y/scripts/lint-a11y.mjs\" --hook",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/interaction-a11y/scripts/lint-a11y.js\" --hook",
             "timeout": 10
           }
         ]

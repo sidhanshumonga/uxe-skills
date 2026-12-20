@@ -2,7 +2,7 @@
 // lint-copy: flags vague, blaming or leaky interface copy in markup, components and locale files.
 // Zero dependencies; heuristic. It reads quoted strings and JSX/HTML text, so it may flag
 // strings that never reach users (log messages): skip those.
-//   node lint-copy.mjs [--json] <file|dir>...
+//   node lint-copy.js [--json] <file|dir>...
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -79,7 +79,7 @@ function walk(p, out) {
 function main() {
   const args = process.argv.slice(2);
   const targets = args.filter((a) => !a.startsWith('--'));
-  if (!targets.length) { console.error('usage: lint-copy.mjs [--json] <file|dir>...'); process.exit(2); }
+  if (!targets.length) { console.error('usage: lint-copy.js [--json] <file|dir>...'); process.exit(2); }
   const files = targets.flatMap((t) => walk(t, []));
   const all = files.flatMap((f) => lintSource(readFileSync(f, 'utf8'), f));
   if (args.includes('--json')) console.log(JSON.stringify(all, null, 2));

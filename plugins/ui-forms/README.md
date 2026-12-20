@@ -14,7 +14,7 @@ AI-generated forms usually work and still lose people: placeholders instead of l
 - `/ui-forms:audit-forms [path]` reviews existing forms and proposes fixes.
 
 ```bash
-node plugins/ui-forms/skills/forms/scripts/lint-forms.mjs src/
+node plugins/ui-forms/skills/forms/scripts/lint-forms.js src/
 ```
 
 The linter reads HTML, JSX, Vue and Svelte markup. It checks labels, `autocomplete`, input types and `inputmode`, disabled submit buttons and keystroke validation.

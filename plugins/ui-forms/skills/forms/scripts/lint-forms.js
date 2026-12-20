@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // lint-forms: catches form mistakes in HTML, JSX, Vue and Svelte markup. Zero dependencies.
-//   node lint-forms.mjs [--json] <file|dir>...      exit 1 when there are errors
-//   node lint-forms.mjs --hook                      Claude Code PostToolUse hook (reads JSON on stdin)
+//   node lint-forms.js [--json] <file|dir>...      exit 1 when there are errors
+//   node lint-forms.js --hook                      Claude Code PostToolUse hook (reads JSON on stdin)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -123,7 +123,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--hook')) return runHook();
   const targets = args.filter((a) => !a.startsWith('--'));
-  if (!targets.length) { console.error('usage: lint-forms.mjs [--json] <file|dir>...'); process.exit(2); }
+  if (!targets.length) { console.error('usage: lint-forms.js [--json] <file|dir>...'); process.exit(2); }
   const files = targets.flatMap((t) => walk(t, []));
   const all = files.flatMap((f) => lintSource(readFileSync(f, 'utf8'), f));
   if (args.includes('--json')) console.log(JSON.stringify(all, null, 2));

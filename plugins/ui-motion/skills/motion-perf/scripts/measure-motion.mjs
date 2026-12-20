@@ -21,6 +21,7 @@
 //   --runs <n>             repeat each mode and take the median (default 1)
 //   --json                 print the full report as JSON
 //   --chrome <path>        Chrome binary (or set CHROME_PATH)
+//   --show-url             print the URL in full (by default credentials, query and fragment are hidden)
 
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
@@ -40,6 +41,7 @@ const RUNS = Math.max(1, Number(opt('--runs', 1)));
 const SNIPPET = opt('--snippet');
 const CHROME = opt('--chrome', process.env.CHROME_PATH);
 const JSON_OUT = flag('--json');
+const SHOW_URL = flag('--show-url');
 let target = argv.find((a) => !a.startsWith('--'));
 
 if (!target && !SNIPPET) {
@@ -58,6 +60,16 @@ if (SNIPPET) {
   writeFileSync(target, page);
 }
 const URL_ = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
+// Reports never show credentials, query strings or fragments (they can hold tokens) unless --show-url.
+function redactUrl(u) {
+  try {
+    const x = new URL(u);
+    if (SHOW_URL || x.protocol === 'file:') return x.href;
+    const hidden = x.username || x.password || x.search || x.hash;
+    x.username = ''; x.password = ''; x.search = ''; x.hash = '';
+    return x.href + (hidden ? ' (query and fragment hidden; --show-url to show)' : '');
+  } catch { return '<url>'; }
+}
 
 // ── find Chrome ───────────────────────────────────────────────────────
 function findChrome() {
@@ -352,7 +364,7 @@ try {
   for (let i = 0; i < RUNS; i++) { onRuns.push(await measure(cdp, false)); offRuns.push(await measure(cdp, true)); }
   const on = combine(onRuns), off = combine(offRuns);
   const report = {
-    url: SNIPPET ? `snippet:${SNIPPET}` : URL_,
+    url: SNIPPET ? `snippet:${SNIPPET}` : redactUrl(URL_),
     settings: { viewport: `${VW}x${VH}`, cpuSlowdown: CPU, durationMs: DURATION, action: ACTION ?? null, runs: RUNS },
     withMotion: on, withoutMotion: off,
     impact: {

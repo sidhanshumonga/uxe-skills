@@ -69,4 +69,4 @@ With `ui-motion` installed, `undo-toast-drain` and `row-dismiss` provide the mot
 - Block the request URL: the change rolls back, an inline error explains it, retry works, and nothing else on the page changed.
 - Click the same action five times quickly: the final state is correct and matches the server after reload.
 - Delete then Undo: the item returns to the same place.
-- Run `node scripts/scan-optimistic.mjs <files>` (relative to this skill's folder) and explain any finding you keep.
+- Run `node scripts/scan-optimistic.js <files>` (relative to this skill's folder) and explain any finding you keep.

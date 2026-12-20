@@ -1,6 +1,6 @@
 {
   "name": "ui-optimistic",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Make apps feel instant without lying: when to update the UI before the server answers, how to roll back honestly, undo instead of 'Are you sure?', and autosave that tells the truth. Includes patterns for React 19, TanStack Query, SWR and plain JS, and a scanner for risky mutations.",
   "author": {
     "name": "Sidhanshu Monga",

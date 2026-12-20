@@ -51,6 +51,10 @@ For something new, open a [**skill proposal**](https://github.com/sidhanshumonga
 
 New plugins live in `plugins/<name>/` and are listed in `.claude-plugin/marketplace.json`. Checkers are plain Node with no dependencies and come with a `bad` and a `good` fixture in `tests/fixtures/<plugin>/`. Check everything with `claude plugin validate .` and `node scripts/test-checkers.mjs --browser`.
 
+## Security
+
+Snippets, hooks and scripts run in other people's projects and agents. Keep them dependency-free, network-free and scoped, and read [SECURITY.md](SECURITY.md) for what each part may do. A snippet that needs the network, `eval`, storage or cookies won't be merged. Every executable change gets a human review from a code owner, even when the build passes.
+
 ## Review
 
 Every change, including the automated daily curation, is merged only after a human review. Expect feedback on taste as well as code, and don't take it personally: restraint is the point of this catalog.

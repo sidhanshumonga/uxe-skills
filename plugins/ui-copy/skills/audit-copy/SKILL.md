@@ -8,7 +8,7 @@ argument-hint: "[path, defaults to the project root]"
 
 Target: **$ARGUMENTS** (or the project root if empty).
 
-1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/microcopy/scripts/lint-copy.mjs" <target>`. If the project has locale files (`en.json`, `messages/*.json`, `.po`), include them.
+1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/microcopy/scripts/lint-copy.js" <target>`. If the project has locale files (`en.json`, `messages/*.json`, `.po`), include them.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/microcopy/SKILL.md` and `references/examples.md`.
 3. Beyond the linter, collect and check:
    - **Terminology**: list every name used for the product's core objects and actions (for example workspace / team / org). Flag mixed terms.

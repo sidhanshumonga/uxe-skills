@@ -8,7 +8,7 @@ argument-hint: "[path, defaults to the project root]"
 
 Target: **$ARGUMENTS** (or the project root if empty).
 
-1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/forms/scripts/lint-forms.mjs" <target>`.
+1. Run the linter: `node "${CLAUDE_PLUGIN_ROOT}/skills/forms/scripts/lint-forms.js" <target>`.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/forms/SKILL.md` for the rules.
 3. Find each form's validation and submit logic (schemas, `useForm`, submit handlers, server actions) and check:
    - when errors first appear (blur vs keystroke) and whether they clear as the user fixes them
