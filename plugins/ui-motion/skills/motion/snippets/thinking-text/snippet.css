@@ -1,0 +1,4 @@
+.ux-thinking-text { --ux-dur: 1800ms; position: relative; display: inline-block; overflow: hidden; color: #8a8794; font: 600 1.05rem system-ui, sans-serif; }
+.ux-thinking-text::after { content: "Thinking…"; position: absolute; inset: 0; color: #1f1f1f; -webkit-mask-image: linear-gradient(100deg, transparent 30%, #000 50%, transparent 70%); mask-image: linear-gradient(100deg, transparent 30%, #000 50%, transparent 70%); -webkit-mask-size: 300% 100%; mask-size: 300% 100%; animation: ux-thinking-text var(--ux-dur) linear infinite; }
+@keyframes ux-thinking-text { from { -webkit-mask-position: 100% 0; mask-position: 100% 0; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-thinking-text::after { animation: none; display: none; } }

@@ -1,0 +1,27 @@
+{
+  "id": "row-dismiss",
+  "name": "Swipe-away dismiss",
+  "category": "feedback",
+  "summary": "A dismissed row slides off and fades; the rows below glide up into its place.",
+  "useWhen": "Clearing notifications, archiving inbox rows, removing list items.",
+  "avoidWhen": "Deleting something irreversible without undo; pair with the undo toast.",
+  "trigger": "on-event",
+  "duration": "360ms",
+  "easing": "cubic-bezier(.4,0,.2,1)",
+  "tags": [
+    "list",
+    "dismiss",
+    "swipe",
+    "delete",
+    "notification"
+  ],
+  "usage": "The rows below never animate height: they jump into place and are translated back, then animate to zero (the FLIP technique).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

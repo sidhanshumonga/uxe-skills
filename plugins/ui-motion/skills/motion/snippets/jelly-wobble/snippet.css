@@ -1,0 +1,5 @@
+.ux-jelly-wobble { --ux-dur: 650ms; padding: 1em 2em; border: 0; border-radius: 22px; background: linear-gradient(180deg, #8f74ff, #6a46ff); color: #fff; font: 800 1.15rem system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 0 #4a2fd1; transform-origin: var(--ox, 50%) var(--oy, 50%); }
+.ux-jelly-wobble.is-jelly { animation: ux-jelly-wobble var(--ux-dur) both; }
+.ux-jelly-wobble:focus-visible { outline: 3px solid #ffb800; outline-offset: 4px; }
+@keyframes ux-jelly-wobble { 0% { transform: none; } 18% { transform: scale(1.12, .82); } 36% { transform: scale(.9, 1.1); } 52% { transform: scale(1.05, .95); } 68% { transform: scale(.98, 1.02); } 84% { transform: scale(1.01, .99); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ux-jelly-wobble.is-jelly { animation: none; } }

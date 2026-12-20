@@ -1,0 +1,26 @@
+{
+  "id": "letter-cascade",
+  "name": "Letter cascade",
+  "category": "entrance",
+  "summary": "Letters drop in from above with a tiny overshoot, left to right.",
+  "useWhen": "Short brand words, logos set in type, one-word celebratory titles.",
+  "avoidWhen": "Anything more than one or two words; it gets slow and hard to read.",
+  "trigger": "on-mount",
+  "duration": "520ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "text",
+    "letters",
+    "logo",
+    "title",
+    "stagger"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

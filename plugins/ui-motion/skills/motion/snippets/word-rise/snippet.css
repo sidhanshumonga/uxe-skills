@@ -1,0 +1,6 @@
+.ux-word-rise { --ux-dur: 700ms; margin: 0; max-width: 280px; font: 800 2rem/1.1 system-ui, sans-serif; letter-spacing: -.02em; }
+.ux-word-rise > span { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; }
+.ux-word-rise i { display: inline-block; font-style: normal; animation: ux-word-rise var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-word-rise > span:nth-child(2) i { animation-delay: 70ms; } .ux-word-rise > span:nth-child(3) i { animation-delay: 140ms; } .ux-word-rise > span:nth-child(4) i { animation-delay: 210ms; } .ux-word-rise > span:nth-child(5) i { animation-delay: 280ms; }
+@keyframes ux-word-rise { from { transform: translateY(105%); } }
+@media (prefers-reduced-motion: reduce) { .ux-word-rise i { animation: none; } }

@@ -1,0 +1,8 @@
+.ux-stepper-progress { --ux-dur: 450ms; display: grid; grid-template-columns: repeat(4, 1fr); width: 280px; margin: 0; padding: 0; list-style: none; counter-reset: s; font: 500 .8rem system-ui, sans-serif; color: #6d6a75; }
+.ux-stepper-progress li { position: relative; display: grid; justify-items: center; gap: 6px; counter-increment: s; }
+.ux-stepper-progress li::before { content: counter(s); z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: #fff; box-shadow: inset 0 0 0 2px #d6d3dc; font-weight: 700; transition: background-color 200ms, color 200ms; }
+.ux-stepper-progress li:not(:last-child)::after { content: ""; position: absolute; top: 13px; left: 50%; width: 100%; height: 2px; background: #2ebd85; transform: scaleX(0); transform-origin: 0 50%; transition: transform var(--ux-dur) cubic-bezier(.65,0,.35,1); }
+.ux-stepper-progress li:not(:last-child) { background: linear-gradient(#d6d3dc, #d6d3dc) 50% 13px / 100% 2px no-repeat; background-position-x: 100%; background-size: 50% 2px; }
+.ux-stepper-progress[data-step="1"] li:nth-child(-n+1)::before, .ux-stepper-progress[data-step="2"] li:nth-child(-n+2)::before, .ux-stepper-progress[data-step="3"] li:nth-child(-n+3)::before { content: "✓"; background: #2ebd85; color: #fff; box-shadow: none; }
+.ux-stepper-progress[data-step="1"] li:nth-child(-n+1)::after, .ux-stepper-progress[data-step="2"] li:nth-child(-n+2)::after, .ux-stepper-progress[data-step="3"] li:nth-child(-n+3)::after { transform: none; }
+@media (prefers-reduced-motion: reduce) { .ux-stepper-progress li::after { transition: none; } }

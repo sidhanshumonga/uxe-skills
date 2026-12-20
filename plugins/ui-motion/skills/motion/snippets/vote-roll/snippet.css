@@ -1,0 +1,11 @@
+.ux-vote-roll { --ux-dur: 320ms; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 999px; background: #f1eff6; font: 700 1.1rem system-ui, sans-serif; }
+.ux-vote-roll button { border: 0; background: none; color: #6d6a75; font-size: 1rem; cursor: pointer; transition: color 150ms; }
+.ux-vote-roll.is-voted button { color: #ff6a2b; }
+.ux-vote-roll-num { display: inline-grid; overflow: hidden; height: 1.3em; line-height: 1.3em; font-variant-numeric: tabular-nums; }
+.ux-vote-roll-num > span { grid-area: 1 / 1; }
+.ux-vote-roll-num .ux-vote-roll-in { animation: ux-vote-roll-in var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-vote-roll-num .ux-vote-roll-out { animation: ux-vote-roll-out var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-vote-roll-num.is-down .ux-vote-roll-in { animation-name: ux-vote-roll-in-down; } .ux-vote-roll-num.is-down .ux-vote-roll-out { animation-name: ux-vote-roll-out-down; }
+@keyframes ux-vote-roll-in { from { transform: translateY(100%); } } @keyframes ux-vote-roll-out { to { transform: translateY(-100%); } }
+@keyframes ux-vote-roll-in-down { from { transform: translateY(-100%); } } @keyframes ux-vote-roll-out-down { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) { .ux-vote-roll-num .ux-vote-roll-in, .ux-vote-roll-num .ux-vote-roll-out { animation: none; } .ux-vote-roll-out { display: none; } }

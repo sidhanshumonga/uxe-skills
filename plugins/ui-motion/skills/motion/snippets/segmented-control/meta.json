@@ -1,0 +1,27 @@
+{
+  "id": "segmented-control",
+  "name": "Segmented control with clean text inversion",
+  "category": "surface",
+  "summary": "The thumb slides between options while a second, white copy of the labels is clipped to the thumb, so the text inverts exactly as the thumb passes, even halfway through a letter.",
+  "useWhen": "View switchers (Day/Week/Month), billing period toggles, 2–4 options.",
+  "avoidWhen": "More than 4 options or labels that wrap.",
+  "trigger": "on-event",
+  "duration": "360ms",
+  "easing": "cubic-bezier(.3,1.3,.5,1)",
+  "tags": [
+    "segmented",
+    "toggle",
+    "switcher",
+    "clip-path",
+    "pricing"
+  ],
+  "usage": "The white labels are a second layer clipped to the thumb's exact rectangle, using the same easing as the thumb, so mid-slide a letter can be half dark and half white.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

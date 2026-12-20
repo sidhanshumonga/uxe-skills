@@ -1,0 +1,27 @@
+{
+  "id": "star-rating",
+  "name": "Star rating fill",
+  "category": "feedback",
+  "summary": "Picking a star fills every star up to it in a quick left-to-right wave.",
+  "useWhen": "Reviews, feedback prompts, rating a session.",
+  "avoidWhen": "Anywhere a rating is shown read-only; keep those static.",
+  "trigger": "on-event",
+  "duration": "360ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "rating",
+    "stars",
+    "review",
+    "feedback",
+    "form"
+  ],
+  "usage": "Stars are listed 5→1 in the DOM and reversed visually, so the CSS sibling selector can fill 'this one and everything before it'.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

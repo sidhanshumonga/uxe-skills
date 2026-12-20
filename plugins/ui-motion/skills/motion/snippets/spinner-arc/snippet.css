@@ -1,0 +1,5 @@
+.ux-spinner-arc { --ux-dur: 1400ms; width: 44px; height: 44px; animation: ux-spinner-arc-turn var(--ux-dur) linear infinite; }
+.ux-spinner-arc circle { fill: none; stroke: #7c5cff; stroke-width: 4.5; stroke-linecap: round; stroke-dasharray: 1 99; animation: ux-spinner-arc-dash var(--ux-dur) ease-in-out infinite; }
+@keyframes ux-spinner-arc-turn { to { transform: rotate(360deg); } }
+@keyframes ux-spinner-arc-dash { 0% { stroke-dasharray: 1 99; stroke-dashoffset: 0; } 50% { stroke-dasharray: 60 40; stroke-dashoffset: -15; } 100% { stroke-dasharray: 60 40; stroke-dashoffset: -99; } }
+@media (prefers-reduced-motion: reduce) { .ux-spinner-arc { animation-duration: 3s; } .ux-spinner-arc circle { animation: none; stroke-dasharray: 30 70; } }

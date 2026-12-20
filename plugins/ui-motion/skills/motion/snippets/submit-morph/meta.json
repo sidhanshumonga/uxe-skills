@@ -1,0 +1,26 @@
+{
+  "id": "submit-morph",
+  "name": "Submit button morph",
+  "category": "feedback",
+  "summary": "The button label gives way to a spinner while sending, then a check on success.",
+  "useWhen": "Form submits and payments where the request takes a moment.",
+  "avoidWhen": "Instant actions; a spinner that flashes for 50ms looks like a glitch.",
+  "trigger": "on-event",
+  "duration": "2200ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "submit",
+    "loading",
+    "button",
+    "form",
+    "success"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

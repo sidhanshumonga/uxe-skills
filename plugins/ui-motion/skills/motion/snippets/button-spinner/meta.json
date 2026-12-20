@@ -1,0 +1,26 @@
+{
+  "id": "button-spinner",
+  "name": "Button inline spinner",
+  "category": "loading",
+  "summary": "The button keeps its width while a small spinner appears to the left of a 'Saving…' label.",
+  "useWhen": "Buttons whose action takes a second or two and where the label should stay readable.",
+  "avoidWhen": "Icon-only buttons; swap the icon for a spinner instead.",
+  "trigger": "loop",
+  "duration": "800ms",
+  "easing": "linear",
+  "tags": [
+    "button",
+    "spinner",
+    "loading",
+    "form"
+  ],
+  "usage": "Toggle aria-busy on the button; the ring shows only while it is \"true\".",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

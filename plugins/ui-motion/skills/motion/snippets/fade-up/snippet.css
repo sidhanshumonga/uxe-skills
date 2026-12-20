@@ -1,0 +1,5 @@
+.ux-fade-up { --ux-dur: 500ms; box-sizing: border-box; width: 260px; padding: 18px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.07); font: 400 .95rem/1.45 system-ui, sans-serif; animation: ux-fade-up var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-fade-up h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.ux-fade-up p { margin: 0; color: #55525d; }
+@keyframes ux-fade-up { from { opacity: 0; transform: translateY(12px); } }
+@media (prefers-reduced-motion: reduce) { .ux-fade-up { animation-name: ux-fade-up-fade; } @keyframes ux-fade-up-fade { from { opacity: 0; } } }

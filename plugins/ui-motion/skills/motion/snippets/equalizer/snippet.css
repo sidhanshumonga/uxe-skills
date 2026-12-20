@@ -1,0 +1,11 @@
+.ux-equalizer { --ux-dur: 1100ms; display: flex; align-items: center; gap: 12px; width: 260px; padding: 10px; border: 0; border-radius: 16px; background: #15141a; color: #fff; text-align: left; font: 500 .85rem system-ui, sans-serif; cursor: pointer; }
+.ux-equalizer-art { width: 46px; height: 46px; flex: none; border-radius: 10px; background: linear-gradient(135deg, #ff5c8a, #7c5cff 60%, #1e3a8a); }
+.ux-equalizer-meta { display: grid; flex: 1; } .ux-equalizer-meta small { color: #8f8a9b; }
+.ux-equalizer-bars { display: flex; align-items: flex-end; gap: 3px; height: 22px; }
+.ux-equalizer-bars i { width: 3px; height: 100%; border-radius: 2px; background: #5cf2b5; transform: scaleY(.15); transform-origin: 50% 100%; transition: transform 300ms ease-out; }
+.ux-equalizer.is-playing i { animation: ux-equalizer var(--ux-dur) ease-in-out infinite alternate; }
+.ux-equalizer.is-playing i:nth-child(1) { animation-duration: 900ms; } .ux-equalizer.is-playing i:nth-child(2) { animation-duration: 1300ms; animation-delay: -400ms; }
+.ux-equalizer.is-playing i:nth-child(3) { animation-duration: 700ms; animation-delay: -200ms; } .ux-equalizer.is-playing i:nth-child(4) { animation-duration: 1100ms; animation-delay: -700ms; }
+.ux-equalizer.is-playing i:nth-child(5) { animation-duration: 1500ms; animation-delay: -300ms; }
+@keyframes ux-equalizer { 0% { transform: scaleY(.2); } 30% { transform: scaleY(.9); } 55% { transform: scaleY(.45); } 80% { transform: scaleY(1); } 100% { transform: scaleY(.3); } }
+@media (prefers-reduced-motion: reduce) { .ux-equalizer.is-playing i { animation: none; transform: scaleY(.6); } }

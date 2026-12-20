@@ -1,0 +1,28 @@
+{
+  "id": "scroll-progress",
+  "name": "Reading progress bar",
+  "category": "ambient",
+  "summary": "A bar at the top of an article fills exactly as far as you've read, driven by the scroll position with no JS.",
+  "useWhen": "Long articles, docs pages, changelogs.",
+  "avoidWhen": "Short pages and feeds without an end.",
+  "trigger": "loop",
+  "duration": "scroll-driven",
+  "easing": "linear",
+  "tags": [
+    "scroll",
+    "progress",
+    "reading",
+    "scroll-timeline",
+    "article",
+    "no js"
+  ],
+  "usage": "For a whole page use animation-timeline: scroll(root) on a fixed bar. Here a named scroll-timeline ties the bar to the article's own scroller; scroll the article to see it fill.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

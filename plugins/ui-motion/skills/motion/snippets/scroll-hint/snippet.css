@@ -1,0 +1,10 @@
+.ux-scroll-hint { --ux-dur: 1800ms; display: grid; justify-items: center; gap: 6px; transition: opacity 400ms; }
+.ux-scroll-hint.is-gone { opacity: 0; }
+.ux-scroll-hint-mouse { position: relative; width: 26px; height: 40px; border: 2px solid #1f1f1f; border-radius: 14px; }
+.ux-scroll-hint-mouse i { position: absolute; left: 50%; top: 7px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #1f1f1f; animation: ux-scroll-hint-wheel var(--ux-dur) cubic-bezier(.6,0,.4,1) infinite; }
+.ux-scroll-hint-chev { display: grid; }
+.ux-scroll-hint-chev b { width: 10px; height: 10px; margin: -3px auto 0; border-right: 2px solid #1f1f1f; border-bottom: 2px solid #1f1f1f; transform: rotate(45deg); animation: ux-scroll-hint-chev var(--ux-dur) ease-in-out infinite; }
+.ux-scroll-hint-chev b + b { animation-delay: 150ms; }
+@keyframes ux-scroll-hint-wheel { 0% { transform: none; opacity: 1; } 60% { transform: translateY(12px); opacity: 0; } 61% { transform: none; opacity: 0; } 100% { opacity: 1; } }
+@keyframes ux-scroll-hint-chev { 0%, 100% { opacity: .2; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-scroll-hint-mouse i, .ux-scroll-hint-chev b { animation: none; } }

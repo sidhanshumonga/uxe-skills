@@ -1,0 +1,28 @@
+{
+  "id": "spotlight",
+  "name": "Spotlight grid borders",
+  "category": "ambient",
+  "summary": "A soft light follows the pointer underneath a grid of cards, so only the borders and gaps near the cursor light up.",
+  "useWhen": "Feature grids and bento layouts on dark marketing pages.",
+  "avoidWhen": "Light themes (the effect needs a dark surface) and touch-only devices.",
+  "trigger": "on-event",
+  "duration": "pointer-driven",
+  "easing": "rAF-batched",
+  "tags": [
+    "spotlight",
+    "hover",
+    "grid",
+    "bento",
+    "glow",
+    "cursor"
+  ],
+  "usage": "No per-card gradients and no background-position updates: one blurred circle moves with transform, and the grid's 1px gaps reveal it.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,12 @@
+.ux-dropdown-menu { --ux-dur: 260ms; position: relative; display: inline-block; height: 210px; font: 500 .92rem system-ui, sans-serif; }
+.ux-dropdown-menu > button { padding: .6em 1em; border: 1px solid #dcd8e2; border-radius: 10px; background: #fff; font: inherit; cursor: pointer; }
+.ux-dropdown-menu ul { position: absolute; top: calc(100% + 6px - 160px); left: 0; z-index: 1; width: 170px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.05); clip-path: inset(0 100% 100% 0 round 12px); visibility: hidden; transition: clip-path var(--ux-dur) cubic-bezier(.2,.8,.2,1), visibility 0s var(--ux-dur); }
+.ux-dropdown-menu ul { top: 46px; }
+.ux-dropdown-menu.is-open ul { clip-path: inset(0 0 0 0 round 12px); visibility: visible; transition-delay: 0s; }
+.ux-dropdown-menu li { position: relative; padding: 9px 10px; border-radius: 8px; cursor: pointer; outline: none; opacity: 0; transform: translateY(-4px); transition: opacity 150ms, transform 200ms; }
+.ux-dropdown-menu.is-open li { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i, 0) * 30ms); }
+.ux-dropdown-menu li:nth-of-type(2) { --i: 1; } .ux-dropdown-menu li:nth-of-type(3) { --i: 2; } .ux-dropdown-menu li:nth-of-type(4) { --i: 3; }
+.ux-dropdown-menu li.is-danger { color: #d92d20; }
+.ux-dropdown-menu-hl { position: absolute; left: 6px; right: 6px; top: 6px; height: 37px; border-radius: 8px; background: #f1eff6; opacity: 0; transform: translateY(var(--y, 0)); transition: transform 180ms cubic-bezier(.2,.8,.2,1), opacity 120ms; }
+.ux-dropdown-menu-hl.is-on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .ux-dropdown-menu ul, .ux-dropdown-menu li, .ux-dropdown-menu-hl { transition-duration: 1ms; transition-delay: 0s !important; } }

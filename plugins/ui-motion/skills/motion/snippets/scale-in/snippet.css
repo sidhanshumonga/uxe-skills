@@ -1,0 +1,4 @@
+.ux-scale-in { --ux-dur: 220ms; display: grid; gap: 4px; width: 220px; padding: 14px 16px; border-radius: 14px; background: #1f1f1f; color: #fff; font: 400 .9rem system-ui, sans-serif; transform-origin: var(--origin, center); animation: ux-scale-in var(--ux-dur) cubic-bezier(.2,.9,.3,1.1) both; }
+.ux-scale-in span { color: #b9b5c2; }
+@keyframes ux-scale-in { from { opacity: 0; transform: scale(.92); } }
+@media (prefers-reduced-motion: reduce) { .ux-scale-in { animation-name: ux-scale-in-fade; } @keyframes ux-scale-in-fade { from { opacity: 0; } } }

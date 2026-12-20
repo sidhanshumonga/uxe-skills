@@ -1,0 +1,27 @@
+{
+  "id": "side-drawer",
+  "name": "Depth drawer",
+  "category": "surface",
+  "summary": "A drawer slides in from the edge while the page behind it sinks back slightly, and the drawer's rows cascade in.",
+  "useWhen": "Carts, filters, navigation drawers, detail panels.",
+  "avoidWhen": "Persistent sidebars that are always open.",
+  "trigger": "on-event",
+  "duration": "420ms",
+  "easing": "cubic-bezier(.32,.72,0,1)",
+  "tags": [
+    "drawer",
+    "sidebar",
+    "panel",
+    "depth",
+    "overlay"
+  ],
+  "usage": "The easing (.32,.72,0,1) is the iOS sheet curve: fast out of the gate, very long settle.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

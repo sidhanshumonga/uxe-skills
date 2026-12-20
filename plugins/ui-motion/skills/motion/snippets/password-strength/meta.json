@@ -1,0 +1,26 @@
+{
+  "id": "password-strength",
+  "name": "Password strength meter",
+  "category": "feedback",
+  "summary": "Four segments fill (via scaleX) and change colour as the password gets stronger.",
+  "useWhen": "Sign-up and change-password forms.",
+  "avoidWhen": "Login forms; strength is irrelevant there.",
+  "trigger": "on-event",
+  "duration": "300ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "password",
+    "form",
+    "security",
+    "meter",
+    "signup"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

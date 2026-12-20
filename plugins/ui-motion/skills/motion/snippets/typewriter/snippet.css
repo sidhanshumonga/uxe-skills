@@ -1,0 +1,6 @@
+.ux-typewriter { --ux-dur: 2000ms; margin: 0; font: 600 1.15rem ui-monospace, SFMono-Regular, Menlo, monospace; color: #1f1f1f; }
+.ux-typewriter span { display: inline-block; white-space: nowrap; padding-right: 3px; clip-path: inset(0 100% 0 0); border-right: 2px solid transparent;
+  animation: ux-typewriter-type var(--ux-dur) steps(var(--n)) forwards, ux-typewriter-caret 800ms step-end infinite; }
+@keyframes ux-typewriter-type { to { clip-path: inset(0 0 0 0); } }
+@keyframes ux-typewriter-caret { 0%, 100% { border-color: #7c5cff; } 50% { border-color: transparent; } }
+@media (prefers-reduced-motion: reduce) { .ux-typewriter span { animation: none; clip-path: none; } }

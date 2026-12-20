@@ -1,0 +1,25 @@
+{
+  "id": "radio-pop",
+  "name": "Radio pop",
+  "category": "feedback",
+  "summary": "The selected dot springs in from nothing; the previous one shrinks away.",
+  "useWhen": "Single-choice lists: plans, shipping options, answers.",
+  "avoidWhen": "More than about 7 options; use a select or a list.",
+  "trigger": "on-event",
+  "duration": "300ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "radio",
+    "form",
+    "choice",
+    "select"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

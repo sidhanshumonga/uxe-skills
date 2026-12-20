@@ -1,0 +1,26 @@
+{
+  "id": "pull-spinner",
+  "name": "Pull-to-refresh spinner",
+  "category": "loading",
+  "summary": "An arrow that rotates as you pull, then turns into a spinning ring when released.",
+  "useWhen": "Mobile feeds and inboxes that refresh on pull.",
+  "avoidWhen": "Desktop layouts; give them a refresh button.",
+  "trigger": "loop",
+  "duration": "1600ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "pull to refresh",
+    "mobile",
+    "feed",
+    "spinner"
+  ],
+  "usage": "The demo loops the whole gesture. In an app, drive the puck's translateY from the pull distance and switch to the spin on release.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

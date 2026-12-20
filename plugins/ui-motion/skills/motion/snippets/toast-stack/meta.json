@@ -1,0 +1,27 @@
+{
+  "id": "toast-stack",
+  "name": "Stacked toasts",
+  "category": "surface",
+  "summary": "Toasts collapse into a neat deck (each one smaller and tucked behind the last) and fan out into a list when you hover.",
+  "useWhen": "Apps that can fire several notifications in a row.",
+  "avoidWhen": "One-off confirmations; a single toast is enough.",
+  "trigger": "on-event",
+  "duration": "400ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "toast",
+    "notifications",
+    "stack",
+    "sonner",
+    "deck"
+  ],
+  "usage": "Every toast is absolutely positioned and placed with transform only; hovering just changes the step size from 10px (deck) to 52px (list).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

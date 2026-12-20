@@ -1,0 +1,28 @@
+{
+  "id": "wave-divider",
+  "name": "Living wave divider",
+  "category": "ambient",
+  "summary": "Three layered waves slide at different speeds and depths at the bottom of a section, like water at rest.",
+  "useWhen": "Section dividers on ocean, travel, audio and calm wellness brands.",
+  "avoidWhen": "Between dense content sections in apps; it's decoration.",
+  "trigger": "loop",
+  "duration": "12s",
+  "easing": "linear",
+  "tags": [
+    "wave",
+    "divider",
+    "svg",
+    "parallax",
+    "ocean",
+    "section"
+  ],
+  "usage": "Each wave is exactly two periods wide and slides by half its width, so the loop is seamless. Layers move at different speeds and directions for depth.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

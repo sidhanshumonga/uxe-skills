@@ -1,0 +1,6 @@
+.ux-bell-shake { --ux-dur: 800ms; position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: 12px; background: #f1eff6; cursor: pointer; }
+.ux-bell-shake svg { width: 24px; height: 24px; fill: none; stroke: #1f1f1f; stroke-width: 1.8; stroke-linejoin: round; transform-origin: 50% 8%; animation: ux-bell-shake var(--ux-dur) ease-out 200ms; }
+.ux-bell-shake i { position: absolute; top: 10px; right: 11px; width: 9px; height: 9px; border: 2px solid #f1eff6; border-radius: 50%; background: #ff3d6e; animation: ux-bell-shake-dot 300ms cubic-bezier(.34,1.56,.64,1) both; }
+@keyframes ux-bell-shake { 0%, 100% { transform: none; } 15% { transform: rotate(16deg); } 30% { transform: rotate(-13deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes ux-bell-shake-dot { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) { .ux-bell-shake svg, .ux-bell-shake i { animation: none; } }

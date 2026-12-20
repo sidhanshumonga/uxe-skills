@@ -1,0 +1,26 @@
+{
+  "id": "send-fly",
+  "name": "Send fly-away",
+  "category": "feedback",
+  "summary": "The paper plane tilts back, then flies off up and to the right as the message sends.",
+  "useWhen": "Send buttons in chat, email and feedback forms.",
+  "avoidWhen": "Sends that may fail validation; only fly once the send is accepted.",
+  "trigger": "on-event",
+  "duration": "650ms",
+  "easing": "cubic-bezier(.6,-0.3,.7,0)",
+  "tags": [
+    "send",
+    "chat",
+    "message",
+    "button",
+    "plane"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

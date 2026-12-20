@@ -1,0 +1,26 @@
+{
+  "id": "rocket-launch",
+  "name": "Rocket launch",
+  "category": "playful",
+  "summary": "Press Deploy: the rocket rumbles, smoke puffs out, it blasts off through the top of the button and the label flips to Deployed.",
+  "useWhen": "Deploy, publish, launch and 'go live' buttons.",
+  "avoidWhen": "Buttons pressed many times a day, and anything that can fail after the animation plays.",
+  "trigger": "on-event",
+  "duration": "1600ms",
+  "easing": "cubic-bezier(.6,0,.9,.4)",
+  "tags": [
+    "rocket",
+    "deploy",
+    "launch",
+    "button",
+    "publish"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,10 @@
+.ux-heartbeat { --ux-dur: 1200ms; display: grid; gap: 6px; width: 250px; padding: 16px; box-sizing: border-box; border-radius: 16px; background: #0f1419; color: #fff; font: 800 1.4rem system-ui, sans-serif; }
+.ux-heartbeat svg { width: 100%; height: 60px; overflow: visible; }
+.ux-heartbeat path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ux-heartbeat-grid { stroke: rgba(255,255,255,.08); stroke-width: 1; }
+.ux-heartbeat-line { stroke: #ff4d6d; stroke-width: 2.5; stroke-dasharray: 32 68; animation: ux-heartbeat-trace var(--ux-dur) linear infinite; }
+.ux-heartbeat-bpm b { display: inline-block; color: #ff4d6d; animation: ux-heartbeat-pump var(--ux-dur) infinite; }
+.ux-heartbeat-bpm small { font-size: .8rem; color: #8a93a0; }
+@keyframes ux-heartbeat-trace { from { stroke-dashoffset: 32; } to { stroke-dashoffset: -68; } }
+@keyframes ux-heartbeat-pump { 0%, 52%, 100% { transform: scale(1); } 58% { transform: scale(1.35); } 64% { transform: scale(1.05); } 70% { transform: scale(1.22); } 80% { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) { .ux-heartbeat-line { animation: none; stroke-dasharray: none; } .ux-heartbeat-bpm b { animation: none; } }

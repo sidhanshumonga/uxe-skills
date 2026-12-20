@@ -1,0 +1,5 @@
+.ux-sparkle-twinkle { --ux-dur: 700ms; position: relative; display: inline-block; font: 900 2rem system-ui, sans-serif; }
+.ux-sparkle-twinkle-text { position: relative; z-index: 1; background: linear-gradient(90deg, #7c5cff, #ff5c8a); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ux-sparkle-twinkle svg { position: absolute; z-index: 2; width: var(--s); height: var(--s); margin: calc(var(--s) / -2); fill: var(--c); pointer-events: none; animation: ux-sparkle-twinkle var(--ux-dur) ease-in-out forwards; }
+@keyframes ux-sparkle-twinkle { 0% { transform: scale(0) rotate(0deg); } 50% { transform: scale(1) rotate(90deg); } 100% { transform: scale(0) rotate(180deg); } }
+@media (prefers-reduced-motion: reduce) { .ux-sparkle-twinkle svg { display: none; } }

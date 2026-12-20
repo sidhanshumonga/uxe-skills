@@ -1,0 +1,26 @@
+{
+  "id": "button-ripple",
+  "name": "Pointer ripple",
+  "category": "feedback",
+  "summary": "A soft circle expands from exactly where the button was pressed.",
+  "useWhen": "Material-style buttons, list rows and cards that act as one big button.",
+  "avoidWhen": "Text links, and tiny icon buttons where the ripple is barely visible.",
+  "trigger": "on-event",
+  "duration": "550ms",
+  "easing": "cubic-bezier(.2,.6,.3,1)",
+  "tags": [
+    "ripple",
+    "material",
+    "button",
+    "press",
+    "touch"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

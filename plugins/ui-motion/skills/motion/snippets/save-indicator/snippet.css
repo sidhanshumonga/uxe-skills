@@ -1,0 +1,7 @@
+.ux-save-indicator { --ux-dur: 2400ms; display: inline-grid; font: 500 .9rem system-ui, sans-serif; color: #6d6a75; }
+.ux-save-indicator > span { grid-area: 1 / 1; }
+.ux-save-indicator-saving { animation: ux-save-indicator-out var(--ux-dur) ease-out infinite; }
+.ux-save-indicator-saved { color: #2a9d6f; opacity: 0; animation: ux-save-indicator-in var(--ux-dur) ease-out infinite; }
+@keyframes ux-save-indicator-out { 0%, 30% { opacity: 1; } 10%, 20% { opacity: .45; } 36%, 100% { opacity: 0; } }
+@keyframes ux-save-indicator-in { 0%, 34% { opacity: 0; transform: translateY(4px); } 42%, 80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-save-indicator-saving { display: none; } .ux-save-indicator-saved { animation: none; opacity: 1; } }

@@ -1,0 +1,28 @@
+{
+  "id": "aurora",
+  "name": "Aurora backdrop",
+  "category": "ambient",
+  "summary": "Soft colour fields drift and merge slowly behind content, like northern lights.",
+  "useWhen": "Hero backgrounds, login pages, AI product landing pages.",
+  "avoidWhen": "Behind dense text or data; keep contrast high on top of it.",
+  "trigger": "loop",
+  "duration": "18s",
+  "easing": "ease-in-out",
+  "tags": [
+    "aurora",
+    "gradient",
+    "background",
+    "hero",
+    "blur",
+    "mesh"
+  ],
+  "usage": "The blur is applied once to the static container; only the blobs' transforms animate, so the browser re-composites a cached blurred layer instead of re-blurring every frame. Each blob is promoted with will-change.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

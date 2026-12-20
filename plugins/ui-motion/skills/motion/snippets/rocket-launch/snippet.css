@@ -1,0 +1,15 @@
+.ux-rocket-launch { --ux-dur: 1600ms; position: relative; display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 10px; padding: .9em 1.6em; border: 0; border-radius: 14px; background: #111827; color: #fff; font: 700 1.05rem system-ui, sans-serif; cursor: pointer; }
+.ux-rocket-launch-rocket { display: inline-block; font-size: 1.2rem; transform: rotate(-45deg); }
+.ux-rocket-launch-label, .ux-rocket-launch-done { grid-area: 1 / 2; transition: opacity 200ms, transform 300ms cubic-bezier(.2,.8,.2,1); }
+.ux-rocket-launch-done { opacity: 0; transform: translateY(8px); color: #5cf2b5; }
+.ux-rocket-launch i { position: absolute; left: 1.4em; bottom: 8px; width: 14px; height: 14px; border-radius: 50%; background: #d1d5db; opacity: 0; }
+.ux-rocket-launch.is-launching .ux-rocket-launch-rocket { animation: ux-rocket-launch var(--ux-dur) both; }
+.ux-rocket-launch.is-launching i { animation: ux-rocket-launch-smoke 900ms ease-out 350ms both; }
+.ux-rocket-launch.is-launching i:nth-of-type(2) { --dx: -16px; animation-delay: 420ms; } .ux-rocket-launch.is-launching i:nth-of-type(3) { --dx: 14px; animation-delay: 480ms; }
+.ux-rocket-launch.is-done .ux-rocket-launch-label { opacity: 0; transform: translateY(-8px); }
+.ux-rocket-launch.is-done .ux-rocket-launch-done { opacity: 1; transform: none; }
+.ux-rocket-launch.is-done .ux-rocket-launch-rocket { opacity: 0; }
+.ux-rocket-launch:focus-visible { outline: 2px solid #5cf2b5; outline-offset: 3px; }
+@keyframes ux-rocket-launch { 0% { transform: rotate(-45deg); } 5%, 15%, 25% { transform: translate(-1px, 1px) rotate(-47deg); } 10%, 20%, 30% { transform: translate(1px, -1px) rotate(-43deg); } 35% { transform: translateY(2px) rotate(-45deg) scale(.95); } 100% { transform: translateY(-160px) rotate(-45deg) scale(1.2); opacity: 0; } }
+@keyframes ux-rocket-launch-smoke { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: translate(var(--dx, 0), 6px) scale(2.2); } }
+@media (prefers-reduced-motion: reduce) { .ux-rocket-launch.is-launching .ux-rocket-launch-rocket, .ux-rocket-launch.is-launching i { animation: none; } .ux-rocket-launch-label, .ux-rocket-launch-done { transition: opacity 150ms; transform: none !important; } }

@@ -1,0 +1,26 @@
+{
+  "id": "search-radar",
+  "name": "Searching radar",
+  "category": "loading",
+  "summary": "A radar sweep rotates over concentric rings while blips fade in and out.",
+  "useWhen": "Searching nearby: devices, people, places, matches.",
+  "avoidWhen": "Plain text search; it over-promises a scan.",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "linear",
+  "tags": [
+    "search",
+    "radar",
+    "scan",
+    "nearby",
+    "bluetooth"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

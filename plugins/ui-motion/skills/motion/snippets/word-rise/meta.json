@@ -1,0 +1,27 @@
+{
+  "id": "word-rise",
+  "name": "Word rise",
+  "category": "entrance",
+  "summary": "A headline's words rise out of a mask one after another.",
+  "useWhen": "Hero headlines and section titles on marketing pages.",
+  "avoidWhen": "Body copy, buttons, and anything read more than once.",
+  "trigger": "on-mount",
+  "duration": "700ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "headline",
+    "text",
+    "hero",
+    "stagger",
+    "words"
+  ],
+  "usage": "aria-label on the heading keeps screen readers reading one sentence, not four fragments.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,6 @@
+.ux-send-fly { --ux-dur: 650ms; position: relative; display: grid; place-items: center; width: 52px; height: 52px; overflow: hidden; border: 0; border-radius: 50%; background: #3d2fbf; cursor: pointer; }
+.ux-send-fly svg { width: 22px; height: 22px; fill: none; stroke: #fff; stroke-width: 2; stroke-linejoin: round; }
+.ux-send-fly.is-sent svg { animation: ux-send-fly var(--ux-dur) cubic-bezier(.6,-0.3,.7,0) both, ux-send-fly-back 360ms cubic-bezier(.2,.8,.2,1) var(--ux-dur) both; }
+@keyframes ux-send-fly { 0% { transform: none; } 25% { transform: translate(-3px, 3px) rotate(-8deg); } 100% { transform: translate(40px, -40px) rotate(12deg); opacity: 0; } }
+@keyframes ux-send-fly-back { from { transform: translate(-30px, 30px); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-send-fly.is-sent svg { animation: none; } }

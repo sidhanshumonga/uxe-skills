@@ -1,0 +1,26 @@
+{
+  "id": "magnetic-button",
+  "name": "Magnetic button",
+  "category": "feedback",
+  "summary": "The button leans toward the cursor as it approaches, then springs back when it leaves.",
+  "useWhen": "One hero call to action on a marketing page.",
+  "avoidWhen": "Forms, dense UIs, and touch devices (it only runs with a fine pointer).",
+  "trigger": "on-event",
+  "duration": "350ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "cta",
+    "hover",
+    "cursor",
+    "marketing",
+    "magnetic"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

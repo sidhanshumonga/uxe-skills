@@ -1,0 +1,26 @@
+{
+  "id": "countdown-ring",
+  "name": "Countdown ring",
+  "category": "loading",
+  "summary": "A ring drains clockwise over a fixed time while the seconds count down inside it.",
+  "useWhen": "Resend-code timers, auto-advancing slides, timed quiz questions.",
+  "avoidWhen": "Anything the user can't stop or extend when they need more time.",
+  "trigger": "on-mount",
+  "duration": "10s",
+  "easing": "linear",
+  "tags": [
+    "timer",
+    "countdown",
+    "ring",
+    "otp",
+    "quiz"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

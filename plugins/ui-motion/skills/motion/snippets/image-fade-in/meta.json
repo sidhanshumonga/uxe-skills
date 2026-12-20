@@ -1,0 +1,26 @@
+{
+  "id": "image-fade-in",
+  "name": "Image fade-in",
+  "category": "loading",
+  "summary": "Images fade and sharpen slightly from a tinted placeholder once they finish loading.",
+  "useWhen": "Photo grids, avatars, article images: anything that loads after the layout.",
+  "avoidWhen": "Images already in cache on first paint (they'd fade for no reason; the script skips those).",
+  "trigger": "on-event",
+  "duration": "500ms",
+  "easing": "ease-out",
+  "tags": [
+    "image",
+    "lazy load",
+    "placeholder",
+    "photo"
+  ],
+  "usage": "Always give the img width/height or an aspect-ratio box, so nothing shifts when it arrives.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

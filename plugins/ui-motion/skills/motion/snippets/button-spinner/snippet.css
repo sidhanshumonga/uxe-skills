@@ -1,0 +1,6 @@
+.ux-button-spinner { --ux-dur: 800ms; display: inline-flex; align-items: center; gap: 10px; padding: .8em 1.4em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: 600 1rem system-ui, sans-serif; }
+.ux-button-spinner:disabled { opacity: .85; cursor: progress; }
+.ux-button-spinner-ring { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.3); border-top-color: #fff; border-radius: 50%; animation: ux-button-spinner var(--ux-dur) linear infinite; }
+.ux-button-spinner:not([aria-busy="true"]) .ux-button-spinner-ring { display: none; }
+@keyframes ux-button-spinner { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ux-button-spinner-ring { animation-duration: 2.4s; } }

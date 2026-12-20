@@ -1,0 +1,25 @@
+{
+  "id": "bookmark-fill",
+  "name": "Bookmark fill",
+  "category": "feedback",
+  "summary": "The bookmark fills from the bottom up like liquid, with a small settle.",
+  "useWhen": "Save-for-later, reading lists, wishlists.",
+  "avoidWhen": "Primary actions; it is a secondary, quiet confirmation.",
+  "trigger": "on-event",
+  "duration": "420ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "bookmark",
+    "save",
+    "wishlist",
+    "toggle"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

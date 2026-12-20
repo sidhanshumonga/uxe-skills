@@ -1,0 +1,5 @@
+.ux-card-flip-in { --ux-dur: 600ms; display: flex; gap: 12px; perspective: 700px; }
+.ux-card-flip-in div { display: grid; place-items: center; width: 64px; height: 92px; border-radius: 10px; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.12); font: 800 1.6rem system-ui, sans-serif; color: #e5484d; backface-visibility: hidden; animation: ux-card-flip-in var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-card-flip-in div:nth-child(2) { animation-delay: 90ms; color: #1f1f1f; } .ux-card-flip-in div:nth-child(3) { animation-delay: 180ms; }
+@keyframes ux-card-flip-in { from { opacity: 0; transform: rotateY(-90deg); } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-card-flip-in div { animation-name: ux-card-flip-in-fade; } @keyframes ux-card-flip-in-fade { from { opacity: 0; } } }

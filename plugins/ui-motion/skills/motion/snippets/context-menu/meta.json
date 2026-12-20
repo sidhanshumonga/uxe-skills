@@ -1,0 +1,26 @@
+{
+  "id": "context-menu",
+  "name": "Context menu from the pointer",
+  "category": "surface",
+  "summary": "Right-click opens a menu that scales out from the exact pixel you clicked, flipping to stay on screen near edges.",
+  "useWhen": "Canvas apps, file browsers, editors with right-click actions.",
+  "avoidWhen": "Hiding actions that have no other way in; context menus aren't discoverable.",
+  "trigger": "on-event",
+  "duration": "180ms",
+  "easing": "cubic-bezier(.2,.9,.3,1)",
+  "tags": [
+    "context menu",
+    "right click",
+    "menu",
+    "canvas"
+  ],
+  "usage": "The demo opens near the bottom-right corner on purpose, to show the menu flipping up and left with its origin at the click point.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

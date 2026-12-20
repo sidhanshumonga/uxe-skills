@@ -1,0 +1,26 @@
+{
+  "id": "download-arrow",
+  "name": "Download arrow",
+  "category": "loading",
+  "summary": "The arrow drops into the tray, the tray fills, then it becomes a check.",
+  "useWhen": "Download and export buttons.",
+  "avoidWhen": "Downloads that start instantly via the browser; let the browser's own UI speak.",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "cubic-bezier(.6,0,.4,1)",
+  "tags": [
+    "download",
+    "export",
+    "button",
+    "file"
+  ],
+  "usage": "Loops for the demo. In an app play it once (animation-iteration-count: 1) when the file is ready.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

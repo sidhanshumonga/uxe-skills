@@ -1,0 +1,27 @@
+{
+  "id": "jelly-wobble",
+  "name": "Jelly press",
+  "category": "playful",
+  "summary": "The button squashes toward the exact spot you pressed, then wobbles back like jelly.",
+  "useWhen": "Big friendly buttons in games, kids' apps, playful brands.",
+  "avoidWhen": "Productivity UIs pressed hundreds of times a day.",
+  "trigger": "on-event",
+  "duration": "650ms",
+  "easing": "keyframed spring",
+  "tags": [
+    "button",
+    "jelly",
+    "squash",
+    "press",
+    "spring"
+  ],
+  "usage": "The squash is anchored at the pointer, so pressing a corner squishes into that corner.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

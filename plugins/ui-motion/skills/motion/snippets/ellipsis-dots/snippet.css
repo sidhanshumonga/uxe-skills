@@ -1,0 +1,5 @@
+.ux-ellipsis-dots { --ux-dur: 1500ms; font: 500 1.05rem system-ui, sans-serif; color: #3b3847; }
+.ux-ellipsis-dots i { font-style: normal; opacity: 0; animation: ux-ellipsis-dots var(--ux-dur) step-end infinite; }
+.ux-ellipsis-dots i:nth-child(2) { animation-delay: 250ms; } .ux-ellipsis-dots i:nth-child(3) { animation-delay: 500ms; }
+@keyframes ux-ellipsis-dots { 0% { opacity: 0; } 15% { opacity: 1; } 85% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-ellipsis-dots i { animation: none; opacity: 1; } }

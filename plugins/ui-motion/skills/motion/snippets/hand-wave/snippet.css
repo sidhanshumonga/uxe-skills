@@ -1,0 +1,6 @@
+.ux-hand-wave { --ux-dur: 1800ms; display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 800 1.7rem system-ui, sans-serif; }
+.ux-hand-wave-hand { display: inline-block; font-size: 2.4rem; transform-origin: 72% 82%; animation: ux-hand-wave var(--ux-dur) ease-in-out 200ms both; }
+.ux-hand-wave-text { display: inline-block; clip-path: inset(0 100% 0 0); animation: ux-hand-wave-text 600ms cubic-bezier(.65,0,.35,1) 350ms forwards; }
+@keyframes ux-hand-wave { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 10% { transform: rotate(0); opacity: 1; } 20% { transform: rotate(16deg); } 30% { transform: rotate(-8deg); } 40% { transform: rotate(16deg); } 50% { transform: rotate(-6deg); } 60% { transform: rotate(12deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }
+@keyframes ux-hand-wave-text { to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) { .ux-hand-wave-hand, .ux-hand-wave-text { animation: none; } .ux-hand-wave-text { clip-path: none; } }

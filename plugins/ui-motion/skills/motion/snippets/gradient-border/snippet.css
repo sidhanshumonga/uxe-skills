@@ -1,0 +1,6 @@
+.ux-gradient-border { --ux-dur: 4s; position: relative; width: 230px; padding: 2.5px; overflow: hidden; isolation: isolate; border-radius: 18px; background: #2a2833; }
+.ux-gradient-border::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 400px; height: 400px; margin: -200px 0 0 -200px; background: conic-gradient(from 0deg, transparent 0 50%, #7c5cff 68%, #ff5c8a 82%, #ffd166 94%, transparent 100%); animation: ux-gradient-border var(--ux-dur) linear infinite; }
+.ux-gradient-border-inner { display: grid; gap: 4px; padding: 22px; border-radius: 16px; background: #15141a; color: #fff; font: 500 .95rem system-ui, sans-serif; }
+.ux-gradient-border-inner b { font-size: 1.4rem; } .ux-gradient-border-inner span { color: #a6a2b0; }
+@keyframes ux-gradient-border { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) { .ux-gradient-border::before { animation: none; } }

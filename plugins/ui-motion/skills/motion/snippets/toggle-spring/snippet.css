@@ -1,0 +1,11 @@
+.ux-toggle-spring { --ux-dur: 420ms; display: inline-flex; align-items: center; gap: 12px; font: 500 1rem system-ui, sans-serif; cursor: pointer; }
+.ux-toggle-spring input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ux-toggle-spring-track { position: relative; width: 52px; height: 32px; border-radius: 999px; background: #d6d3dc; transition: background-color 200ms; }
+.ux-toggle-spring-thumb { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform var(--ux-dur) linear(0, 0.157, 0.48, 0.799, 1.027, 1.141, 1.161, 1.127, 1.072, 1.023, 0.99, 0.975, 0.977, 0.99, 1); }
+.ux-toggle-spring input:checked + .ux-toggle-spring-track { background: #2ebd85; }
+.ux-toggle-spring input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(20px); }
+.ux-toggle-spring:active .ux-toggle-spring-thumb { transform: scaleX(1.15); }
+.ux-toggle-spring:active input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(16px) scaleX(1.15); }
+.ux-toggle-spring input:focus-visible + .ux-toggle-spring-track { outline: 2px solid #2ebd85; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ux-toggle-spring-thumb { transition: none; } }

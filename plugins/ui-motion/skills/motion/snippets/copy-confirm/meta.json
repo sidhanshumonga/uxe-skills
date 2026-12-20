@@ -1,0 +1,26 @@
+{
+  "id": "copy-confirm",
+  "name": "Copy confirmation",
+  "category": "feedback",
+  "summary": "The copy icon swaps to a check with a quick rotate-in, then swaps back.",
+  "useWhen": "Copy buttons for code, links, invite codes and API keys.",
+  "avoidWhen": "Buttons whose action can fail silently; show an error state instead.",
+  "trigger": "on-event",
+  "duration": "1600ms",
+  "easing": "cubic-bezier(.2,.9,.3,1.3)",
+  "tags": [
+    "copy",
+    "clipboard",
+    "code",
+    "button",
+    "check"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

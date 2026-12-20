@@ -1,0 +1,5 @@
+.ux-tabs-indicator { --ux-dur: 380ms; position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: #ece8e0; }
+.ux-tabs-indicator button { position: relative; z-index: 1; padding: .55em 1em; border: 0; border-radius: 999px; background: none; color: #55525d; font: 600 .9rem system-ui, sans-serif; cursor: pointer; transition: color 200ms; }
+.ux-tabs-indicator button[aria-selected="true"] { color: #1f1f1f; }
+.ux-tabs-indicator-pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 100px; border-radius: 999px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); transform-origin: 0 50%; }
+@media (prefers-reduced-motion: reduce) { .ux-tabs-indicator button { transition: none; } }

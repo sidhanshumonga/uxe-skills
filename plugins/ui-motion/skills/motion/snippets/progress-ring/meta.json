@@ -1,0 +1,27 @@
+{
+  "id": "progress-ring",
+  "name": "Progress ring",
+  "category": "loading",
+  "summary": "A circular ring that fills to the current percentage, with the number in the middle.",
+  "useWhen": "Uploads, onboarding completion, goals and quotas.",
+  "avoidWhen": "Tiny sizes where the number won't fit; use a plain bar.",
+  "trigger": "on-event",
+  "duration": "600ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "progress",
+    "ring",
+    "circle",
+    "upload",
+    "svg"
+  ],
+  "usage": "Set --p (0–100) and aria-valuenow together; the ring animates between values on its own.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

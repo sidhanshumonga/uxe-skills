@@ -1,0 +1,11 @@
+.ux-aurora { --ux-dur: 18s; position: relative; display: grid; place-items: center; width: 280px; height: 200px; overflow: hidden; isolation: isolate; border-radius: 20px; background: #0c0b14; }
+.ux-aurora-sky { position: absolute; z-index: -1; inset: -20%; filter: blur(36px) saturate(1.3); opacity: .9; }
+.ux-aurora-sky i { position: absolute; width: 60%; height: 60%; border-radius: 50%; will-change: transform; }
+.ux-aurora-sky i:nth-child(1) { left: 0; top: 10%; background: #6a46ff; animation: ux-aurora-a var(--ux-dur) ease-in-out infinite alternate; }
+.ux-aurora-sky i:nth-child(2) { right: 0; top: 0; background: #00d4a6; animation: ux-aurora-b calc(var(--ux-dur) * .8) ease-in-out infinite alternate; }
+.ux-aurora-sky i:nth-child(3) { left: 25%; bottom: 0; background: #ff4d8d; animation: ux-aurora-c calc(var(--ux-dur) * 1.2) ease-in-out infinite alternate; }
+.ux-aurora h2 { margin: 0; color: #fff; font: 800 1.6rem system-ui, sans-serif; letter-spacing: -.02em; }
+@keyframes ux-aurora-a { to { transform: translate(40%, 20%) scale(1.2); } }
+@keyframes ux-aurora-b { to { transform: translate(-35%, 30%) scale(.8); } }
+@keyframes ux-aurora-c { to { transform: translate(15%, -40%) scale(1.3); } }
+@media (prefers-reduced-motion: reduce) { .ux-aurora-sky i { animation: none; } }

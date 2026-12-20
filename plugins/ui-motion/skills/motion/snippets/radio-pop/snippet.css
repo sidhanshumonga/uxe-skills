@@ -1,0 +1,9 @@
+.ux-radio-pop { --ux-dur: 300ms; display: grid; gap: 10px; border: 0; padding: 0; margin: 0; font: 500 1rem system-ui, sans-serif; }
+.ux-radio-pop legend { font-weight: 700; margin-bottom: 4px; }
+.ux-radio-pop label { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; }
+.ux-radio-pop input { appearance: none; position: relative; margin: 0; width: 22px; height: 22px; border: 2px solid #b9b5c2; border-radius: 50%; cursor: pointer; transition: border-color 150ms; }
+.ux-radio-pop input::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: #7c5cff; transform: scale(0); transition: transform 160ms ease-in; }
+.ux-radio-pop input:checked { border-color: #7c5cff; }
+.ux-radio-pop input:checked::after { transform: scale(1); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }
+.ux-radio-pop input:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .ux-radio-pop input::after, .ux-radio-pop input:checked::after { transition: none; } }

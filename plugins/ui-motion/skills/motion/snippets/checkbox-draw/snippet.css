@@ -1,0 +1,9 @@
+.ux-checkbox-draw { --ux-dur: 320ms; position: relative; display: inline-flex; align-items: center; gap: 12px; font: 500 1rem system-ui, sans-serif; cursor: pointer; }
+.ux-checkbox-draw input { appearance: none; margin: 0; width: 24px; height: 24px; border: 2px solid #b9b5c2; border-radius: 7px; background: #fff; cursor: pointer; transition: background-color 150ms, border-color 150ms; }
+.ux-checkbox-draw input:checked { background: #7c5cff; border-color: #7c5cff; animation: ux-checkbox-draw-press 220ms ease-out; }
+.ux-checkbox-draw input:focus-visible { outline: 2px solid #7c5cff; outline-offset: 2px; }
+.ux-checkbox-draw svg { position: absolute; left: 3px; width: 18px; height: 18px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; pointer-events: none; }
+.ux-checkbox-draw input:checked + svg { animation: ux-checkbox-draw var(--ux-dur) cubic-bezier(.65,0,.35,1) 60ms forwards; }
+@keyframes ux-checkbox-draw { to { stroke-dashoffset: 0; } }
+@keyframes ux-checkbox-draw-press { 50% { transform: scale(.88); } }
+@media (prefers-reduced-motion: reduce) { .ux-checkbox-draw input:checked, .ux-checkbox-draw input:checked + svg { animation: none; } .ux-checkbox-draw input:checked + svg { stroke-dashoffset: 0; } }

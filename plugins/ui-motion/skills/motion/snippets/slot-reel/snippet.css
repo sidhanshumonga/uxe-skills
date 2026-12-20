@@ -1,0 +1,12 @@
+.ux-slot-reel { --ux-dur: 1800ms; --h: 52px; display: grid; justify-items: center; gap: 12px; font: 700 1rem system-ui, sans-serif; }
+.ux-slot-reel-window { display: flex; gap: 6px; padding: 8px; border-radius: 16px; background: linear-gradient(#2b1d5e, #1a1238); box-shadow: inset 0 0 0 3px #ffd166; }
+.ux-slot-reel-window > span { --from: 0; --to: 0; display: grid; width: 56px; height: var(--h); overflow: hidden; border-radius: 10px; background: #fff; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }
+.ux-slot-reel-window b { display: grid; place-items: center; height: var(--h); font-size: 1.7rem; transform: translateY(calc(var(--to) * var(--h) * -1)); }
+.ux-slot-reel.is-spinning .ux-slot-reel-window b { animation: ux-slot-reel calc(var(--ux-dur) * var(--k, 1)) cubic-bezier(.15,.6,.25,1.12) both; }
+.ux-slot-reel-window > span:nth-child(1) { --k: .6; } .ux-slot-reel-window > span:nth-child(2) { --k: .8; } .ux-slot-reel-window > span:nth-child(3) { --k: 1; }
+.ux-slot-reel.is-win .ux-slot-reel-window { animation: ux-slot-reel-win 300ms ease-in-out 3; }
+.ux-slot-reel button { padding: .6em 1.6em; border: 0; border-radius: 999px; background: #ffd166; color: #2b1d5e; font: inherit; cursor: pointer; }
+.ux-slot-reel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@keyframes ux-slot-reel { from { transform: translateY(calc(var(--from) * var(--h) * -1)); } to { transform: translateY(calc(var(--to) * var(--h) * -1)); } }
+@keyframes ux-slot-reel-win { 50% { transform: scale(1.06); } }
+@media (prefers-reduced-motion: reduce) { .ux-slot-reel.is-spinning .ux-slot-reel-window b, .ux-slot-reel.is-win .ux-slot-reel-window { animation: none; } }

@@ -1,0 +1,5 @@
+.ux-slide-in-list { --ux-dur: 380ms; display: grid; gap: 8px; width: 240px; margin: 0; padding: 0; list-style: none; font: 500 .95rem system-ui, sans-serif; }
+.ux-slide-in-list li { padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); animation: ux-slide-in-list var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(min(var(--i, 0), 8) * 40ms); }
+.ux-slide-in-list li:nth-child(2) { --i: 1; } .ux-slide-in-list li:nth-child(3) { --i: 2; } .ux-slide-in-list li:nth-child(4) { --i: 3; } .ux-slide-in-list li:nth-child(5) { --i: 4; } .ux-slide-in-list li:nth-child(n+6) { --i: 5; }
+@keyframes ux-slide-in-list { from { opacity: 0; transform: translateX(-16px); } }
+@media (prefers-reduced-motion: reduce) { .ux-slide-in-list li { animation-name: ux-slide-in-list-fade; animation-delay: 0ms; } @keyframes ux-slide-in-list-fade { from { opacity: 0; } } }

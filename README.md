@@ -6,11 +6,11 @@
 [![Validate](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EBD85)](LICENSE)
 
-[![ui-motion: production-tested micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
+[![ui-motion: 110 measured micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
 
-**Skills and plugins that make AI-built UIs feel crafted.** `ui-motion` is a free, open-source library of UI animations (toasts, bottom sheets, skeleton loaders, success states, scroll reveals and more). It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
+**Skills and plugins that make AI-built UIs feel crafted.** `ui-motion` is a free, open-source library of 110 UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
 
-AI agents write working UI quickly, but the motion comes out generic: the same fade, the wrong duration, `transition: all`, and no reduced-motion handling. This repo gives your agent taste it can actually apply: a vetted library of micro-interactions from shipped products, the rules behind them, and a linter that catches janky motion the moment it's written.
+AI agents write working UI quickly, but the motion comes out generic: the same fade, the wrong duration, `transition: all`, and no reduced-motion handling. This repo gives your agent taste it can actually apply: a vetted library of micro-interactions (many lifted from shipped products, every one linted and performance-measured), the rules behind them, and a linter that catches janky motion the moment it's written.
 
 **See every animation live → [uxe.fyi/skills](https://www.uxe.fyi/skills)**
 
@@ -44,39 +44,120 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**29 animations**, each with a live demo and copyable code:
+**110 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
+| Feedback & delight | [Notification bell ring](https://www.uxe.fyi/skills/bell-shake) | A new notification arriving while the user is on the page. |
+| Feedback & delight | [Bookmark fill](https://www.uxe.fyi/skills/bookmark-fill) | Save-for-later, reading lists, wishlists. |
+| Feedback & delight | [Pointer ripple](https://www.uxe.fyi/skills/button-ripple) | Material-style buttons, list rows and cards that act as one big button. |
+| Feedback & delight | [Cart bump](https://www.uxe.fyi/skills/cart-bump) | Add-to-cart, add-to-bag, adding items to any collection in the header. |
+| Feedback & delight | [Checkbox draw](https://www.uxe.fyi/skills/checkbox-draw) | To-do items, consent boxes, multi-select lists. |
 | Feedback & delight | [Confetti burst](https://www.uxe.fyi/skills/confetti-burst) | Milestones: first project shipped, payment done, level complete. |
+| Feedback & delight | [Copy confirmation](https://www.uxe.fyi/skills/copy-confirm) | Copy buttons for code, links, invite codes and API keys. |
 | Feedback & delight | [Error shake](https://www.uxe.fyi/skills/error-shake) | Wrong PIN, invalid field on submit, rejected drop target. |
+| Feedback & delight | [Heart burst](https://www.uxe.fyi/skills/heart-burst) | Likes, favourites, saving something the user cares about. |
+| Feedback & delight | [Field valid check](https://www.uxe.fyi/skills/input-valid) | Email, username and code fields that can be validated as you type. |
+| Feedback & delight | [Drawn link underline](https://www.uxe.fyi/skills/link-underline) | Inline links in navigation and editorial text. |
+| Feedback & delight | [Magnetic button](https://www.uxe.fyi/skills/magnetic-button) | One hero call to action on a marketing page. |
+| Feedback & delight | [Password strength meter](https://www.uxe.fyi/skills/password-strength) | Sign-up and change-password forms. |
 | Feedback & delight | [Badge pop](https://www.uxe.fyi/skills/pop-badge) | Cart counts, unread badges, '+1', likes. |
+| Feedback & delight | [Radio pop](https://www.uxe.fyi/skills/radio-pop) | Single-choice lists: plans, shipping options, answers. |
+| Feedback & delight | [Swipe-away dismiss](https://www.uxe.fyi/skills/row-dismiss) | Clearing notifications, archiving inbox rows, removing list items. |
+| Feedback & delight | [Autosave indicator](https://www.uxe.fyi/skills/save-indicator) | Editors and forms that save automatically. |
+| Feedback & delight | [Send fly-away](https://www.uxe.fyi/skills/send-fly) | Send buttons in chat, email and feedback forms. |
 | Feedback & delight | [Spring arrival + haptic](https://www.uxe.fyi/skills/spring-arrival) | Arriving at a goal: workout logged, streak kept, check-in done. |
 | Feedback & delight | [Squash-and-stretch hop](https://www.uxe.fyi/skills/squash-hop) | Mascots, empty states, 'tap me' nudges, playful loaders. |
 | Feedback & delight | [Stamp slam](https://www.uxe.fyi/skills/stamp-slam) | Approvals, 'done', 'verified', winning a round: one decisive moment per screen. |
+| Feedback & delight | [Star rating fill](https://www.uxe.fyi/skills/star-rating) | Reviews, feedback prompts, rating a session. |
+| Feedback & delight | [Submit button morph](https://www.uxe.fyi/skills/submit-morph) | Form submits and payments where the request takes a moment. |
 | Feedback & delight | [Success check sequence](https://www.uxe.fyi/skills/success-check) | Payment or booking confirmation, account created, form sent. |
 | Feedback & delight | [Tap press + haptic](https://www.uxe.fyi/skills/tap-haptic) | Primary buttons in mobile web apps and PWAs. |
+| Feedback & delight | [Spring toggle switch](https://www.uxe.fyi/skills/toggle-spring) | Settings and preferences that apply immediately. |
+| Feedback & delight | [Vote count roll](https://www.uxe.fyi/skills/vote-roll) | Upvotes, likes counts, reaction counters. |
 | Loading & progress | [AI reading sweep](https://www.uxe.fyi/skills/ai-read-sweep) | 'Analysing your video', 'Reading document', any wait where the content itself is the subject. |
+| Loading & progress | [Button inline spinner](https://www.uxe.fyi/skills/button-spinner) | Buttons whose action takes a second or two and where the label should stay readable. |
 | Loading & progress | [Eased count-up](https://www.uxe.fyi/skills/count-up) | Dashboard stats, results reveals, 'you saved ₹4,200'. |
+| Loading & progress | [Countdown ring](https://www.uxe.fyi/skills/countdown-ring) | Resend-code timers, auto-advancing slides, timed quiz questions. |
+| Loading & progress | [Bouncing dots](https://www.uxe.fyi/skills/dots-bounce) | Inline 'working on it' states in buttons, chat and small panels. |
+| Loading & progress | [Download arrow](https://www.uxe.fyi/skills/download-arrow) | Download and export buttons. |
+| Loading & progress | [Ellipsis dots](https://www.uxe.fyi/skills/ellipsis-dots) | Inline status text: 'Connecting…', 'Uploading…', 'Generating…'. |
 | Loading & progress | [Flowing usage meter](https://www.uxe.fyi/skills/flow-meter) | Usage meters, uploads with unknown speed, 'syncing' bars. |
+| Loading & progress | [Image fade-in](https://www.uxe.fyi/skills/image-fade-in) | Photo grids, avatars, article images: anything that loads after the layout. |
+| Loading & progress | [Indeterminate bar](https://www.uxe.fyi/skills/progress-indeterminate) | Top-of-page or top-of-card loading where duration is unknown. |
+| Loading & progress | [Progress ring](https://www.uxe.fyi/skills/progress-ring) | Uploads, onboarding completion, goals and quotas. |
+| Loading & progress | [Pull-to-refresh spinner](https://www.uxe.fyi/skills/pull-spinner) | Mobile feeds and inboxes that refresh on pull. |
+| Loading & progress | [Searching radar](https://www.uxe.fyi/skills/search-radar) | Searching nearby: devices, people, places, matches. |
 | Loading & progress | [Skeleton shimmer](https://www.uxe.fyi/skills/skeleton-shimmer) | Content loads under ~3s where the layout is known. |
+| Loading & progress | [Arc spinner](https://www.uxe.fyi/skills/spinner-arc) | Indeterminate waits of a second or more inside a card, panel or page. |
+| Loading & progress | [Stepper progress](https://www.uxe.fyi/skills/stepper-progress) | Checkout, onboarding and multi-step forms. |
+| Loading & progress | [Thinking shimmer text](https://www.uxe.fyi/skills/thinking-text) | AI responses, search, analysis: short indeterminate waits with a label. |
 | Loading & progress | [Listening wave](https://www.uxe.fyi/skills/tick-wave) | Voice input, AI thinking, audio recording. |
+| Loading & progress | [Typewriter line](https://www.uxe.fyi/skills/typewriter) | Hero taglines, empty states, an AI assistant's first prompt suggestion. |
 | Loading & progress | [Typing dots](https://www.uxe.fyi/skills/typing-dots) | Chat, AI replies, collaborative presence. |
 | Loading & progress | [Undo toast with draining timer](https://www.uxe.fyi/skills/undo-toast-drain) | Destructive actions you allow undoing: delete, archive, send. |
+| Entrances & reveals | [Accordion reveal](https://www.uxe.fyi/skills/accordion-reveal) | FAQs, settings groups, filter panels built on <details>. |
+| Entrances & reveals | [Card flip-in](https://www.uxe.fyi/skills/card-flip-in) | Revealing results: quiz answers, matched profiles, drawn cards. |
+| Entrances & reveals | [Clip reveal](https://www.uxe.fyi/skills/clip-reveal) | Hero images, case-study covers, product shots. |
+| Entrances & reveals | [Curtain reveal](https://www.uxe.fyi/skills/curtain-reveal) | Editorial titles, portfolio project names, section intros. |
+| Entrances & reveals | [Fade up](https://www.uxe.fyi/skills/fade-up) | Sections, cards and text blocks appearing on load or route change. |
+| Entrances & reveals | [Hero settle](https://www.uxe.fyi/skills/hero-settle) | Landing page hero sections. |
 | Entrances & reveals | [Highlighter wipe](https://www.uxe.fyi/skills/highlighter-wipe) | The one phrase in a hero or result that matters most. |
 | Entrances & reveals | [Ken Burns photo](https://www.uxe.fyi/skills/ken-burns) | Hero photos, invitations, story covers. |
+| Entrances & reveals | [Letter cascade](https://www.uxe.fyi/skills/letter-cascade) | Short brand words, logos set in type, one-word celebratory titles. |
 | Entrances & reveals | [Logo settle loop](https://www.uxe.fyi/skills/logo-settle) | Splash screens, brand loaders, 'connecting' states. |
 | Entrances & reveals | [Ornament draw-on](https://www.uxe.fyi/skills/ornament-draw) | Invitations, certificates, editorial headers, section dividers. |
+| Entrances & reveals | [Scale in](https://www.uxe.fyi/skills/scale-in) | Popovers, menus, chips and small panels opening from a trigger. |
+| Entrances & reveals | [Scroll-linked fade](https://www.uxe.fyi/skills/scroll-fade) | Long-form pages, feature lists and case studies. |
+| Entrances & reveals | [Slide-in list](https://www.uxe.fyi/skills/slide-in-list) | Search results, notifications, the first render of a short list. |
 | Entrances & reveals | [Scroll stagger reveal](https://www.uxe.fyi/skills/stagger-reveal) | Feature grids, card lists, pricing tiers on marketing pages. |
+| Entrances & reveals | [Tag cascade](https://www.uxe.fyi/skills/tag-cascade) | Skills lists, filter chips, interests, AI-suggested labels. |
+| Entrances & reveals | [Word rise](https://www.uxe.fyi/skills/word-rise) | Hero headlines and section titles on marketing pages. |
+| Playful | [Balloon pop](https://www.uxe.fyi/skills/balloon-float) | Celebration screens, empty states with personality, kids' apps. |
 | Playful | [Card deal](https://www.uxe.fyi/skills/card-deal) | Card games, onboarding choices, 'pick one' moments. |
+| Playful | [Coin flip](https://www.uxe.fyi/skills/coin-flip) | Coin tosses, A/B pickers, 'who pays' games, decision helpers. |
+| Playful | [3D dice roll](https://www.uxe.fyi/skills/dice-roll) | Randomisers, 'surprise me' buttons, games, picking a winner. |
 | Playful | [Envelope open](https://www.uxe.fyi/skills/envelope-open) | Digital invites, gift reveals, 'you've got mail' moments. |
+| Playful | [Watching eyes](https://www.uxe.fyi/skills/eyes-follow) | Login screens (eyes cover when typing a password), 404 pages, mascots. |
+| Playful | [Firework burst](https://www.uxe.fyi/skills/firework-burst) | Big wins: first sale, goal reached, launch day, new year. |
+| Playful | [Split-flap clock](https://www.uxe.fyi/skills/flip-clock) | Countdowns to a launch, live counters, retro dashboards, event pages. |
+| Playful | [Gift unbox](https://www.uxe.fyi/skills/gift-open) | Rewards, referral bonuses, unlocking a feature, birthday surprises. |
+| Playful | [Hello wave](https://www.uxe.fyi/skills/hand-wave) | Onboarding greetings, profile intros, empty inbox, chatbot hello. |
+| Playful | [Heartbeat monitor](https://www.uxe.fyi/skills/heartbeat) | Health and fitness stats, 'live' system monitors, uptime pages with personality. |
+| Playful | [Jelly press](https://www.uxe.fyi/skills/jelly-wobble) | Big friendly buttons in games, kids' apps, playful brands. |
+| Playful | [Rocket launch](https://www.uxe.fyi/skills/rocket-launch) | Deploy, publish, launch and 'go live' buttons. |
+| Playful | [Slot machine reels](https://www.uxe.fyi/skills/slot-reel) | Prize draws, randomised rewards, 'spin for a discount', game UIs. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |
+| Surfaces & navigation | [Command palette](https://www.uxe.fyi/skills/command-palette) | Power-user navigation, actions search, docs search. |
+| Surfaces & navigation | [Context menu from the pointer](https://www.uxe.fyi/skills/context-menu) | Canvas apps, file browsers, editors with right-click actions. |
+| Surfaces & navigation | [Unfolding menu](https://www.uxe.fyi/skills/dropdown-menu) | Account menus, 'more' menus, action lists. |
+| Surfaces & navigation | [Speed-dial FAB](https://www.uxe.fyi/skills/fab-dial) | Mobile create menus: new note, photo, voice memo. |
+| Surfaces & navigation | [Modal from its button](https://www.uxe.fyi/skills/modal-pop) | Dialogs opened from a specific control: edit, share, details. |
 | Surfaces & navigation | [First-run nav hint](https://www.uxe.fyi/skills/nav-hint) | Pointing out a new tab or gesture after an update. |
+| Surfaces & navigation | [Expanding search](https://www.uxe.fyi/skills/search-expand) | Headers and toolbars where search is secondary but should be one tap away. |
+| Surfaces & navigation | [Segmented control with clean text inversion](https://www.uxe.fyi/skills/segmented-control) | View switchers (Day/Week/Month), billing period toggles, 2–4 options. |
+| Surfaces & navigation | [Depth drawer](https://www.uxe.fyi/skills/side-drawer) | Carts, filters, navigation drawers, detail panels. |
+| Surfaces & navigation | [Stretchy tab indicator](https://www.uxe.fyi/skills/tabs-indicator) | Tabs, filters, nav bars, any 'one of these is selected' row. |
+| Surfaces & navigation | [Stacked toasts](https://www.uxe.fyi/skills/toast-stack) | Apps that can fire several notifications in a row. |
+| Surfaces & navigation | [Gliding toolbar tooltip](https://www.uxe.fyi/skills/tooltip) | Icon toolbars, editor controls, compact nav rails. |
+| Surfaces & navigation | [Card-to-detail morph](https://www.uxe.fyi/skills/view-transition) | List-to-detail navigation: products, photos, articles, contacts. |
+| Ambient & attention | [Aurora backdrop](https://www.uxe.fyi/skills/aurora) | Hero backgrounds, login pages, AI product landing pages. |
 | Ambient & attention | [Breathing halo](https://www.uxe.fyi/skills/breathing-halo) | Calm or meditative screens, focus timers, hero backdrops. |
+| Ambient & attention | [Now-playing equalizer](https://www.uxe.fyi/skills/equalizer) | Audio players, 'now playing' rows, podcast and live-stream indicators. |
+| Ambient & attention | [Fireflies](https://www.uxe.fyi/skills/floating-particles) | Night-themed heroes, calm/meditation screens, game menus. |
 | Ambient & attention | [Glitch text](https://www.uxe.fyi/skills/glitch-text) | Game titles, 404 pages, cyberpunk-styled heroes. |
+| Ambient & attention | [Orbiting gradient border](https://www.uxe.fyi/skills/gradient-border) | One featured element: the recommended plan, a 'new' card, an AI input box. |
+| Ambient & attention | [3D tilt with glare](https://www.uxe.fyi/skills/hover-tilt) | Collectible cards, product shots, credit-card previews, portfolio covers. |
 | Ambient & attention | [Live presence sonar](https://www.uxe.fyi/skills/live-sonar) | 'Live' badges, online presence, recording indicators. |
 | Ambient & attention | [Seamless marquee](https://www.uxe.fyi/skills/marquee) | Logo walls, tickers, testimonial strips. |
+| Ambient & attention | [Multiplayer cursors](https://www.uxe.fyi/skills/multiplayer-cursor) | Collaboration product heroes, 'invite your team' empty states, demo screens. |
+| Ambient & attention | [Integration orbit](https://www.uxe.fyi/skills/orbit) | 'Works with everything' sections, integration pages, team/avatar showcases. |
+| Ambient & attention | [Scroll cue](https://www.uxe.fyi/skills/scroll-hint) | Full-height hero sections where content continues below the fold. |
+| Ambient & attention | [Reading progress bar](https://www.uxe.fyi/skills/scroll-progress) | Long articles, docs pages, changelogs. |
 | Ambient & attention | [Shine sweep](https://www.uxe.fyi/skills/shine-sweep) | One upgrade or promo CTA per screen. |
+| Ambient & attention | [Sparkle text](https://www.uxe.fyi/skills/sparkle-twinkle) | Highlighting 'new', 'pro', 'AI' or a reward amount. |
+| Ambient & attention | [Spotlight grid borders](https://www.uxe.fyi/skills/spotlight) | Feature grids and bento layouts on dark marketing pages. |
+| Ambient & attention | [Living wave divider](https://www.uxe.fyi/skills/wave-divider) | Section dividers on ocean, travel, audio and calm wellness brands. |
 <!-- catalog:end -->
 
 Every snippet:

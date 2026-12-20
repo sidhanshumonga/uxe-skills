@@ -1,0 +1,7 @@
+.ux-search-radar { --ux-dur: 2400ms; position: relative; width: 140px; height: 140px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle, transparent 0 22%, rgba(46,189,133,.25) 22.5% 23%, transparent 23.5% 46%, rgba(46,189,133,.25) 46.5% 47%, transparent 47.5%), #0f1f19; }
+.ux-search-radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(46,189,133,.55), transparent 25%); animation: ux-search-radar var(--ux-dur) linear infinite; }
+.ux-search-radar i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #5cf2b5; opacity: 0; animation: ux-search-radar-blip var(--ux-dur) ease-out infinite; }
+.ux-search-radar i:nth-of-type(1) { top: 28%; left: 62%; animation-delay: 300ms; } .ux-search-radar i:nth-of-type(2) { top: 64%; left: 70%; animation-delay: 900ms; } .ux-search-radar i:nth-of-type(3) { top: 58%; left: 24%; animation-delay: 1700ms; }
+@keyframes ux-search-radar { to { transform: rotate(360deg); } }
+@keyframes ux-search-radar-blip { 0% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1.2); } 40% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-search-radar-sweep { animation-duration: 8s; } .ux-search-radar i { animation: none; opacity: .8; } }

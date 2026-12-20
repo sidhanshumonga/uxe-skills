@@ -1,0 +1,26 @@
+{
+  "id": "scale-in",
+  "name": "Scale in",
+  "category": "entrance",
+  "summary": "The element grows from 92% with a fade, anchored to where it came from.",
+  "useWhen": "Popovers, menus, chips and small panels opening from a trigger.",
+  "avoidWhen": "Large full-width sections; scaling those feels like zooming the page.",
+  "trigger": "on-mount",
+  "duration": "220ms",
+  "easing": "cubic-bezier(.2,.9,.3,1.1)",
+  "tags": [
+    "scale",
+    "popover",
+    "menu",
+    "entrance"
+  ],
+  "usage": "Set --origin to the corner nearest the trigger (e.g. 'top right' for a menu opened from a right-aligned button).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,16 @@
+.ux-balloon-float { --ux-dur: 3200ms; position: relative; width: 140px; height: 190px; padding: 0; border: 0; background: none; cursor: pointer; }
+.ux-balloon-float-rig { position: absolute; left: 50%; top: 16px; width: 70px; margin-left: -35px; transform-origin: 50% 170px; animation: ux-balloon-float var(--ux-dur) ease-in-out infinite; }
+.ux-balloon-float-ball { display: block; width: 70px; height: 84px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: radial-gradient(circle at 32% 28%, #ffd0dc 0 8%, #ff5c8a 30%, #d8285c); }
+.ux-balloon-float-ball::after { content: ""; position: absolute; left: 50%; top: 82px; margin-left: -5px; border: 5px solid transparent; border-bottom: 7px solid #d8285c; transform: rotate(180deg); }
+.ux-balloon-float-string { display: block; width: 2px; height: 80px; margin: 6px auto 0; background: linear-gradient(#a8a3ae, transparent); }
+.ux-balloon-float i { position: absolute; left: 50%; top: 58px; width: 10px; height: 6px; border-radius: 2px; background: #ff5c8a; opacity: 0; }
+.ux-balloon-float i:nth-of-type(1) { --a: 0deg; } .ux-balloon-float i:nth-of-type(2) { --a: 60deg; } .ux-balloon-float i:nth-of-type(3) { --a: 120deg; background: #d8285c; } .ux-balloon-float i:nth-of-type(4) { --a: 180deg; } .ux-balloon-float i:nth-of-type(5) { --a: 240deg; background: #d8285c; } .ux-balloon-float i:nth-of-type(6) { --a: 300deg; }
+.ux-balloon-float.is-popped .ux-balloon-float-ball { animation: ux-balloon-float-pop 1600ms both; }
+.ux-balloon-float.is-popped .ux-balloon-float-string { animation: ux-balloon-float-fall 1600ms both; }
+.ux-balloon-float.is-popped i { animation: ux-balloon-float-shard 500ms cubic-bezier(.1,.8,.3,1) both; }
+.ux-balloon-float:focus-visible { outline: 2px solid #ff5c8a; outline-offset: 4px; border-radius: 12px; }
+@keyframes ux-balloon-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+@keyframes ux-balloon-float-pop { 0% { transform: scale(1.08); opacity: 1; } 4%, 70% { transform: scale(1.3); opacity: 0; } 71% { transform: translateY(160px) scale(1); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ux-balloon-float-fall { 0% { transform: none; opacity: 1; } 40% { transform: translateY(60px) rotate(12deg); opacity: 0; } 71% { transform: translateY(160px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ux-balloon-float-shard { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-10px); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-60px) rotate(90deg) scale(.5); } }
+@media (prefers-reduced-motion: reduce) { .ux-balloon-float-rig { animation: none; } .ux-balloon-float.is-popped .ux-balloon-float-ball, .ux-balloon-float.is-popped .ux-balloon-float-string, .ux-balloon-float.is-popped i { animation: none; } }

@@ -1,0 +1,4 @@
+.ux-magnetic-button { --ux-dur: 350ms; display: inline-block; padding: 30px; }
+.ux-magnetic-button button { padding: 1em 1.8em; border: 0; border-radius: 999px; background: #1f1f1f; color: #fff; font: 600 1rem system-ui, sans-serif; cursor: pointer; transform: translate(var(--x, 0), var(--y, 0)); transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-magnetic-button.is-near button { transition-duration: 120ms; }
+@media (prefers-reduced-motion: reduce) { .ux-magnetic-button button { transform: none; transition: none; } }

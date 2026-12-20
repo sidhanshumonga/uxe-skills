@@ -1,0 +1,27 @@
+{
+  "id": "balloon-float",
+  "name": "Balloon pop",
+  "category": "playful",
+  "summary": "A balloon bobs on a swaying string; tap it and it pops into shards while the string falls, then a new one floats up.",
+  "useWhen": "Celebration screens, empty states with personality, kids' apps.",
+  "avoidWhen": "Serious flows; and don't hide real actions behind it.",
+  "trigger": "loop",
+  "duration": "3200ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "balloon",
+    "pop",
+    "celebration",
+    "idle",
+    "playful"
+  ],
+  "usage": "The balloon is pure CSS (radial-gradient highlight plus a triangle knot); the rig sways from a pivot at the string's end.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "dice-roll",
+  "name": "3D dice roll",
+  "category": "playful",
+  "summary": "A real 3D die tumbles, bounces and lands on a random face, with its shadow tracking the hop.",
+  "useWhen": "Randomisers, 'surprise me' buttons, games, picking a winner.",
+  "avoidWhen": "Anything where the result matters seriously; it's a toy.",
+  "trigger": "on-event",
+  "duration": "1100ms",
+  "easing": "cubic-bezier(.15,.75,.3,1)",
+  "tags": [
+    "dice",
+    "3d",
+    "random",
+    "game",
+    "roll"
+  ],
+  "usage": "Faces are drawn with radial-gradient pips, so the whole die is six divs and no images.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

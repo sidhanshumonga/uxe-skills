@@ -1,0 +1,27 @@
+{
+  "id": "stepper-progress",
+  "name": "Stepper progress",
+  "category": "loading",
+  "summary": "Completed steps fill with a check and the line to the next step draws across.",
+  "useWhen": "Checkout, onboarding and multi-step forms.",
+  "avoidWhen": "More than ~5 steps; group them instead.",
+  "trigger": "on-event",
+  "duration": "450ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "stepper",
+    "wizard",
+    "checkout",
+    "onboarding",
+    "progress"
+  ],
+  "usage": "data-step is the number of completed steps. The connector uses scaleX, never width.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,8 @@
+.ux-row-dismiss { --ux-dur: 360ms; display: grid; gap: 8px; width: 280px; margin: 0; padding: 0; list-style: none; font: 500 .95rem system-ui, sans-serif; }
+.ux-row-dismiss li { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.ux-row-dismiss button { border: 0; background: none; color: #8a8794; cursor: pointer; font-size: .9rem; }
+.ux-row-dismiss li.is-leaving { animation: ux-row-dismiss-out var(--ux-dur) cubic-bezier(.4,0,.2,1) forwards; }
+.ux-row-dismiss li.is-shifting { animation: ux-row-dismiss-up 280ms cubic-bezier(.2,.8,.2,1); }
+@keyframes ux-row-dismiss-out { to { transform: translateX(110%); opacity: 0; } }
+@keyframes ux-row-dismiss-up { from { transform: translateY(var(--dy)); } }
+@media (prefers-reduced-motion: reduce) { .ux-row-dismiss li.is-leaving { animation-duration: 1ms; } .ux-row-dismiss li.is-shifting { animation: none; } }

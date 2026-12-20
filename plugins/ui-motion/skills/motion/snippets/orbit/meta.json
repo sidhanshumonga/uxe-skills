@@ -1,0 +1,27 @@
+{
+  "id": "orbit",
+  "name": "Integration orbit",
+  "category": "ambient",
+  "summary": "App icons circle your logo on two rings at different speeds, each one counter-rotating so it stays upright.",
+  "useWhen": "'Works with everything' sections, integration pages, team/avatar showcases.",
+  "avoidWhen": "Anywhere the icons need to be clicked; moving targets are hard to hit.",
+  "trigger": "loop",
+  "duration": "24s",
+  "easing": "linear",
+  "tags": [
+    "orbit",
+    "integrations",
+    "logos",
+    "rings",
+    "avatars"
+  ],
+  "usage": "The ring rotates one way and each icon rotates the other way by the same amount on the same clock, so icons travel the circle but never tilt.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

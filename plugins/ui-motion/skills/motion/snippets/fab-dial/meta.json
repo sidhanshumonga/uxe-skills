@@ -1,0 +1,27 @@
+{
+  "id": "fab-dial",
+  "name": "Speed-dial FAB",
+  "category": "surface",
+  "summary": "The + turns into ×, and three action buttons fan out on an arc with a springy stagger, each with its label.",
+  "useWhen": "Mobile create menus: new note, photo, voice memo.",
+  "avoidWhen": "Desktop layouts and more than 4 actions.",
+  "trigger": "on-event",
+  "duration": "360ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "fab",
+    "speed dial",
+    "mobile",
+    "menu",
+    "radial"
+  ],
+  "usage": "Each action sits on the arc via rotate(a) translateX(r) rotate(-a), so the icons stay upright; set --a per action to change the arc.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

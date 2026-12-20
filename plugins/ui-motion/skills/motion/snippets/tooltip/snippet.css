@@ -1,0 +1,8 @@
+.ux-tooltip { --ux-dur: 200ms; position: relative; display: inline-flex; gap: 4px; margin-top: 44px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1); }
+.ux-tooltip button { width: 38px; height: 38px; border: 0; border-radius: 8px; background: none; font: 600 1rem Georgia, serif; cursor: pointer; }
+.ux-tooltip button:hover, .ux-tooltip button:focus-visible { background: #f1eff6; outline: none; }
+.ux-tooltip-tip { position: absolute; bottom: calc(100% + 8px); left: 0; padding: 5px 9px; border-radius: 7px; background: #1f1f1f; color: #fff; font: 500 .78rem system-ui, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(var(--x, 0)) translateY(4px) scale(.96); transition: opacity 120ms, transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-tooltip-tip::after { content: ""; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #1f1f1f; }
+.ux-tooltip.is-tipping .ux-tooltip-tip { opacity: 1; transform: translateX(var(--x, 0)); }
+.ux-tooltip.is-cold .ux-tooltip-tip { transition: opacity 120ms; }
+@media (prefers-reduced-motion: reduce) { .ux-tooltip-tip { transition: opacity 120ms; } }

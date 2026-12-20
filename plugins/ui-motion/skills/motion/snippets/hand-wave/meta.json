@@ -1,0 +1,27 @@
+{
+  "id": "hand-wave",
+  "name": "Hello wave",
+  "category": "playful",
+  "summary": "A hand waves from the wrist with a natural rhythm, then rests; the greeting slides in beside it.",
+  "useWhen": "Onboarding greetings, profile intros, empty inbox, chatbot hello.",
+  "avoidWhen": "Repeated on every screen; wave once per session.",
+  "trigger": "on-mount",
+  "duration": "1800ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "wave",
+    "hello",
+    "greeting",
+    "emoji",
+    "onboarding"
+  ],
+  "usage": "The pivot sits at the wrist (72% 82%), which is what makes it read as a wave rather than a wobble.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

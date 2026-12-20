@@ -1,0 +1,27 @@
+{
+  "id": "scroll-hint",
+  "name": "Scroll cue",
+  "category": "ambient",
+  "summary": "A mouse outline whose wheel dot rolls down and fades, above chevrons that cascade, then the cue fades away once you scroll.",
+  "useWhen": "Full-height hero sections where content continues below the fold.",
+  "avoidWhen": "Pages where the fold is obvious; it's clutter there.",
+  "trigger": "loop",
+  "duration": "1800ms",
+  "easing": "cubic-bezier(.6,0,.4,1)",
+  "tags": [
+    "scroll",
+    "hint",
+    "hero",
+    "mouse",
+    "chevron",
+    "affordance"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

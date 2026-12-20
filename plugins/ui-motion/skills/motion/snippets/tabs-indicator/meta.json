@@ -1,0 +1,27 @@
+{
+  "id": "tabs-indicator",
+  "name": "Stretchy tab indicator",
+  "category": "surface",
+  "summary": "The active-tab pill stretches toward the new tab, its leading edge arriving first, then the trailing edge catches up.",
+  "useWhen": "Tabs, filters, nav bars, any 'one of these is selected' row.",
+  "avoidWhen": "Vertical lists with many items.",
+  "trigger": "on-event",
+  "duration": "380ms",
+  "easing": "two-phase stretch",
+  "tags": [
+    "tabs",
+    "indicator",
+    "navigation",
+    "pill",
+    "stretch"
+  ],
+  "usage": "Corner radius distorts slightly mid-stretch because of scaleX; at pill heights under ~40px it reads as a liquid stretch.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

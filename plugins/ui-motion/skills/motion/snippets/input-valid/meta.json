@@ -1,0 +1,26 @@
+{
+  "id": "input-valid",
+  "name": "Field valid check",
+  "category": "feedback",
+  "summary": "Once a field is valid, a check slides into its edge and the border turns green.",
+  "useWhen": "Email, username and code fields that can be validated as you type.",
+  "avoidWhen": "Fields validated on every keystroke from the first character; wait until blur or a valid value.",
+  "trigger": "on-event",
+  "duration": "260ms",
+  "easing": "cubic-bezier(.2,.9,.3,1.3)",
+  "tags": [
+    "form",
+    "validation",
+    "input",
+    "success"
+  ],
+  "usage": "Driven by the browser's own :valid state, so no JS. Keep the visible error message for invalid values too.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

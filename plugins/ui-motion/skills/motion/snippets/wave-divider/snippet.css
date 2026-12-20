@@ -1,0 +1,7 @@
+.ux-wave-divider { --ux-dur: 12s; position: relative; width: 280px; height: 180px; overflow: hidden; border-radius: 18px; background: linear-gradient(#ffe2b8, #ffc6a1); }
+.ux-wave-divider svg { position: absolute; left: 0; bottom: 0; width: 200%; height: 64px; animation: ux-wave-divider var(--ux-dur) linear infinite; }
+.ux-wave-divider svg:nth-child(1) { fill: #7fc8e8; opacity: .55; bottom: 26px; animation-duration: calc(var(--ux-dur) * 1.6); animation-direction: reverse; }
+.ux-wave-divider svg:nth-child(2) { fill: #3a9fd0; opacity: .7; bottom: 12px; animation-duration: calc(var(--ux-dur) * 1.2); }
+.ux-wave-divider svg:nth-child(3) { fill: #1f6fa8; }
+@keyframes ux-wave-divider { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ux-wave-divider svg { animation: none; } }

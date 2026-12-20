@@ -1,0 +1,25 @@
+{
+  "id": "dots-bounce",
+  "name": "Bouncing dots",
+  "category": "loading",
+  "summary": "Three dots hop one after another in a soft wave.",
+  "useWhen": "Inline 'working on it' states in buttons, chat and small panels.",
+  "avoidWhen": "Long waits with known progress; show a bar.",
+  "trigger": "loop",
+  "duration": "1100ms",
+  "easing": "cubic-bezier(.45,0,.55,1)",
+  "tags": [
+    "loader",
+    "dots",
+    "indeterminate",
+    "inline"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}
