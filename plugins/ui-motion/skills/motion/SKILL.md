@@ -1,6 +1,6 @@
 ---
 name: motion
-description: Adds, changes or reviews UI animation and micro-interactions on the web (CSS, Tailwind, React) or in SwiftUI, using a vetted library of 110 snippets, each linted and performance-measured. Use whenever a task involves transitions, hover or press states, loading or skeleton states, success or error feedback, toasts, sheets, scroll reveals, or making a UI "feel alive".
+description: Adds, changes or reviews UI animation and micro-interactions on the web (CSS, Tailwind, React) or in SwiftUI, using a vetted, growing library of 100+ snippets, each linted and performance-measured. Use whenever a task involves transitions, hover or press states, loading or skeleton states, success or error feedback, toasts, sheets, scroll reveals, or making a UI "feel alive".
 ---
 
 # Motion
