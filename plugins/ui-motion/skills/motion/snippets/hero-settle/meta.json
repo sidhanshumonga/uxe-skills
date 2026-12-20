@@ -1,0 +1,25 @@
+{
+  "id": "hero-settle",
+  "name": "Hero settle",
+  "category": "entrance",
+  "summary": "Eyebrow, headline, copy and button settle in as a sequence, each a beat after the last.",
+  "useWhen": "Landing page hero sections.",
+  "avoidWhen": "Anywhere the user returns often; play it once per session, not on every visit.",
+  "trigger": "on-mount",
+  "duration": "900ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "hero",
+    "landing",
+    "sequence",
+    "marketing"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

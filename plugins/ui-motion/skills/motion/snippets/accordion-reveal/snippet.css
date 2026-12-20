@@ -1,0 +1,9 @@
+.ux-accordion-reveal { --ux-dur: 260ms; width: 270px; border-radius: 14px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); font: 400 .95rem/1.45 system-ui, sans-serif; }
+.ux-accordion-reveal summary { display: flex; justify-content: space-between; gap: 10px; padding: 14px 16px; font-weight: 600; cursor: pointer; list-style: none; }
+.ux-accordion-reveal summary::-webkit-details-marker { display: none; }
+.ux-accordion-reveal summary::after { content: "›"; transform: rotate(90deg); transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-accordion-reveal[open] summary::after { transform: rotate(-90deg); }
+.ux-accordion-reveal p { margin: 0; padding: 0 16px 16px; color: #55525d; }
+.ux-accordion-reveal[open] p { animation: ux-accordion-reveal var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+@keyframes ux-accordion-reveal { from { opacity: 0; transform: translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .ux-accordion-reveal summary::after { transition: none; } .ux-accordion-reveal[open] p { animation: none; } }

@@ -1,0 +1,8 @@
+.ux-hero-settle { --ux-dur: 600ms; display: grid; justify-items: start; gap: 10px; max-width: 280px; font: 400 .95rem/1.4 system-ui, sans-serif; }
+.ux-hero-settle > * { margin: 0; animation: ux-hero-settle var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }
+.ux-hero-settle small { padding: 3px 10px; border-radius: 999px; background: #ece7ff; color: #5b3fd9; font-weight: 600; }
+.ux-hero-settle h2 { font: 800 1.8rem/1.1 system-ui, sans-serif; letter-spacing: -.02em; animation-delay: 80ms; }
+.ux-hero-settle p { color: #55525d; animation-delay: 160ms; }
+.ux-hero-settle a { padding: .7em 1.2em; border-radius: 10px; background: #1f1f1f; color: #fff; font-weight: 600; text-decoration: none; animation-delay: 240ms; }
+@keyframes ux-hero-settle { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { .ux-hero-settle > * { animation-name: ux-hero-settle-fade; animation-delay: 0ms; } @keyframes ux-hero-settle-fade { from { opacity: 0; } } }

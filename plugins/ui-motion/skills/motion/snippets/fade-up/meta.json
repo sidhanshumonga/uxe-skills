@@ -1,0 +1,25 @@
+{
+  "id": "fade-up",
+  "name": "Fade up",
+  "category": "entrance",
+  "summary": "Content rises a few pixels while fading in: the quiet default entrance.",
+  "useWhen": "Sections, cards and text blocks appearing on load or route change.",
+  "avoidWhen": "Content the user is waiting to read immediately (keep it under 300ms there).",
+  "trigger": "on-mount",
+  "duration": "500ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "fade",
+    "entrance",
+    "default",
+    "section"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

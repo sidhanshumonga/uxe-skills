@@ -1,0 +1,26 @@
+{
+  "id": "curtain-reveal",
+  "name": "Curtain reveal",
+  "category": "entrance",
+  "summary": "A solid panel slides across and off, uncovering the text underneath.",
+  "useWhen": "Editorial titles, portfolio project names, section intros.",
+  "avoidWhen": "UI labels and repeated elements.",
+  "trigger": "on-mount",
+  "duration": "900ms",
+  "easing": "cubic-bezier(.77,0,.18,1)",
+  "tags": [
+    "text",
+    "reveal",
+    "editorial",
+    "title",
+    "wipe"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

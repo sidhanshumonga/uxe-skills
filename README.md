@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**62 animations**, each with a live demo and copyable code:
+**74 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
@@ -96,11 +96,23 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Loading & progress | [Typewriter line](https://www.uxe.fyi/skills/typewriter) | Hero taglines, empty states, an AI assistant's first prompt suggestion. |
 | Loading & progress | [Typing dots](https://www.uxe.fyi/skills/typing-dots) | Chat, AI replies, collaborative presence. |
 | Loading & progress | [Undo toast with draining timer](https://www.uxe.fyi/skills/undo-toast-drain) | Destructive actions you allow undoing: delete, archive, send. |
+| Entrances & reveals | [Accordion reveal](https://www.uxe.fyi/skills/accordion-reveal) | FAQs, settings groups, filter panels built on <details>. |
+| Entrances & reveals | [Card flip-in](https://www.uxe.fyi/skills/card-flip-in) | Revealing results: quiz answers, matched profiles, drawn cards. |
+| Entrances & reveals | [Clip reveal](https://www.uxe.fyi/skills/clip-reveal) | Hero images, case-study covers, product shots. |
+| Entrances & reveals | [Curtain reveal](https://www.uxe.fyi/skills/curtain-reveal) | Editorial titles, portfolio project names, section intros. |
+| Entrances & reveals | [Fade up](https://www.uxe.fyi/skills/fade-up) | Sections, cards and text blocks appearing on load or route change. |
+| Entrances & reveals | [Hero settle](https://www.uxe.fyi/skills/hero-settle) | Landing page hero sections. |
 | Entrances & reveals | [Highlighter wipe](https://www.uxe.fyi/skills/highlighter-wipe) | The one phrase in a hero or result that matters most. |
 | Entrances & reveals | [Ken Burns photo](https://www.uxe.fyi/skills/ken-burns) | Hero photos, invitations, story covers. |
+| Entrances & reveals | [Letter cascade](https://www.uxe.fyi/skills/letter-cascade) | Short brand words, logos set in type, one-word celebratory titles. |
 | Entrances & reveals | [Logo settle loop](https://www.uxe.fyi/skills/logo-settle) | Splash screens, brand loaders, 'connecting' states. |
 | Entrances & reveals | [Ornament draw-on](https://www.uxe.fyi/skills/ornament-draw) | Invitations, certificates, editorial headers, section dividers. |
+| Entrances & reveals | [Scale in](https://www.uxe.fyi/skills/scale-in) | Popovers, menus, chips and small panels opening from a trigger. |
+| Entrances & reveals | [Scroll-linked fade](https://www.uxe.fyi/skills/scroll-fade) | Long-form pages, feature lists and case studies. |
+| Entrances & reveals | [Slide-in list](https://www.uxe.fyi/skills/slide-in-list) | Search results, notifications, the first render of a short list. |
 | Entrances & reveals | [Scroll stagger reveal](https://www.uxe.fyi/skills/stagger-reveal) | Feature grids, card lists, pricing tiers on marketing pages. |
+| Entrances & reveals | [Tag cascade](https://www.uxe.fyi/skills/tag-cascade) | Skills lists, filter chips, interests, AI-suggested labels. |
+| Entrances & reveals | [Word rise](https://www.uxe.fyi/skills/word-rise) | Hero headlines and section titles on marketing pages. |
 | Playful | [Card deal](https://www.uxe.fyi/skills/card-deal) | Card games, onboarding choices, 'pick one' moments. |
 | Playful | [Envelope open](https://www.uxe.fyi/skills/envelope-open) | Digital invites, gift reveals, 'you've got mail' moments. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |

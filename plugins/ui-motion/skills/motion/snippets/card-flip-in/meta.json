@@ -1,0 +1,26 @@
+{
+  "id": "card-flip-in",
+  "name": "Card flip-in",
+  "category": "entrance",
+  "summary": "Cards rotate in from edge-on around their vertical axis, one after another.",
+  "useWhen": "Revealing results: quiz answers, matched profiles, drawn cards.",
+  "avoidWhen": "Dashboards and data cards; the 3D turn is too theatrical for routine content.",
+  "trigger": "on-mount",
+  "duration": "600ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "card",
+    "3d",
+    "flip",
+    "reveal",
+    "stagger"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

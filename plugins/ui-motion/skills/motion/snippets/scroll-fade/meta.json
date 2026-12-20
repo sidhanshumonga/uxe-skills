@@ -1,0 +1,27 @@
+{
+  "id": "scroll-fade",
+  "name": "Scroll-linked fade",
+  "category": "entrance",
+  "summary": "Sections fade and rise as they enter the viewport, driven by scroll position with no JS.",
+  "useWhen": "Long-form pages, feature lists and case studies.",
+  "avoidWhen": "App screens and anything above the fold (it's already visible).",
+  "trigger": "in-view",
+  "duration": "scroll-driven",
+  "easing": "linear",
+  "tags": [
+    "scroll",
+    "view-timeline",
+    "in view",
+    "no js",
+    "section"
+  ],
+  "usage": "Uses CSS scroll-driven animations (animation-timeline: view()). Browsers without support simply show the content, which is the right fallback.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

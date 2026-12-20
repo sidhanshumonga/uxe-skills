@@ -1,0 +1,25 @@
+{
+  "id": "slide-in-list",
+  "name": "Slide-in list",
+  "category": "entrance",
+  "summary": "List rows slide in from the side one after another, 40ms apart.",
+  "useWhen": "Search results, notifications, the first render of a short list.",
+  "avoidWhen": "Lists longer than ~10 rows (cap the stagger) and re-renders on every keystroke.",
+  "trigger": "on-mount",
+  "duration": "380ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "list",
+    "stagger",
+    "entrance",
+    "results"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

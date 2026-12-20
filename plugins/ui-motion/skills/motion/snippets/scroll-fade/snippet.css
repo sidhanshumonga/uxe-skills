@@ -1,0 +1,7 @@
+.ux-scroll-fade { --ux-dur: 500ms; display: grid; gap: 14px; width: 240px; height: 200px; padding: 8px; overflow-y: auto; border-radius: 14px; background: #ece8e0; }
+.ux-scroll-fade section { display: grid; place-items: center; height: 120px; flex: none; border-radius: 12px; background: #fff; font: 700 1.2rem system-ui, sans-serif; }
+@supports (animation-timeline: view()) {
+  .ux-scroll-fade section { animation: ux-scroll-fade linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+}
+@keyframes ux-scroll-fade { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .ux-scroll-fade section { animation: none; } }

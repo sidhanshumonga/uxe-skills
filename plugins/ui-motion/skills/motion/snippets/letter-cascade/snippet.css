@@ -1,0 +1,4 @@
+.ux-letter-cascade { --ux-dur: 520ms; margin: 0; font: 900 3rem system-ui, sans-serif; color: #ff3d88; }
+.ux-letter-cascade span { display: inline-block; animation: ux-letter-cascade var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both; animation-delay: calc(var(--i) * 45ms); }
+@keyframes ux-letter-cascade { from { opacity: 0; transform: translateY(-.6em) rotate(-8deg); } }
+@media (prefers-reduced-motion: reduce) { .ux-letter-cascade span { animation: none; } }

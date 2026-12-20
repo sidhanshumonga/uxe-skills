@@ -1,0 +1,5 @@
+.ux-tag-cascade { --ux-dur: 320ms; display: flex; flex-wrap: wrap; gap: 8px; max-width: 260px; margin: 0; padding: 0; list-style: none; font: 600 .85rem system-ui, sans-serif; }
+.ux-tag-cascade li { padding: 6px 12px; border-radius: 999px; background: #ece7ff; color: #4a32c9; animation: ux-tag-cascade var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both; }
+.ux-tag-cascade li:nth-child(2) { animation-delay: 50ms; } .ux-tag-cascade li:nth-child(3) { animation-delay: 100ms; } .ux-tag-cascade li:nth-child(4) { animation-delay: 150ms; } .ux-tag-cascade li:nth-child(5) { animation-delay: 200ms; } .ux-tag-cascade li:nth-child(n+6) { animation-delay: 250ms; }
+@keyframes ux-tag-cascade { from { opacity: 0; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .ux-tag-cascade li { animation-name: ux-tag-cascade-fade; animation-delay: 0ms; } @keyframes ux-tag-cascade-fade { from { opacity: 0; } } }

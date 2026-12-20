@@ -1,0 +1,26 @@
+{
+  "id": "accordion-reveal",
+  "name": "Accordion reveal",
+  "category": "entrance",
+  "summary": "Opening a disclosure fades and slides its content in; the chevron turns.",
+  "useWhen": "FAQs, settings groups, filter panels built on <details>.",
+  "avoidWhen": "Content that must animate its own height smoothly in old browsers (this uses ::details-content where supported).",
+  "trigger": "on-event",
+  "duration": "260ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "accordion",
+    "details",
+    "faq",
+    "disclosure"
+  ],
+  "usage": "The panel's height snaps open; only the content fades and slides, so nothing below is pushed around frame by frame.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

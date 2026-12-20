@@ -1,0 +1,26 @@
+{
+  "id": "clip-reveal",
+  "name": "Clip reveal",
+  "category": "entrance",
+  "summary": "An image or block is wiped open from one edge with clip-path, like a curtain sliding back.",
+  "useWhen": "Hero images, case-study covers, product shots.",
+  "avoidWhen": "Small UI elements; at small sizes it just looks like a glitch.",
+  "trigger": "on-mount",
+  "duration": "700ms",
+  "easing": "cubic-bezier(.77,0,.18,1)",
+  "tags": [
+    "image",
+    "clip-path",
+    "reveal",
+    "hero",
+    "wipe"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

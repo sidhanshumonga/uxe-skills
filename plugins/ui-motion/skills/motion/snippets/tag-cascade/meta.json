@@ -1,0 +1,25 @@
+{
+  "id": "tag-cascade",
+  "name": "Tag cascade",
+  "category": "entrance",
+  "summary": "Tags pop in one after another with a small spring, like they're being placed.",
+  "useWhen": "Skills lists, filter chips, interests, AI-suggested labels.",
+  "avoidWhen": "Tag clouds of more than ~15 items.",
+  "trigger": "on-mount",
+  "duration": "320ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "tags",
+    "chips",
+    "stagger",
+    "pills"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}
