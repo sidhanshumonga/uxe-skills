@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**110 animations**, each with a live demo and copyable code:
+**100+ animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
