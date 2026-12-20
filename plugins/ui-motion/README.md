@@ -1,6 +1,6 @@
 # ui-motion
 
-Purposeful, accessible UI motion for AI coding agents. The plugin bundles 29 production-tested micro-interactions (feedback, loading, entrances, surfaces, ambient and playful), the timing and performance rules behind them, and a lint hook that flags layout-triggering animations and missing `prefers-reduced-motion` handling right after Claude edits a file.
+Purposeful, accessible UI motion for AI coding agents. The plugin bundles 110 micro-interactions, 29 of them lifted from shipped projects and every one linted and performance-measured (feedback, loading, entrances, surfaces, ambient and playful), the timing and performance rules behind them, and a lint hook that flags layout-triggering animations and missing `prefers-reduced-motion` handling right after Claude edits a file.
 
 ## Install
 
