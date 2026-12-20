@@ -1,6 +1,6 @@
 {
   "name": "ui-a11y",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Interaction accessibility for AI-built UIs: visible focus, focus that goes somewhere sensible after dialogs and route changes, keyboard support for every control, names for icon buttons, touch targets and live announcements. Includes a linter that runs after every edit and an audit command.",
   "author": {
     "name": "Sidhanshu Monga",

@@ -5,7 +5,7 @@ description: Makes interactive UI usable with a keyboard, a screen reader, zoom 
 
 # Interaction accessibility
 
-Every control must be reachable, operable and understandable without a mouse and without sight. Start with native HTML; add ARIA only when no native element does the job.
+Every control must be reachable, operable and understandable without a mouse and without sight. Start with native HTML; add ARIA only when no native element does the job. The rules follow WCAG 2.2 (level AA) and the WAI-ARIA Authoring Practices.
 
 ## 1. Use the real element
 
@@ -61,7 +61,7 @@ Modals trap focus (Tab cycles inside), close on Escape, and make the page behind
 
 ## 6. Size, zoom and motion
 
-- Targets are at least 24×24 CSS px, with 44×44 recommended on touch. Pad small icons rather than enlarging the glyph.
+- Targets are at least 24×24 CSS px (WCAG 2.2, 2.5.8 Target Size (Minimum)), with 44×44 recommended on touch. Pad small icons rather than enlarging the glyph.
 - Content works at 200% zoom and 320px width without horizontal scrolling. Never disable pinch zoom (`user-scalable=no`, `maximum-scale=1`).
 - Text contrast is at least 4.5:1 (3:1 for large text and UI component boundaries).
 - Respect `prefers-reduced-motion` (the `ui-motion` plugin covers this).
