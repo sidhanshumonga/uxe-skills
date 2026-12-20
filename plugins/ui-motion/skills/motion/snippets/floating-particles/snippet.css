@@ -1,0 +1,5 @@
+.ux-floating-particles { --ux-dur: 9s; position: relative; width: 280px; height: 190px; overflow: hidden; border-radius: 18px; background: radial-gradient(ellipse at 50% 110%, #1d3a2e, #07110d 70%); }
+.ux-floating-particles i { position: absolute; left: var(--x); top: var(--y); width: 6px; height: 6px; border-radius: 50%; background: radial-gradient(#fffbd0, #e9ff70 40%, transparent 70%); box-shadow: 0 0 10px 3px rgba(220,255,100,.35); animation: ux-floating-particles-drift var(--t) ease-in-out var(--d) infinite alternate, ux-floating-particles-glow 2.4s ease-in-out calc(var(--d) * -1) infinite; }
+@keyframes ux-floating-particles-drift { 0% { transform: translate(0, 0); } 33% { transform: translate(14px, -18px); } 66% { transform: translate(-10px, -30px); } 100% { transform: translate(8px, -44px); } }
+@keyframes ux-floating-particles-glow { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-floating-particles i { animation: ux-floating-particles-glow 4s ease-in-out infinite; } }

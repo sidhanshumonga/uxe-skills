@@ -1,0 +1,28 @@
+{
+  "id": "hover-tilt",
+  "name": "3D tilt with glare",
+  "category": "ambient",
+  "summary": "The card tilts toward the pointer in 3D, its content floats above the surface, and a glare sweeps across like light on a glossy card.",
+  "useWhen": "Collectible cards, product shots, credit-card previews, portfolio covers.",
+  "avoidWhen": "Cards with dense text or forms; tilting text hurts readability.",
+  "trigger": "on-event",
+  "duration": "400ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "tilt",
+    "3d",
+    "card",
+    "glare",
+    "hover",
+    "parallax"
+  ],
+  "usage": "Text sits at translateZ(30px) inside a preserve-3d card, so it parallaxes against the surface as the card turns.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

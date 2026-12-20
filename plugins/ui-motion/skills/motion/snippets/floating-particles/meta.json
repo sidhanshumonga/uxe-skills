@@ -1,0 +1,28 @@
+{
+  "id": "floating-particles",
+  "name": "Fireflies",
+  "category": "ambient",
+  "summary": "Tiny glowing points drift on slow wandering paths and pulse gently, each on its own rhythm.",
+  "useWhen": "Night-themed heroes, calm/meditation screens, game menus.",
+  "avoidWhen": "Productivity screens; peripheral motion competes for attention.",
+  "trigger": "loop",
+  "duration": "9s",
+  "easing": "ease-in-out",
+  "tags": [
+    "particles",
+    "fireflies",
+    "ambient",
+    "night",
+    "calm",
+    "glow"
+  ],
+  "usage": "Each particle has its own duration and delay (--t, --d) so the swarm never visibly loops. Reduced motion keeps the gentle glow but stops the drift.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

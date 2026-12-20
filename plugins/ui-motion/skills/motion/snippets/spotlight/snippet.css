@@ -1,0 +1,7 @@
+.ux-spotlight { --ux-dur: 300ms; position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 1px; width: 260px; padding: 1px; overflow: hidden; isolation: isolate; border-radius: 16px; background: #26242e; font: 600 .95rem system-ui, sans-serif; }
+.ux-spotlight > div { display: grid; place-items: center; height: 80px; background: rgba(18,17,23,.9); color: #e8e6ee; }
+.ux-spotlight > div:first-of-type { border-radius: 15px 0 0 0; } .ux-spotlight > div:nth-of-type(2) { border-radius: 0 15px 0 0; } .ux-spotlight > div:nth-of-type(3) { border-radius: 0 0 0 15px; } .ux-spotlight > div:last-of-type { border-radius: 0 0 15px 0; }
+.ux-spotlight-light { position: absolute; z-index: -1; left: 0; top: 0; width: 200px; height: 200px; margin: -100px 0 0 -100px; border-radius: 50%; background: radial-gradient(circle, rgba(190,165,255,1), rgba(124,92,255,.45) 40%, transparent 70%); transform: translate(var(--x, 60px), var(--y, 40px)); opacity: var(--o, 1); transition: opacity var(--ux-dur); }
+.ux-spotlight.is-idle .ux-spotlight-light { animation: ux-spotlight-idle 6s ease-in-out infinite; }
+@keyframes ux-spotlight-idle { 0%, 100% { transform: translate(40px, 30px); } 50% { transform: translate(220px, 140px); } }
+@media (prefers-reduced-motion: reduce) { .ux-spotlight.is-idle .ux-spotlight-light { animation: none; } }

@@ -1,0 +1,28 @@
+{
+  "id": "gradient-border",
+  "name": "Orbiting gradient border",
+  "category": "ambient",
+  "summary": "A band of colour travels around the card's border forever, like light running along a neon tube.",
+  "useWhen": "One featured element: the recommended plan, a 'new' card, an AI input box.",
+  "avoidWhen": "More than one element per screen; it stops meaning 'look here'.",
+  "trigger": "loop",
+  "duration": "4s",
+  "easing": "linear",
+  "tags": [
+    "border",
+    "gradient",
+    "conic",
+    "glow",
+    "featured",
+    "pricing"
+  ],
+  "usage": "The light is an oversized conic gradient spinning behind the card with transform: rotate. No @property or animated background, so it stays on the compositor.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "multiplayer-cursor",
+  "name": "Multiplayer cursors",
+  "category": "ambient",
+  "summary": "Teammates' cursors glide around a canvas on smooth curved paths with their name tags, pausing and clicking like real people.",
+  "useWhen": "Collaboration product heroes, 'invite your team' empty states, demo screens.",
+  "avoidWhen": "Real presence data; drive the transforms from your sync layer instead.",
+  "trigger": "loop",
+  "duration": "8s",
+  "easing": "ease-in-out",
+  "tags": [
+    "cursor",
+    "multiplayer",
+    "collaboration",
+    "presence",
+    "figma",
+    "offset-path"
+  ],
+  "usage": "Cursors ride offset-path curves. The holds in the keyframes (22–30%, 55–62%) are what make them feel human: people stop, read, then move on.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

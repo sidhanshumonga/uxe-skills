@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**98 animations**, each with a live demo and copyable code:
+**110 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
@@ -141,11 +141,23 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Surfaces & navigation | [Stacked toasts](https://www.uxe.fyi/skills/toast-stack) | Apps that can fire several notifications in a row. |
 | Surfaces & navigation | [Gliding toolbar tooltip](https://www.uxe.fyi/skills/tooltip) | Icon toolbars, editor controls, compact nav rails. |
 | Surfaces & navigation | [Card-to-detail morph](https://www.uxe.fyi/skills/view-transition) | List-to-detail navigation: products, photos, articles, contacts. |
+| Ambient & attention | [Aurora backdrop](https://www.uxe.fyi/skills/aurora) | Hero backgrounds, login pages, AI product landing pages. |
 | Ambient & attention | [Breathing halo](https://www.uxe.fyi/skills/breathing-halo) | Calm or meditative screens, focus timers, hero backdrops. |
+| Ambient & attention | [Now-playing equalizer](https://www.uxe.fyi/skills/equalizer) | Audio players, 'now playing' rows, podcast and live-stream indicators. |
+| Ambient & attention | [Fireflies](https://www.uxe.fyi/skills/floating-particles) | Night-themed heroes, calm/meditation screens, game menus. |
 | Ambient & attention | [Glitch text](https://www.uxe.fyi/skills/glitch-text) | Game titles, 404 pages, cyberpunk-styled heroes. |
+| Ambient & attention | [Orbiting gradient border](https://www.uxe.fyi/skills/gradient-border) | One featured element: the recommended plan, a 'new' card, an AI input box. |
+| Ambient & attention | [3D tilt with glare](https://www.uxe.fyi/skills/hover-tilt) | Collectible cards, product shots, credit-card previews, portfolio covers. |
 | Ambient & attention | [Live presence sonar](https://www.uxe.fyi/skills/live-sonar) | 'Live' badges, online presence, recording indicators. |
 | Ambient & attention | [Seamless marquee](https://www.uxe.fyi/skills/marquee) | Logo walls, tickers, testimonial strips. |
+| Ambient & attention | [Multiplayer cursors](https://www.uxe.fyi/skills/multiplayer-cursor) | Collaboration product heroes, 'invite your team' empty states, demo screens. |
+| Ambient & attention | [Integration orbit](https://www.uxe.fyi/skills/orbit) | 'Works with everything' sections, integration pages, team/avatar showcases. |
+| Ambient & attention | [Scroll cue](https://www.uxe.fyi/skills/scroll-hint) | Full-height hero sections where content continues below the fold. |
+| Ambient & attention | [Reading progress bar](https://www.uxe.fyi/skills/scroll-progress) | Long articles, docs pages, changelogs. |
 | Ambient & attention | [Shine sweep](https://www.uxe.fyi/skills/shine-sweep) | One upgrade or promo CTA per screen. |
+| Ambient & attention | [Sparkle text](https://www.uxe.fyi/skills/sparkle-twinkle) | Highlighting 'new', 'pro', 'AI' or a reward amount. |
+| Ambient & attention | [Spotlight grid borders](https://www.uxe.fyi/skills/spotlight) | Feature grids and bento layouts on dark marketing pages. |
+| Ambient & attention | [Living wave divider](https://www.uxe.fyi/skills/wave-divider) | Section dividers on ocean, travel, audio and calm wellness brands. |
 <!-- catalog:end -->
 
 Every snippet:

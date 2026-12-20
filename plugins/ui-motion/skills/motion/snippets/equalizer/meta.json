@@ -1,0 +1,28 @@
+{
+  "id": "equalizer",
+  "name": "Now-playing equalizer",
+  "category": "ambient",
+  "summary": "Five bars bounce at independent rhythms next to the track, so it never looks like a repeating loop; they settle flat when paused.",
+  "useWhen": "Audio players, 'now playing' rows, podcast and live-stream indicators.",
+  "avoidWhen": "Implying real audio analysis; it's an indicator, not a visualiser.",
+  "trigger": "loop",
+  "duration": "1100ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "audio",
+    "music",
+    "equalizer",
+    "now playing",
+    "player",
+    "bars"
+  ],
+  "usage": "Five coprime-ish durations (700–1500ms) with negative delays mean the combined pattern takes minutes to repeat.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

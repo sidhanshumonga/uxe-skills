@@ -1,0 +1,28 @@
+{
+  "id": "sparkle-twinkle",
+  "name": "Sparkle text",
+  "category": "ambient",
+  "summary": "Four-point sparkles pop in and out at random spots around a word, each one spinning slightly as it appears.",
+  "useWhen": "Highlighting 'new', 'pro', 'AI' or a reward amount.",
+  "avoidWhen": "Body text, or more than one sparkly thing per screen.",
+  "trigger": "loop",
+  "duration": "700ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "sparkle",
+    "twinkle",
+    "highlight",
+    "new",
+    "magic",
+    "ai"
+  ],
+  "usage": "Half the sparkles render behind the text and half in front, which gives depth. The star shape is one path.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}
