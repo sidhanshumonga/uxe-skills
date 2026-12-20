@@ -1,0 +1,30 @@
+{
+  "id": "undo-toast-drain",
+  "name": "Undo toast with draining timer",
+  "category": "loading",
+  "summary": "A toast whose bar drains until the undo window closes. Hover pauses it.",
+  "useWhen": "Destructive actions you allow undoing: delete, archive, send.",
+  "avoidWhen": "Messages without an action. A timer with nothing to do is just pressure.",
+  "trigger": "on-event",
+  "duration": "5000ms",
+  "easing": "linear",
+  "tags": [
+    "toast",
+    "undo",
+    "timer",
+    "delete",
+    "snackbar"
+  ],
+  "usage": "The timer uses scaleX, not width, so it never triggers layout. It also keeps running with reduced motion, because the undo deadline is real.",
+  "credit": [
+    {
+      "project": "uxe.fyi",
+      "url": "https://uxe.fyi"
+    },
+    {
+      "project": "ai-apps-store"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "tick-wave",
+  "name": "Listening wave",
+  "category": "loading",
+  "summary": "Five bars breathing in a wave. Reads as 'listening' or 'thinking'.",
+  "useWhen": "Voice input, AI thinking, audio recording.",
+  "avoidWhen": "Silent background work. It implies sound or speech.",
+  "trigger": "loop",
+  "duration": "1000ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "voice",
+    "audio",
+    "thinking",
+    "ai",
+    "equalizer"
+  ],
+  "credit": [
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

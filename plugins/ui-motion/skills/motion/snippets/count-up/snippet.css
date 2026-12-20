@@ -1,0 +1,5 @@
+.ux-count-up {
+  font: 700 2rem system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}

@@ -1,0 +1,25 @@
+{
+  "name": "ui-motion",
+  "version": "0.1.0",
+  "description": "29 production-tested micro-interactions, motion rules and an animation linter that runs after every edit.",
+  "author": {
+    "name": "Sidhanshu Monga",
+    "url": "https://uxe.fyi"
+  },
+  "homepage": "https://uxe.fyi/skills",
+  "repository": "https://github.com/sidhanshumonga/uxe-skills",
+  "license": "MIT",
+  "keywords": [
+    "animation",
+    "motion",
+    "css",
+    "micro-interactions",
+    "ui",
+    "accessibility",
+    "swiftui"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "network": {
+    "hosts": []
+  }
+}

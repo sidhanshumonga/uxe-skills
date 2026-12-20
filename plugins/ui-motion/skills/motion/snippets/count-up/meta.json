@@ -1,0 +1,27 @@
+{
+  "id": "count-up",
+  "name": "Eased count-up",
+  "category": "loading",
+  "summary": "Numbers count up with an ease-out curve and tabular digits, so nothing jitters.",
+  "useWhen": "Dashboard stats, results reveals, 'you saved ₹4,200'.",
+  "avoidWhen": "Values the user needs to read instantly, like prices at checkout.",
+  "trigger": "in-view",
+  "duration": "1000ms",
+  "easing": "easeOutCubic",
+  "tags": [
+    "number",
+    "stat",
+    "dashboard",
+    "counter"
+  ],
+  "credit": [
+    {
+      "project": "hum"
+    },
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "highlighter-wipe",
+  "name": "Highlighter wipe",
+  "category": "entrance",
+  "summary": "A marker stroke sweeps behind a phrase, left to right, like someone highlighting it.",
+  "useWhen": "The one phrase in a hero or result that matters most.",
+  "avoidWhen": "Body copy. More than one per view cancels the effect.",
+  "trigger": "in-view",
+  "duration": "700ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "text",
+    "hero",
+    "emphasis",
+    "marketing"
+  ],
+  "usage": "Pair with stagger-reveal's observer to start it when scrolled into view. The original used clip-path; this version uses scaleX so it stays on the compositor.",
+  "credit": [
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

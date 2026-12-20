@@ -1,0 +1,28 @@
+{
+  "id": "shine-sweep",
+  "name": "Shine sweep",
+  "category": "ambient",
+  "summary": "A gloss streak crosses a button every few seconds, then rests.",
+  "useWhen": "One upgrade or promo CTA per screen.",
+  "avoidWhen": "Regular buttons, or more than one per view.",
+  "trigger": "loop",
+  "duration": "3200ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "cta",
+    "upgrade",
+    "promo",
+    "button",
+    "gloss"
+  ],
+  "credit": [
+    {
+      "project": "cah-game"
+    },
+    {
+      "project": "mindra"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

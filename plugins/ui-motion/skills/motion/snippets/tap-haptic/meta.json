@@ -1,0 +1,25 @@
+{
+  "id": "tap-haptic",
+  "name": "Tap press + haptic",
+  "category": "feedback",
+  "summary": "Buttons that compress under your thumb, with an optional short vibration on Android.",
+  "useWhen": "Primary buttons in mobile web apps and PWAs.",
+  "avoidWhen": "Desktop-only UIs. Skip the vibration for anything frequent.",
+  "trigger": "on-event",
+  "duration": "120ms",
+  "easing": "cubic-bezier(.2,0,0,1)",
+  "tags": [
+    "press",
+    "button",
+    "haptic",
+    "mobile",
+    "pwa"
+  ],
+  "credit": [
+    {
+      "project": "calm-world"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

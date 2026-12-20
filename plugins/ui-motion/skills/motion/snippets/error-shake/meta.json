@@ -1,0 +1,28 @@
+{
+  "id": "error-shake",
+  "name": "Error shake",
+  "category": "feedback",
+  "summary": "A short horizontal shake that says 'no' without a dialog.",
+  "useWhen": "Wrong PIN, invalid field on submit, rejected drop target.",
+  "avoidWhen": "Errors the user cannot fix right there. Pair with a visible message, never alone.",
+  "trigger": "on-event",
+  "duration": "420ms",
+  "easing": "cubic-bezier(.36,.07,.19,.97)",
+  "tags": [
+    "error",
+    "invalid",
+    "form",
+    "pin"
+  ],
+  "usage": "Replay with el.classList.remove('ux-error-shake'); requestAnimationFrame(() => el.classList.add('ux-error-shake')). Always show the message too.",
+  "credit": [
+    {
+      "project": "cah-game"
+    },
+    {
+      "project": "calm-world"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

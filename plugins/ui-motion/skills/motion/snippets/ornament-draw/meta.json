@@ -1,0 +1,25 @@
+{
+  "id": "ornament-draw",
+  "name": "Ornament draw-on",
+  "category": "entrance",
+  "summary": "Decorative line art draws itself in. pathLength=1 means no JS measurement.",
+  "useWhen": "Invitations, certificates, editorial headers, section dividers.",
+  "avoidWhen": "Icons in controls. Drawing delays recognition.",
+  "trigger": "on-mount",
+  "duration": "1600ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "svg",
+    "line-art",
+    "wedding",
+    "editorial",
+    "divider"
+  ],
+  "credit": [
+    {
+      "project": "wedding-planner"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

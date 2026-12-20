@@ -1,0 +1,14 @@
+{
+  "name": "uxe-skills",
+  "description": "Skills and plugins that make AI-built UIs feel crafted, from uxe.fyi.",
+  "owner": { "name": "Sidhanshu Monga", "url": "https://uxe.fyi" },
+  "plugins": [
+    {
+      "name": "ui-motion",
+      "source": "./plugins/ui-motion",
+      "description": "29 production-tested micro-interactions, motion rules and an animation linter that runs after every edit.",
+      "category": "design",
+      "homepage": "https://uxe.fyi/skills"
+    }
+  ]
+}

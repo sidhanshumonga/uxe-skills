@@ -1,0 +1,115 @@
+#!/usr/bin/env node
+// Validates every snippet and generates the catalog files the skill and the uxe.fyi gallery read.
+//   node scripts/build.mjs          validate + write generated files
+//   node scripts/build.mjs --check  validate + fail if generated files are out of date (CI)
+import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { lintSource, keyframeBlocks } from '../plugins/ui-motion/skills/motion/scripts/lint-motion.mjs';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
+const SKILL = join(ROOT, 'plugins/ui-motion/skills/motion');
+const SNIPPETS = join(SKILL, 'snippets');
+const CHECK = process.argv.includes('--check');
+
+const CATEGORIES = {
+  feedback: 'Feedback & delight: confirm that something happened',
+  loading: 'Loading & progress: make waiting feel shorter and honest',
+  entrance: 'Entrances & reveals: bring content in with intent',
+  playful: 'Playful: games, gifting and character',
+  surface: 'Surfaces & navigation: sheets, hints and overlays',
+  ambient: 'Ambient & attention: loops that signal state without demanding focus',
+};
+const TRIGGERS = new Set(['on-event', 'on-mount', 'in-view', 'loop']);
+const REQUIRED = ['id', 'name', 'category', 'summary', 'useWhen', 'avoidWhen', 'trigger', 'duration', 'easing', 'tags', 'credit', 'author', 'added'];
+
+const errors = [];
+const fail = (id, msg) => errors.push(`${id}: ${msg}`);
+const read = (p) => (existsSync(p) ? readFileSync(p, 'utf8') : null);
+
+function checkScoping(id, css) {
+  let rest = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  for (const kf of keyframeBlocks(rest).reverse()) {
+    if (!kf.name.startsWith(`ux-${id}`)) fail(id, `@keyframes "${kf.name}" must start with "ux-${id}"`);
+    rest = rest.slice(0, kf.index) + rest.slice(kf.end);
+  }
+  for (const m of rest.matchAll(/([^{}]+)\{/g)) {
+    const sel = m[1].trim();
+    if (!sel || sel.startsWith('@')) continue;
+    for (const s of sel.split(',')) {
+      if (!s.trim().startsWith(`.ux-${id}`)) fail(id, `selector "${s.trim()}" must start with ".ux-${id}" so snippets never collide`);
+    }
+  }
+}
+
+const catalog = [];
+for (const id of readdirSync(SNIPPETS).sort()) {
+  const dir = join(SNIPPETS, id);
+  const metaRaw = read(join(dir, 'meta.json'));
+  if (!metaRaw) { fail(id, 'missing meta.json'); continue; }
+  let meta;
+  try { meta = JSON.parse(metaRaw); } catch (e) { fail(id, `meta.json is not valid JSON (${e.message})`); continue; }
+  for (const k of REQUIRED) if (meta[k] === undefined || meta[k] === '') fail(id, `meta.json is missing "${k}"`);
+  if (meta.id !== id) fail(id, `meta.id "${meta.id}" must equal the folder name`);
+  if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) fail(id, 'id must be kebab-case');
+  if (!CATEGORIES[meta.category]) fail(id, `unknown category "${meta.category}" (use: ${Object.keys(CATEGORIES).join(', ')})`);
+  if (!TRIGGERS.has(meta.trigger)) fail(id, `unknown trigger "${meta.trigger}"`);
+  if (!Array.isArray(meta.credit) || !meta.credit.length) fail(id, 'credit must list at least one source project');
+  if (!Array.isArray(meta.tags) || meta.tags.length < 2) fail(id, 'add at least two tags');
+
+  const html = read(join(dir, 'snippet.html'));
+  const css = read(join(dir, 'snippet.css'));
+  const js = read(join(dir, 'snippet.js'));
+  const swift = read(join(dir, 'snippet.swift'));
+  if (!html) fail(id, 'missing snippet.html');
+  if (!css) { fail(id, 'missing snippet.css'); continue; }
+
+  checkScoping(id, css);
+  const { issues, animated } = lintSource(css, `${id}/snippet.css`);
+  for (const i of issues) fail(id, `${i.level}: ${i.msg}`); // snippets must be clean, warnings included
+  if (js) {
+    if (!/function\s+mount\s*\(/.test(js)) fail(id, 'snippet.js must define function mount(root) so the gallery can run it');
+    if (/\b(eval|Function\(|document\.cookie|fetch\(|XMLHttpRequest|import\()/.test(js)) fail(id, 'snippet.js must not use eval, network or cookies');
+    for (const i of lintSource(js, `${id}/snippet.js`).issues.filter((i) => i.level === 'error')) fail(id, i.msg);
+  }
+  const bytes = Buffer.byteLength(css) + Buffer.byteLength(js || '');
+  if (bytes > 6000) fail(id, `snippet is ${bytes} bytes; keep CSS+JS under 6 KB`);
+
+  catalog.push({
+    ...meta,
+    properties: animated.sort(),
+    badges: {
+      compositorOnly: animated.every((p) => /^(transform|opacity|translate|scale|rotate|z-index|visibility|stroke-dashoffset|clip-path)$/.test(p)),
+      reducedMotion: /prefers-reduced-motion/.test(css),
+      zeroJs: !js,
+    },
+    bytes,
+    code: { html, css, ...(js && { js }), ...(swift && { swift }) },
+  });
+}
+
+if (errors.length) {
+  console.error(`✗ ${errors.length} problem(s):\n` + errors.map((e) => '  - ' + e).join('\n'));
+  process.exit(1);
+}
+
+// catalog.json: everything, for the gallery and tools.
+const catalogJson = JSON.stringify({ version: 1, generated: 'scripts/build.mjs', count: catalog.length, snippets: catalog }, null, 2) + '\n';
+
+// references/catalog.md: compact index the agent reads (no code, keeps tokens low).
+let md = `<!-- Generated by scripts/build.mjs. Do not edit by hand. -->\n# Snippet catalog (${catalog.length})\n\nEach row links to \`snippets/<id>/\` (snippet.html, snippet.css, optional snippet.js / snippet.swift, meta.json).\n`;
+for (const [cat, title] of Object.entries(CATEGORIES)) {
+  const rows = catalog.filter((s) => s.category === cat);
+  if (!rows.length) continue;
+  md += `\n## ${title}\n\n| id | use when | avoid when | trigger · duration |\n|---|---|---|---|\n`;
+  for (const s of rows) md += `| \`${s.id}\` | ${s.useWhen} | ${s.avoidWhen} | ${s.trigger} · ${s.duration}${s.code.js ? ' · JS' : ''}${s.code.swift ? ' · SwiftUI' : ''} |\n`;
+}
+
+const outputs = [[join(SKILL, 'catalog.json'), catalogJson], [join(SKILL, 'references/catalog.md'), md]];
+if (CHECK) {
+  const stale = outputs.filter(([p, c]) => read(p) !== c).map(([p]) => p.replace(ROOT + '/', ''));
+  if (stale.length) { console.error(`✗ generated files are out of date: ${stale.join(', ')}\n  run: node scripts/build.mjs`); process.exit(1); }
+} else {
+  for (const [p, c] of outputs) writeFileSync(p, c);
+}
+console.log(`✓ ${catalog.length} snippets valid${CHECK ? ', generated files up to date' : ', catalog written'}`);

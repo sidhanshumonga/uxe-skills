@@ -1,0 +1,26 @@
+{
+  "id": "spring-arrival",
+  "name": "Spring arrival + haptic",
+  "category": "feedback",
+  "summary": "A bouncy spring pop paired with a success haptic. SwiftUI original, CSS twin for the web.",
+  "useWhen": "Arriving at a goal: workout logged, streak kept, check-in done.",
+  "avoidWhen": "Routine confirmations.",
+  "trigger": "on-mount",
+  "duration": "900ms",
+  "easing": "spring(response .5, dampingFraction .5)",
+  "tags": [
+    "spring",
+    "haptic",
+    "swiftui",
+    "ios",
+    "success"
+  ],
+  "usage": "The CSS easing is a sampled spring (linear()), so it matches the SwiftUI curve.",
+  "credit": [
+    {
+      "project": "bo"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

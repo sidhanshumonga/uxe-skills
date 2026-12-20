@@ -1,0 +1,25 @@
+{
+  "id": "flow-meter",
+  "name": "Flowing usage meter",
+  "category": "loading",
+  "summary": "A progress or usage bar with stripes that flow, so it feels live rather than static.",
+  "useWhen": "Usage meters, uploads with unknown speed, 'syncing' bars.",
+  "avoidWhen": "Finished states. Stop the flow when the bar is full.",
+  "trigger": "loop",
+  "duration": "1200ms",
+  "easing": "linear",
+  "tags": [
+    "progress",
+    "usage",
+    "billing",
+    "upload"
+  ],
+  "usage": "The stripes move with transform, and the shift distance equals one stripe period (16px ÷ sin 45°), so the loop is seamless.",
+  "credit": [
+    {
+      "project": "hum"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,27 @@
+.ux-tick-wave {
+  --ux-dur: 1000ms;
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 32px;
+}
+.ux-tick-wave i {
+  width: 5px;
+  height: 100%;
+  border-radius: 3px;
+  background: #ff3d88;
+  transform: scaleY(.3);
+  transform-origin: 50% 100%;
+  animation: ux-tick-wave var(--ux-dur) ease-in-out infinite;
+}
+.ux-tick-wave i:nth-child(2) { animation-delay: -800ms; }
+.ux-tick-wave i:nth-child(3) { animation-delay: -600ms; }
+.ux-tick-wave i:nth-child(4) { animation-delay: -400ms; }
+.ux-tick-wave i:nth-child(5) { animation-delay: -200ms; }
+@keyframes ux-tick-wave {
+  0%, 100% { transform: scaleY(.3); }
+  50% { transform: scaleY(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-tick-wave i { animation: none; transform: scaleY(.6); }
+}

@@ -1,0 +1,31 @@
+.ux-ai-read-sweep {
+  --ux-dur: 1800ms;
+  position: relative;
+  overflow: hidden;
+  max-width: 320px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: #16161a;
+  color: #cfcfd6;
+  font: 500 .95rem/1.5 system-ui, sans-serif;
+  isolation: isolate;
+}
+.ux-ai-read-sweep p { margin: 0; }
+.ux-ai-read-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(160,140,255,.35) 50%, transparent 70%);
+  transform: translate3d(-130%, 0, 0);
+  animation: ux-ai-read-sweep var(--ux-dur) cubic-bezier(.4,0,.2,1) infinite;
+  pointer-events: none;
+}
+@keyframes ux-ai-read-sweep {
+  0%   { opacity: 0; transform: translate3d(-130%, 0, 0); }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(130%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-ai-read-sweep::after { animation: none; opacity: .35; transform: none; }
+}

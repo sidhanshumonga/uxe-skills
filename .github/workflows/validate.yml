@@ -1,0 +1,28 @@
+name: Validate
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate snippets and check the generated catalog
+        run: node scripts/build.mjs --check
+      - name: Lint every snippet and script
+        run: node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs plugins/ui-motion/skills/motion/snippets
+      - name: Validate plugin and marketplace manifests
+        run: |
+          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          claude plugin validate ./plugins/ui-motion
+          claude plugin validate .

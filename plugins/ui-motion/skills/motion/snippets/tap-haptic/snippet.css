@@ -1,0 +1,16 @@
+.ux-tap-haptic {
+  --ux-dur: 120ms;
+  font: 600 1rem system-ui, sans-serif;
+  padding: .85em 1.4em;
+  border: 0;
+  border-radius: 14px;
+  background: #ff3d88;
+  color: #fff;
+  transition: transform var(--ux-dur) cubic-bezier(.2,0,0,1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.ux-tap-haptic:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  .ux-tap-haptic { transition: none; }
+}

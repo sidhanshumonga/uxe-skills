@@ -1,0 +1,26 @@
+{
+  "id": "success-check",
+  "name": "Success check sequence",
+  "category": "feedback",
+  "summary": "The ring draws, the tick draws, then title and subtitle rise in a short stagger.",
+  "useWhen": "Payment or booking confirmation, account created, form sent.",
+  "avoidWhen": "Inline saves. Use a toast there.",
+  "trigger": "on-mount",
+  "duration": "900ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "success",
+    "payment",
+    "confirm",
+    "svg",
+    "stagger"
+  ],
+  "usage": "pathLength=\"1\" on the SVG shapes means no JS measuring is needed.",
+  "credit": [
+    {
+      "project": "wedding-planner"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

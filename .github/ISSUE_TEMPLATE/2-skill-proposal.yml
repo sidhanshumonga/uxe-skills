@@ -1,0 +1,24 @@
+name: 🧩 Propose a skill or plugin
+description: Something agents consistently get wrong in UI work, and a skill that would fix it.
+title: "skill: "
+labels: ["skill-proposal", "needs-triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What do agents get wrong today?
+      placeholder: They ship forms with no visible focus, placeholder-only labels and errors that screen readers never announce.
+    validations:
+      required: true
+  - type: textarea
+    id: good
+    attributes:
+      label: What does "good" look like?
+      description: The rules, patterns or checks the skill would carry.
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: References
+      description: Guidelines, products or articles the skill should draw on.

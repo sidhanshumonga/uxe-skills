@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📘 Contributing guide
+    url: https://github.com/sidhanshumonga/uxe-skills/blob/main/CONTRIBUTING.md
+    about: How to request, submit and review snippets.
+  - name: 👀 Browse the catalog live
+    url: https://uxe.fyi/skills
+    about: Every snippet, playing, with copyable code.
+  - name: 🛡️ Report a Code of Conduct concern privately
+    url: https://github.com/sidhanshumonga/uxe-skills/blob/main/CODE_OF_CONDUCT.md#enforcement
+    about: Please don't open a public issue. Email the maintainer at the address listed there.

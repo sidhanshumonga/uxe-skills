@@ -1,0 +1,27 @@
+{
+  "id": "typing-dots",
+  "name": "Typing dots",
+  "category": "loading",
+  "summary": "Three dots rising in turn: someone, or something, is writing.",
+  "useWhen": "Chat, AI replies, collaborative presence.",
+  "avoidWhen": "Waits longer than ~10s. Switch to progress or a status message.",
+  "trigger": "loop",
+  "duration": "1200ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "chat",
+    "typing",
+    "ai",
+    "presence"
+  ],
+  "credit": [
+    {
+      "project": "cah-game"
+    },
+    {
+      "project": "mindra"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

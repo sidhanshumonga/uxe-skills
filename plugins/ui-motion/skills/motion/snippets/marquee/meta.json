@@ -1,0 +1,31 @@
+{
+  "id": "marquee",
+  "name": "Seamless marquee",
+  "category": "ambient",
+  "summary": "An endless strip of logos or headlines. Duplicated track, translateX -50%, pauses on hover.",
+  "useWhen": "Logo walls, tickers, testimonial strips.",
+  "avoidWhen": "Anything users need to read or click reliably.",
+  "trigger": "loop",
+  "duration": "18000ms",
+  "easing": "linear",
+  "tags": [
+    "ticker",
+    "logos",
+    "strip",
+    "scroll"
+  ],
+  "usage": "The second half of the track must be an exact copy, marked aria-hidden.",
+  "credit": [
+    {
+      "project": "hum"
+    },
+    {
+      "project": "mindra"
+    },
+    {
+      "project": "raigbait"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

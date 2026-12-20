@@ -1,0 +1,26 @@
+{
+  "id": "envelope-open",
+  "name": "Envelope open",
+  "category": "playful",
+  "summary": "A 3D flap swings open (with a mid-flight z-index swap), then the letter rises out.",
+  "useWhen": "Digital invites, gift reveals, 'you've got mail' moments.",
+  "avoidWhen": "Anything opened often, like an inbox.",
+  "trigger": "on-mount",
+  "duration": "1300ms",
+  "easing": "cubic-bezier(.4,0,.2,1)",
+  "tags": [
+    "3d",
+    "gift",
+    "invite",
+    "reveal",
+    "envelope"
+  ],
+  "usage": "The z-index swap at 50% lets the flap pass behind the letter on its way down. It is discrete, so it costs nothing.",
+  "credit": [
+    {
+      "project": "shagun"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

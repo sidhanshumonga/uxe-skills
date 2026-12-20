@@ -1,0 +1,40 @@
+.ux-bottom-sheet {
+  --ux-dur: 500ms;
+  position: relative;
+  width: 300px;
+  height: 260px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f3f1f7;
+  font: 600 1rem system-ui, sans-serif;
+}
+.ux-bottom-sheet-open { margin: 18px; padding: .6em 1em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: inherit; }
+.ux-bottom-sheet-scrim {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.4);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.ux-bottom-sheet-panel {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 62%;
+  padding: 10px 20px;
+  border-radius: 18px 18px 0 0;
+  background: #fff;
+  transform: translateY(100%);
+  transition: transform calc(var(--ux-dur) * .6) cubic-bezier(.4,0,1,1);
+}
+.ux-bottom-sheet-grip { display: block; width: 36px; height: 5px; margin: 0 auto 14px; border-radius: 3px; background: #d6d3dc; }
+.ux-bottom-sheet.is-open .ux-bottom-sheet-scrim { opacity: 1; pointer-events: auto; }
+.ux-bottom-sheet.is-open .ux-bottom-sheet-panel {
+  transform: translateY(0);
+  transition: transform var(--ux-dur) linear(0, 0.053, 0.172, 0.315, 0.457, 0.585, 0.693, 0.781, 0.849, 0.899, 0.936, 0.962, 0.979, 0.991, 0.998, 1.002, 1.004, 1.004, 1.003, 1.002, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-bottom-sheet-panel, .ux-bottom-sheet.is-open .ux-bottom-sheet-panel { transition: opacity 150ms ease; }
+}

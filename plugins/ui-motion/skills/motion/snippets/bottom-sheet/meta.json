@@ -1,0 +1,30 @@
+{
+  "id": "bottom-sheet",
+  "name": "Spring bottom sheet",
+  "category": "surface",
+  "summary": "An iOS-feel sheet that springs up over a fading scrim. The spring is a sampled CSS linear() curve, no JS physics.",
+  "useWhen": "Mobile pickers, filters, quick actions, share sheets.",
+  "avoidWhen": "Long forms. Those deserve a full page.",
+  "trigger": "on-event",
+  "duration": "500ms",
+  "easing": "spring(stiffness 300, damping 30) as linear(0, 0.053, 0.1…",
+  "tags": [
+    "sheet",
+    "modal",
+    "mobile",
+    "ios",
+    "spring",
+    "drawer"
+  ],
+  "usage": "Opening uses the spring; closing uses a quicker ease-in, which is how native sheets feel.",
+  "credit": [
+    {
+      "project": "wedding-planner"
+    },
+    {
+      "project": "cah-game"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,21 @@
+.ux-marquee {
+  --ux-dur: 18000ms;
+  width: 320px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+  font: 700 1.05rem system-ui, sans-serif;
+  color: #6d6a75;
+}
+.ux-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: ux-marquee var(--ux-dur) linear infinite;
+}
+.ux-marquee-track > * { padding: 0 18px; white-space: nowrap; }
+.ux-marquee:hover .ux-marquee-track { animation-play-state: paused; }
+@keyframes ux-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-marquee { overflow-x: auto; mask-image: none; }
+  .ux-marquee-track { animation: none; }
+  .ux-marquee-track > [aria-hidden="true"] { display: none; }
+}

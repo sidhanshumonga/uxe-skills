@@ -1,0 +1,31 @@
+{
+  "id": "confetti-burst",
+  "name": "Confetti burst",
+  "category": "feedback",
+  "summary": "A one-shot canvas confetti burst. One canvas, no DOM nodes per particle.",
+  "useWhen": "Milestones: first project shipped, payment done, level complete.",
+  "avoidWhen": "Anything that happens more than once a session.",
+  "trigger": "on-event",
+  "duration": "1600ms",
+  "easing": "gravity",
+  "tags": [
+    "celebrate",
+    "success",
+    "milestone",
+    "canvas"
+  ],
+  "usage": "Call mount(container) at the moment of success. It removes its own canvas when done.",
+  "credit": [
+    {
+      "project": "blank-slate"
+    },
+    {
+      "project": "ai-apps-store"
+    },
+    {
+      "project": "cah-game"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

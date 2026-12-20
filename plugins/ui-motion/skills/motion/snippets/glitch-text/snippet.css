@@ -1,0 +1,31 @@
+.ux-glitch-text {
+  --ux-dur: 2400ms;
+  position: relative;
+  margin: 0;
+  color: #f2f2f2;
+  font: 900 2.4rem/1 ui-monospace, monospace;
+  letter-spacing: .04em;
+}
+.ux-glitch-text::before, .ux-glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ux-glitch-text::before { color: #ff2e88; clip-path: inset(0 0 55% 0); animation: ux-glitch-text-a var(--ux-dur) steps(1) infinite; }
+.ux-glitch-text::after  { color: #2ee6ff; clip-path: inset(50% 0 0 0); animation: ux-glitch-text-b var(--ux-dur) steps(1) infinite; }
+@keyframes ux-glitch-text-a {
+  0%, 86%, 100% { transform: none; }
+  88% { transform: translate(-3px, 1px); }
+  92% { transform: translate(2px, -1px); }
+  96% { transform: translate(-1px, 0); }
+}
+@keyframes ux-glitch-text-b {
+  0%, 84%, 100% { transform: none; }
+  87% { transform: translate(3px, -1px); }
+  91% { transform: translate(-2px, 1px); }
+  95% { transform: translate(1px, 1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-glitch-text::before, .ux-glitch-text::after { animation: none; display: none; }
+}

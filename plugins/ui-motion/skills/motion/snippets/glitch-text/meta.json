@@ -1,0 +1,26 @@
+{
+  "id": "glitch-text",
+  "name": "Glitch text",
+  "category": "ambient",
+  "summary": "Two offset colour copies jitter behind a heading. Retro, hacker, arcade.",
+  "useWhen": "Game titles, 404 pages, cyberpunk-styled heroes.",
+  "avoidWhen": "Body text, or anything for readers with vestibular sensitivity (it switches off under reduced motion).",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "steps(1)",
+  "tags": [
+    "retro",
+    "glitch",
+    "game",
+    "404",
+    "cyberpunk"
+  ],
+  "usage": "Mostly still, with short bursts. That keeps it readable and less tiring than constant jitter.",
+  "credit": [
+    {
+      "project": "raigbait"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

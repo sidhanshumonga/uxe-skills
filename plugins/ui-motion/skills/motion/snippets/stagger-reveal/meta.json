@@ -1,0 +1,26 @@
+{
+  "id": "stagger-reveal",
+  "name": "Scroll stagger reveal",
+  "category": "entrance",
+  "summary": "Children fade up one after another as the group scrolls into view. One observer for the whole page.",
+  "useWhen": "Feature grids, card lists, pricing tiers on marketing pages.",
+  "avoidWhen": "App screens people revisit. Re-animating known content slows them down.",
+  "trigger": "in-view",
+  "duration": "600ms",
+  "easing": "cubic-bezier(.22,.61,.36,1)",
+  "tags": [
+    "scroll",
+    "reveal",
+    "stagger",
+    "marketing",
+    "list"
+  ],
+  "usage": "Index comes from a --i custom property, so there's no nth-child list to maintain.",
+  "credit": [
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

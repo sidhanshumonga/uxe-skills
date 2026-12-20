@@ -1,0 +1,32 @@
+{
+  "id": "skeleton-shimmer",
+  "name": "Skeleton shimmer",
+  "category": "loading",
+  "summary": "Placeholder blocks with a travelling highlight. Transform-only, so it is cheap on long lists.",
+  "useWhen": "Content loads under ~3s where the layout is known.",
+  "avoidWhen": "Unknown layouts. Use use-skelly, which records and replays the real layout.",
+  "trigger": "loop",
+  "duration": "1400ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "skeleton",
+    "placeholder",
+    "loading",
+    "list"
+  ],
+  "usage": "For skeletons that match the real layout automatically, use use-skelly: https://github.com/sidhanshumonga/use-skelly",
+  "credit": [
+    {
+      "project": "use-skelly",
+      "url": "https://github.com/sidhanshumonga/use-skelly"
+    },
+    {
+      "project": "wedding-planner"
+    },
+    {
+      "project": "hum"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

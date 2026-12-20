@@ -1,0 +1,26 @@
+{
+  "id": "nav-hint",
+  "name": "First-run nav hint",
+  "category": "surface",
+  "summary": "A hint bubble rises above a tab, holds, and leaves on its own. Shown once per device.",
+  "useWhen": "Pointing out a new tab or gesture after an update.",
+  "avoidWhen": "Anything users must act on. Hints that vanish can't carry required info.",
+  "trigger": "on-mount",
+  "duration": "4540ms",
+  "easing": "cubic-bezier(.32,.72,0,1)",
+  "tags": [
+    "onboarding",
+    "tooltip",
+    "coachmark",
+    "tab-bar",
+    "mobile"
+  ],
+  "usage": "Timing: 700ms in, 3.5s hold, 340ms out. Reduced motion keeps the hold but drops the movement.",
+  "credit": [
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

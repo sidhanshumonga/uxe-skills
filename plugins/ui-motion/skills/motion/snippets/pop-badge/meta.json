@@ -1,0 +1,28 @@
+{
+  "id": "pop-badge",
+  "name": "Badge pop",
+  "category": "feedback",
+  "summary": "Scales past full size and settles. Makes a changed count impossible to miss.",
+  "useWhen": "Cart counts, unread badges, '+1', likes.",
+  "avoidWhen": "Counters that change many times per second.",
+  "trigger": "on-event",
+  "duration": "360ms",
+  "easing": "cubic-bezier(.34,1.56,.64,1)",
+  "tags": [
+    "badge",
+    "counter",
+    "notification",
+    "like"
+  ],
+  "usage": "Re-add the class (or change the element's key in React) each time the count changes.",
+  "credit": [
+    {
+      "project": "cah-game"
+    },
+    {
+      "project": "hum"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

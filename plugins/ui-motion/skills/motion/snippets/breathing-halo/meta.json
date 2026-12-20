@@ -1,0 +1,28 @@
+{
+  "id": "breathing-halo",
+  "name": "Breathing halo",
+  "category": "ambient",
+  "summary": "A soft glow that slowly breathes. The blur is static; only transform and opacity move.",
+  "useWhen": "Calm or meditative screens, focus timers, hero backdrops.",
+  "avoidWhen": "Behind dense text, where it competes with reading.",
+  "trigger": "loop",
+  "duration": "6000ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "calm",
+    "glow",
+    "background",
+    "meditation",
+    "focus"
+  ],
+  "credit": [
+    {
+      "project": "calm-world"
+    },
+    {
+      "project": "blank-slate"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

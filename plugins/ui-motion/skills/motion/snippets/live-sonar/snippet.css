@@ -1,0 +1,26 @@
+.ux-live-sonar {
+  --ux-dur: 2000ms;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 .85rem system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.ux-live-sonar-dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: #2ebd85; }
+.ux-live-sonar-dot::before, .ux-live-sonar-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #2ebd85;
+  animation: ux-live-sonar var(--ux-dur) cubic-bezier(0,0,.2,1) infinite;
+}
+.ux-live-sonar-dot::after { animation-delay: calc(var(--ux-dur) / 2); }
+@keyframes ux-live-sonar {
+  from { opacity: .6; transform: scale(1); }
+  to   { opacity: 0; transform: scale(3.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-live-sonar-dot::before, .ux-live-sonar-dot::after { animation: none; display: none; }
+}

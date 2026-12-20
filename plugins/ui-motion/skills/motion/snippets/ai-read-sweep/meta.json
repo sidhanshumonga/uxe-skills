@@ -1,0 +1,24 @@
+{
+  "id": "ai-read-sweep",
+  "name": "AI reading sweep",
+  "category": "loading",
+  "summary": "A soft light band sweeps across content while an AI reads or analyses it.",
+  "useWhen": "'Analysing your video', 'Reading document', any wait where the content itself is the subject.",
+  "avoidWhen": "Generic page loads. Use a skeleton there.",
+  "trigger": "loop",
+  "duration": "1800ms",
+  "easing": "cubic-bezier(.4,0,.2,1)",
+  "tags": [
+    "ai",
+    "analysing",
+    "scan",
+    "processing"
+  ],
+  "credit": [
+    {
+      "project": "colecta-web"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

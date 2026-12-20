@@ -1,0 +1,31 @@
+.ux-flow-meter {
+  --ux-dur: 1200ms;
+  width: 280px;
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e9e6ef;
+}
+.ux-flow-meter-fill {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  width: var(--value, 50%);
+  height: 100%;
+  border-radius: inherit;
+  background: #7c5cff;
+}
+.ux-flow-meter-fill::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  background: repeating-linear-gradient(-45deg, rgba(255,255,255,.28) 0 8px, transparent 8px 16px);
+  animation: ux-flow-meter var(--ux-dur) linear infinite;
+}
+@keyframes ux-flow-meter { from { transform: translateX(-22.627px); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-flow-meter-fill::after { animation: none; }
+}

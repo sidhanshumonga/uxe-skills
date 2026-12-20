@@ -1,0 +1,24 @@
+.ux-squash-hop {
+  --ux-dur: 900ms;
+  display: inline-grid;
+  place-items: end center;
+  height: 72px;
+}
+.ux-squash-hop-ball {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ff3d88;
+  transform-origin: 50% 100%;
+  animation: ux-squash-hop var(--ux-dur) cubic-bezier(.3,.7,.4,1) infinite;
+}
+@keyframes ux-squash-hop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  14%  { transform: translateY(2px) scale(1.14, .84); }
+  46%  { transform: translateY(-34px) scale(.96, 1.05); }
+  86%  { transform: translateY(0) scale(1.12, .88); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-squash-hop-ball { animation: none; }
+}

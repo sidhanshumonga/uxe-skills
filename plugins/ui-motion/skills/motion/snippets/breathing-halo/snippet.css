@@ -1,0 +1,28 @@
+.ux-breathing-halo {
+  --ux-dur: 6000ms;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 240px;
+  height: 200px;
+  font: italic 500 1.2rem Georgia, serif;
+  color: #3b2f5c;
+}
+.ux-breathing-halo-glow {
+  position: absolute;
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(167,139,250,.9), rgba(167,139,250,0) 70%);
+  filter: blur(8px);
+  opacity: .5;
+  animation: ux-breathing-halo var(--ux-dur) ease-in-out infinite;
+}
+.ux-breathing-halo-label { position: relative; }
+@keyframes ux-breathing-halo {
+  0%, 100% { opacity: .5; transform: scale(1); }
+  50% { opacity: .8; transform: scale(1.12); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-breathing-halo-glow { animation: none; }
+}

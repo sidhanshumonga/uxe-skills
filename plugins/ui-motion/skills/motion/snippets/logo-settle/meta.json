@@ -1,0 +1,24 @@
+{
+  "id": "logo-settle",
+  "name": "Logo settle loop",
+  "category": "entrance",
+  "summary": "The mark's accent glides into place, holds, and loops. Brand-flavoured instead of a spinner.",
+  "useWhen": "Splash screens, brand loaders, 'connecting' states.",
+  "avoidWhen": "Anywhere a real progress indicator is possible.",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "cubic-bezier(.22,.61,.36,1)",
+  "tags": [
+    "logo",
+    "brand",
+    "splash",
+    "loader"
+  ],
+  "credit": [
+    {
+      "project": "mindra"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

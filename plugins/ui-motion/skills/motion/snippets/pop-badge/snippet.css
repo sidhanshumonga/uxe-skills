@@ -1,0 +1,30 @@
+.ux-pop-badge-btn {
+  position: relative;
+  font: 600 1rem system-ui, sans-serif;
+  padding: .7em 1.2em;
+  border: 0;
+  border-radius: 999px;
+  background: #1f1f1f;
+  color: #fff;
+}
+.ux-pop-badge {
+  --ux-dur: 360ms;
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #ff3d88;
+  color: #fff;
+  font: 700 .75rem/22px system-ui, sans-serif;
+  animation: ux-pop-badge var(--ux-dur) cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes ux-pop-badge {
+  0%   { opacity: 0; transform: scale(0); }
+  100% { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-pop-badge { animation: none; }
+}

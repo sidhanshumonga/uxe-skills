@@ -1,0 +1,25 @@
+{
+  "id": "card-deal",
+  "name": "Card deal",
+  "category": "playful",
+  "summary": "Cards fly up into a fanned hand, each with its own rotation, one after another.",
+  "useWhen": "Card games, onboarding choices, 'pick one' moments.",
+  "avoidWhen": "Lists of real content.",
+  "trigger": "on-mount",
+  "duration": "520ms",
+  "easing": "cubic-bezier(.2,.9,.3,1.1)",
+  "tags": [
+    "cards",
+    "game",
+    "fan",
+    "stagger"
+  ],
+  "usage": "Only the 'from' keyframe is declared, so each card animates to its own resting transform.",
+  "credit": [
+    {
+      "project": "cah-game"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

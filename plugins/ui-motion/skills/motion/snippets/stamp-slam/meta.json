@@ -1,0 +1,26 @@
+{
+  "id": "stamp-slam",
+  "name": "Stamp slam",
+  "category": "feedback",
+  "summary": "A label drops in oversized and tilted, overshoots, then settles like a rubber stamp.",
+  "useWhen": "Approvals, 'done', 'verified', winning a round: one decisive moment per screen.",
+  "avoidWhen": "Frequent actions. It is loud on purpose.",
+  "trigger": "on-event",
+  "duration": "520ms",
+  "easing": "cubic-bezier(.2,.9,.3,1.2)",
+  "tags": [
+    "approve",
+    "success",
+    "confirm",
+    "badge",
+    "playful"
+  ],
+  "usage": "Insert the element (or re-add the class) when the approval happens.",
+  "credit": [
+    {
+      "project": "blank-slate"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

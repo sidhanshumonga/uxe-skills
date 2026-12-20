@@ -1,0 +1,32 @@
+.ux-undo-toast-drain {
+  --ux-dur: 5000ms;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  overflow: hidden;
+  padding: 12px 14px 14px 18px;
+  border-radius: 12px;
+  background: #1c1c1f;
+  color: #f2f2f2;
+  font: 500 .95rem system-ui, sans-serif;
+  animation: ux-undo-toast-drain-in 280ms cubic-bezier(.22,.61,.36,1) both;
+}
+.ux-undo-toast-drain button { border: 0; background: none; color: #ff6fa6; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }
+.ux-undo-toast-drain-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #ff3d88;
+  transform-origin: 0 50%;
+  animation: ux-undo-toast-drain-bar var(--ux-dur) linear forwards;
+}
+.ux-undo-toast-drain:hover .ux-undo-toast-drain-bar,
+.ux-undo-toast-drain:focus-within .ux-undo-toast-drain-bar { animation-play-state: paused; }
+@keyframes ux-undo-toast-drain-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes ux-undo-toast-drain-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-undo-toast-drain { animation: none; }
+}

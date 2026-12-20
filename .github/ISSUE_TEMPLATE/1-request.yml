@@ -1,0 +1,36 @@
+name: ✨ Request an animation
+description: A moment in a UI that deserves better motion. Describe the moment, not the effect.
+title: "request: "
+labels: ["request", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Good requests describe **the moment** ("a file finishes uploading") and **the feeling** ("relief, not a party"). Links to products that do it well help most.
+  - type: input
+    id: moment
+    attributes:
+      label: The moment
+      placeholder: After a file finishes uploading in a list of files
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Closest category
+      options: [Feedback & delight, Loading & progress, Entrances & reveals, Playful, Surfaces & navigation, Ambient & attention, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What good looks like
+      description: The feeling you want, constraints (stack, platform) and any references or links.
+    validations:
+      required: true
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Want to build it?
+      options:
+        - label: I'd like to submit this snippet myself.

@@ -1,0 +1,27 @@
+.ux-logo-settle {
+  --ux-dur: 2400ms;
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 56px;
+}
+.ux-logo-settle-base { position: absolute; inset: 8px; border-radius: 14px; background: #16140f; }
+.ux-logo-settle-dot {
+  position: absolute;
+  right: 4px;
+  top: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #ff3d88;
+  animation: ux-logo-settle var(--ux-dur) cubic-bezier(.22,.61,.36,1) infinite;
+}
+@keyframes ux-logo-settle {
+  0%   { transform: translate(9px, -4px) scale(.6); opacity: 0; }
+  18%  { transform: none; opacity: 1; }
+  82%  { transform: none; opacity: 1; }
+  100% { transform: translate(9px, -4px) scale(.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-logo-settle-dot { animation: none; }
+}

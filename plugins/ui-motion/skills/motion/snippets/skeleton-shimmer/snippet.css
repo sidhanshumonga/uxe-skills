@@ -1,0 +1,27 @@
+.ux-skeleton-shimmer {
+  --ux-dur: 1400ms;
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px 12px;
+  width: 300px;
+}
+.ux-skeleton-shimmer-avatar, .ux-skeleton-shimmer-line {
+  position: relative;
+  overflow: hidden;
+  background: #e8e6ee;
+}
+.ux-skeleton-shimmer-avatar { grid-row: span 2; width: 44px; height: 44px; border-radius: 50%; }
+.ux-skeleton-shimmer-line { height: 14px; border-radius: 7px; align-self: center; }
+.ux-skeleton-shimmer-short { width: 60%; }
+.ux-skeleton-shimmer-avatar::after, .ux-skeleton-shimmer-line::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.65), transparent);
+  transform: translateX(-100%);
+  animation: ux-skeleton-shimmer var(--ux-dur) ease-in-out infinite;
+}
+@keyframes ux-skeleton-shimmer { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-skeleton-shimmer-avatar::after, .ux-skeleton-shimmer-line::after { animation: none; display: none; }
+}

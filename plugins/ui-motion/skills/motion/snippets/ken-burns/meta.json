@@ -1,0 +1,25 @@
+{
+  "id": "ken-burns",
+  "name": "Ken Burns photo",
+  "category": "entrance",
+  "summary": "A slow cinematic zoom and drift on a still image.",
+  "useWhen": "Hero photos, invitations, story covers.",
+  "avoidWhen": "Product photos people inspect, or text-heavy images.",
+  "trigger": "loop",
+  "duration": "16000ms",
+  "easing": "ease-in-out",
+  "tags": [
+    "photo",
+    "hero",
+    "cinematic",
+    "image"
+  ],
+  "usage": "Put the transform on the <img> or the wrapper inside the overflow:hidden frame, never on the frame itself.",
+  "credit": [
+    {
+      "project": "wedding-planner"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

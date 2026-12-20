@@ -1,0 +1,22 @@
+name: 🐞 Bug
+description: A snippet, script or hook that misbehaves.
+title: "bug: "
+labels: ["bug", "needs-triage"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Which snippet, skill or script?
+      placeholder: bottom-sheet / lint-motion.mjs / the PostToolUse hook
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: Browser / OS / agent and version

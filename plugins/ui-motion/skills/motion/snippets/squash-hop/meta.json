@@ -1,0 +1,24 @@
+{
+  "id": "squash-hop",
+  "name": "Squash-and-stretch hop",
+  "category": "feedback",
+  "summary": "Cartoon physics: anticipation squash, stretched jump, landing squash.",
+  "useWhen": "Mascots, empty states, 'tap me' nudges, playful loaders.",
+  "avoidWhen": "Serious or data-dense screens.",
+  "trigger": "loop",
+  "duration": "900ms",
+  "easing": "cubic-bezier(.3,.7,.4,1)",
+  "tags": [
+    "character",
+    "bounce",
+    "playful",
+    "loader"
+  ],
+  "credit": [
+    {
+      "project": "portfolio-v2"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,20 @@
+.ux-spring-arrival { display: grid; place-items: center; min-height: 120px; }
+.ux-spring-arrival-seal {
+  --ux-dur: 900ms;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #2ebd85;
+  color: #fff;
+  font: 800 2rem/1 system-ui, sans-serif;
+  animation: ux-spring-arrival var(--ux-dur) linear(0, 0.044, 0.157, 0.31, 0.48, 0.647, 0.799, 0.927, 1.027, 1.097, 1.141, 1.16, 1.161, 1.149, 1.127, 1.1, 1.072, 1.046, 1.023, 1.004, 0.99, 0.98, 0.975, 0.973, 0.974, 0.977, 0.981, 0.986, 0.99, 0.994, 0.998, 1) 150ms both;
+}
+@keyframes ux-spring-arrival {
+  from { opacity: 0; transform: scale(.4); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ux-spring-arrival-seal { animation: none; }
+}

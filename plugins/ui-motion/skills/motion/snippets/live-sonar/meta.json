@@ -1,0 +1,32 @@
+{
+  "id": "live-sonar",
+  "name": "Live presence sonar",
+  "category": "ambient",
+  "summary": "A dot with two expanding rings: something is live right now.",
+  "useWhen": "'Live' badges, online presence, recording indicators.",
+  "avoidWhen": "More than one or two per screen. Many pulses read as alarm.",
+  "trigger": "loop",
+  "duration": "2000ms",
+  "easing": "cubic-bezier(0,0,.2,1)",
+  "tags": [
+    "live",
+    "presence",
+    "online",
+    "recording",
+    "pulse"
+  ],
+  "credit": [
+    {
+      "project": "wavelength"
+    },
+    {
+      "project": "hum"
+    },
+    {
+      "project": "uxe.fyi",
+      "url": "https://uxe.fyi"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}
