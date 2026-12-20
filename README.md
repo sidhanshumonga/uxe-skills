@@ -6,9 +6,9 @@
 [![Validate](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EBD85)](LICENSE)
 
-[![ui-motion: 110 measured micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
+[![ui-motion: 100+ measured micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
 
-**Skills and plugins that make AI-built UIs feel crafted.** `ui-motion` is a free, open-source library of 110 UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
+**Skills and plugins that make AI-built UIs feel crafted.** `ui-motion` is a free, open-source, growing library of 100+ UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
 
 AI agents write working UI quickly, but the motion comes out generic: the same fade, the wrong duration, `transition: all`, and no reduced-motion handling. This repo gives your agent taste it can actually apply: a vetted library of micro-interactions (many lifted from shipped products, every one linted and performance-measured), the rules behind them, and a linter that catches janky motion the moment it's written.
 
@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**110 animations**, each with a live demo and copyable code:
+**100+ animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
