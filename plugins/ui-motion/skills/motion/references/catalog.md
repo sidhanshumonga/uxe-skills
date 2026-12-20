@@ -14,6 +14,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `checkbox-draw` | To-do items, consent boxes, multi-select lists. | Dense tables with hundreds of checkboxes toggled at once (select all). | on-event · 320ms |
 | `confetti-burst` | Milestones: first project shipped, payment done, level complete. | Anything that happens more than once a session. | on-event · 1600ms · JS |
 | `copy-confirm` | Copy buttons for code, links, invite codes and API keys. | Buttons whose action can fail silently; show an error state instead. | on-event · 1600ms · JS |
+| `drop-zone` | Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop. | Mobile-first screens, where nobody drags files; a plain file button is clearer there. Don't make it the only way in: keep the browse input. | on-event · 220ms · JS |
 | `error-shake` | Wrong PIN, invalid field on submit, rejected drop target. | Errors the user cannot fix right there. Pair with a visible message, never alone. | on-event · 420ms |
 | `heart-burst` | Likes, favourites, saving something the user cares about. | Destructive or serious actions; anything toggled dozens of times in a row. | on-event · 600ms |
 | `input-valid` | Email, username and code fields that can be validated as you type. | Fields validated on every keystroke from the first character; wait until blur or a valid value. | on-event · 260ms |

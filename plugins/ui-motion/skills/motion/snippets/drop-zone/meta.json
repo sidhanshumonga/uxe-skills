@@ -1,0 +1,27 @@
+{
+  "id": "drop-zone",
+  "name": "File drop zone",
+  "category": "feedback",
+  "summary": "Drag a file over and the zone lifts, tints and marches its dashed edge; the wrong file type turns it red and refuses; a drop pulses a ring and swaps the arrow for a check.",
+  "useWhen": "Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop.",
+  "avoidWhen": "Mobile-first screens, where nobody drags files; a plain file button is clearer there. Don't make it the only way in: keep the browse input.",
+  "trigger": "on-event",
+  "duration": "220ms",
+  "easing": "linear(0, .25, .62, .9, 1.04, 1.07, 1.04, 1.01, 1)",
+  "tags": [
+    "upload",
+    "drag-and-drop",
+    "file",
+    "dropzone",
+    "form"
+  ],
+  "usage": "Listen for the bubbling 'ux-drop-zone-files' event to get the accepted File objects. Set data-accept to the same value as the input's accept attribute. The edge is an SVG rect so the dashes can march with stroke-dashoffset instead of repainting a background.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-20"
+}
