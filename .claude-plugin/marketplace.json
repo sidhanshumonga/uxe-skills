@@ -9,7 +9,7 @@
     {
       "name": "ui-motion",
       "source": "./plugins/ui-motion",
-      "description": "29 production-tested micro-interactions, motion rules and an animation linter that runs after every edit.",
+      "description": "29 production-tested micro-interactions, motion rules, an animation linter that runs after every edit, and a performance check that measures CLS, paint delay and dropped frames.",
       "category": "design",
       "homepage": "https://www.uxe.fyi/skills"
     }

@@ -13,7 +13,8 @@ Purposeful, accessible UI motion for AI coding agents. The plugin bundles 29 pro
 - Ask for motion normally ("make the save button feel responsive") and the `motion` skill loads on its own.
 - `/ui-motion:animate <what to animate>` adds one animation from the catalog, adapted to your stack and design tokens.
 - `/ui-motion:audit-motion [path]` reviews existing animations and reports **Fix now**, **Improve** and **Consider** findings.
+- `/ui-motion:motion-perf <url>` measures the real cost of a page's motion in headless Chrome (CLS, displaced or hidden content, FCP/LCP delay, dropped frames, layout work), comparing the page with and without animations.
 
-No setup is needed. The scripts are plain Node with no dependencies, and nothing reaches the network.
+No setup is needed. The scripts are plain Node with no dependencies. The performance check also uses your installed Chrome and only loads the page you point it at.
 
 Browse every snippet live at [uxe.fyi/skills](https://uxe.fyi/skills). Source and contributions: [github.com/sidhanshumonga/uxe-skills](https://github.com/sidhanshumonga/uxe-skills).

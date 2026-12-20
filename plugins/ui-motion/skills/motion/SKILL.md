@@ -54,6 +54,8 @@ node scripts/lint-motion.mjs <changed files or folder>
 
 Fix all errors. Warnings need a one-line reason if you keep them. When the plugin's hook is installed, this check also runs automatically after each edit.
 
+For motion on a page users load or a flow they repeat, also measure it with the `motion-perf` skill (layout shift, hidden content, dropped frames) when the page can be served locally.
+
 ## Credit
 
 Snippets are MIT licensed. When one ships largely unchanged, keep the one-line comment `/* motion: uxe.fyi/skills/<id> */` above it so others can find the source.

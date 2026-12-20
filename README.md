@@ -38,6 +38,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | `motion` skill | Loads automatically when a task involves animation. It picks a catalog snippet, adapts it to your stack and tokens, and verifies it. |
 | `/ui-motion:animate <what>` | "Add a success state after the payment form submits" becomes one purposeful, accessible animation. |
 | `/ui-motion:audit-motion [path]` | Reviews existing motion for jank, accessibility gaps and inconsistency. |
+| `/ui-motion:motion-perf <url>` | **Measures** what the motion costs. It loads the page with and without animations in headless Chrome and reports layout shift (CLS), content pushed around or hidden by motion, FCP/LCP delay, dropped frames, layout work and long tasks, each with the fix. |
 | Lint hook | After every edit, flags layout-triggering animations, `transition: all` and missing `prefers-reduced-motion`. It exits silently when the file is clean. |
 
 ### The catalog
@@ -93,7 +94,23 @@ Springs are sampled into CSS `linear()` curves, so a sheet gets real spring phys
 ```bash
 node plugins/ui-motion/skills/motion/scripts/search.mjs "undo after delete"
 node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs src/
+node plugins/ui-motion/skills/motion-perf/scripts/measure-motion.mjs http://localhost:3000 --action click:'#open'
 ```
+
+`measure-motion` needs Node 22+ and Chrome; there's nothing to install. Example output for a page that animates `height` and fades in its hero:
+
+```
+                 with motion   without   impact
+CLS              0             0         +0
+Content visible  1297 ms       52 ms     +1245 ms
+Displaced (px)   79            0         79
+Layouts / s      60.3          0         60.3
+✗ Displacement   Animations push other content around: p moved 79px. Chrome often leaves this out of CLS, but users see it.
+✗ Hidden content Above-the-fold content stays invisible 1245 ms longer because of entrance animations (h1.hero).
+✗ Animation      div.banner "grow" animates height, which runs on the main thread (layout).
+```
+
+Every catalog snippet is measured in CI with `node scripts/perf-catalog.mjs`.
 
 ## Contributing
 
