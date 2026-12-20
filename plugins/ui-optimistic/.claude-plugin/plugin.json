@@ -1,0 +1,13 @@
+{
+  "name": "ui-optimistic",
+  "version": "0.1.0",
+  "description": "Make apps feel instant without lying: when to update the UI before the server answers, how to roll back honestly, undo instead of 'Are you sure?', and autosave that tells the truth. Includes patterns for React 19, TanStack Query, SWR and plain JS, and a scanner for risky mutations.",
+  "author": {
+    "name": "Sidhanshu Monga",
+    "url": "https://uxe.fyi"
+  },
+  "homepage": "https://www.uxe.fyi",
+  "repository": "https://github.com/sidhanshumonga/uxe-skills",
+  "license": "MIT",
+  "keywords": ["ux", "optimistic-ui", "undo", "autosave", "useOptimistic", "tanstack-query", "react", "claude-code", "agent-skills"]
+}
