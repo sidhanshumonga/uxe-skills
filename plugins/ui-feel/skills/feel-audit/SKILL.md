@@ -13,9 +13,11 @@ Target: **$ARGUMENTS**. The first argument is the URL; an optional second is the
 Pick the 1–3 pages that matter most (home or landing, the main working screen, and the key form). For each:
 
 ```bash
-node "${CLAUDE_PLUGIN_ROOT}/skills/feel-audit/scripts/feel-check.mjs" <url>                          # phone, 4× slower CPU
-node "${CLAUDE_PLUGIN_ROOT}/skills/feel-audit/scripts/feel-check.mjs" <url> --viewport 1440x900 --cpu 1  # desktop
+node scripts/feel-check.mjs <url>                                # phone, 4× slower CPU
+node scripts/feel-check.mjs <url> --viewport 1440x900 --cpu 1    # desktop
 ```
+
+Paths are relative to this skill's folder (in the plugin: `${CLAUDE_PLUGIN_ROOT}/skills/feel-audit/`). It needs Node 22+ and Chrome or Chromium; pass `--chrome <path>` if Chrome isn't found.
 
 What each check means and how to fix it is in `references/checks.md`. If the `ui-motion` plugin is installed, also run its `motion-perf` skill on the page and on the main interaction.
 
