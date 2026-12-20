@@ -2,6 +2,9 @@
   --ux-dur: 2400ms;
   position: relative;
   margin: 0;
+  padding: .35em .5em;
+  border-radius: 10px;
+  background: #0b0b0a;
   color: #f2f2f2;
   font: 900 2.4rem/1 ui-monospace, monospace;
   letter-spacing: .04em;
@@ -10,6 +13,7 @@
   content: attr(data-text);
   position: absolute;
   inset: 0;
+  padding: inherit;
   pointer-events: none;
 }
 .ux-glitch-text::before { color: #ff2e88; clip-path: inset(0 0 55% 0); animation: ux-glitch-text-a var(--ux-dur) steps(1) infinite; }
