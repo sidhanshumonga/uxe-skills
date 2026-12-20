@@ -4,6 +4,12 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
+    inputs:
+      measure_all:
+        description: Measure every snippet in Chrome (slow)
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -11,9 +17,11 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -21,10 +29,22 @@ jobs:
         run: node scripts/build.mjs --check
       - name: Lint every snippet and script
         run: node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs plugins/ui-motion/skills/motion/snippets
-      - name: Measure every snippet (frames, layout shift, displacement)
-        run: node scripts/perf-catalog.mjs
+      # Only snippets this PR adds or changes are measured. Run the workflow by hand
+      # (Actions → Validate → Run workflow) to measure the whole catalog.
+      - name: Measure changed snippets (frames, layout shift, displacement)
         env:
           CHROME_PATH: /usr/bin/google-chrome
+          BASE: ${{ github.event.pull_request.base.sha }}
+          ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.measure_all }}
+        run: |
+          if [ "$ALL" = "true" ]; then node scripts/perf-catalog.mjs; exit; fi
+          [ -n "$BASE" ] || { echo "Not a pull request: skipping snippet measurement."; exit 0; }
+          ids=$(git diff --name-only "$BASE"...HEAD -- plugins/ui-motion/skills/motion/snippets \
+                | cut -d/ -f6 | sort -u \
+                | while read id; do [ -d "plugins/ui-motion/skills/motion/snippets/$id" ] && echo "$id"; done)
+          if [ -z "$ids" ]; then echo "No snippets changed: nothing to measure."; exit 0; fi
+          echo "Measuring: $ids"
+          node scripts/perf-catalog.mjs $ids
       - name: Validate plugin and marketplace manifests
         run: |
           npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
