@@ -1,0 +1,27 @@
+{
+  "id": "thinking-text",
+  "name": "Thinking shimmer text",
+  "category": "loading",
+  "summary": "A light sweep passes over a 'Thinking…' label, the way AI assistants show they're working.",
+  "useWhen": "AI responses, search, analysis: short indeterminate waits with a label.",
+  "avoidWhen": "Waits where you can show real progress or partial results.",
+  "trigger": "loop",
+  "duration": "1800ms",
+  "easing": "linear",
+  "tags": [
+    "ai",
+    "thinking",
+    "shimmer",
+    "text",
+    "llm"
+  ],
+  "usage": "Keep the ::after content in sync with the label text (or set it from a data attribute).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

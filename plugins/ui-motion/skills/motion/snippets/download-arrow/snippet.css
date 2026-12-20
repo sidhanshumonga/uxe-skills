@@ -1,0 +1,9 @@
+.ux-download-arrow { --ux-dur: 2400ms; display: grid; place-items: center; width: 56px; height: 56px; overflow: hidden; border: 0; border-radius: 14px; background: #1f1f1f; cursor: pointer; }
+.ux-download-arrow svg { width: 26px; height: 26px; overflow: visible; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ux-download-arrow-arrow { animation: ux-download-arrow-drop var(--ux-dur) cubic-bezier(.6,0,.4,1) infinite; }
+.ux-download-arrow-tray { animation: ux-download-arrow-tray var(--ux-dur) ease-in-out infinite; }
+.ux-download-arrow-check { stroke: #5cf2b5; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ux-download-arrow-check var(--ux-dur) ease-out infinite; }
+@keyframes ux-download-arrow-drop { 0%, 10% { transform: none; opacity: 1; } 40% { transform: translateY(14px); opacity: 0; } 41%, 85% { transform: translateY(-14px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes ux-download-arrow-tray { 0%, 35% { opacity: 1; } 45%, 80% { opacity: 0; } 90%, 100% { opacity: 1; } }
+@keyframes ux-download-arrow-check { 0%, 42% { stroke-dashoffset: 1; opacity: 1; } 58%, 78% { stroke-dashoffset: 0; opacity: 1; } 86%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-download-arrow-arrow, .ux-download-arrow-tray, .ux-download-arrow-check { animation: none; } }

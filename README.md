@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**48 animations**, each with a live demo and copyable code:
+**62 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
@@ -76,10 +76,24 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Feedback & delight | [Spring toggle switch](https://www.uxe.fyi/skills/toggle-spring) | Settings and preferences that apply immediately. |
 | Feedback & delight | [Vote count roll](https://www.uxe.fyi/skills/vote-roll) | Upvotes, likes counts, reaction counters. |
 | Loading & progress | [AI reading sweep](https://www.uxe.fyi/skills/ai-read-sweep) | 'Analysing your video', 'Reading document', any wait where the content itself is the subject. |
+| Loading & progress | [Button inline spinner](https://www.uxe.fyi/skills/button-spinner) | Buttons whose action takes a second or two and where the label should stay readable. |
 | Loading & progress | [Eased count-up](https://www.uxe.fyi/skills/count-up) | Dashboard stats, results reveals, 'you saved ₹4,200'. |
+| Loading & progress | [Countdown ring](https://www.uxe.fyi/skills/countdown-ring) | Resend-code timers, auto-advancing slides, timed quiz questions. |
+| Loading & progress | [Bouncing dots](https://www.uxe.fyi/skills/dots-bounce) | Inline 'working on it' states in buttons, chat and small panels. |
+| Loading & progress | [Download arrow](https://www.uxe.fyi/skills/download-arrow) | Download and export buttons. |
+| Loading & progress | [Ellipsis dots](https://www.uxe.fyi/skills/ellipsis-dots) | Inline status text: 'Connecting…', 'Uploading…', 'Generating…'. |
 | Loading & progress | [Flowing usage meter](https://www.uxe.fyi/skills/flow-meter) | Usage meters, uploads with unknown speed, 'syncing' bars. |
+| Loading & progress | [Image fade-in](https://www.uxe.fyi/skills/image-fade-in) | Photo grids, avatars, article images: anything that loads after the layout. |
+| Loading & progress | [Indeterminate bar](https://www.uxe.fyi/skills/progress-indeterminate) | Top-of-page or top-of-card loading where duration is unknown. |
+| Loading & progress | [Progress ring](https://www.uxe.fyi/skills/progress-ring) | Uploads, onboarding completion, goals and quotas. |
+| Loading & progress | [Pull-to-refresh spinner](https://www.uxe.fyi/skills/pull-spinner) | Mobile feeds and inboxes that refresh on pull. |
+| Loading & progress | [Searching radar](https://www.uxe.fyi/skills/search-radar) | Searching nearby: devices, people, places, matches. |
 | Loading & progress | [Skeleton shimmer](https://www.uxe.fyi/skills/skeleton-shimmer) | Content loads under ~3s where the layout is known. |
+| Loading & progress | [Arc spinner](https://www.uxe.fyi/skills/spinner-arc) | Indeterminate waits of a second or more inside a card, panel or page. |
+| Loading & progress | [Stepper progress](https://www.uxe.fyi/skills/stepper-progress) | Checkout, onboarding and multi-step forms. |
+| Loading & progress | [Thinking shimmer text](https://www.uxe.fyi/skills/thinking-text) | AI responses, search, analysis: short indeterminate waits with a label. |
 | Loading & progress | [Listening wave](https://www.uxe.fyi/skills/tick-wave) | Voice input, AI thinking, audio recording. |
+| Loading & progress | [Typewriter line](https://www.uxe.fyi/skills/typewriter) | Hero taglines, empty states, an AI assistant's first prompt suggestion. |
 | Loading & progress | [Typing dots](https://www.uxe.fyi/skills/typing-dots) | Chat, AI replies, collaborative presence. |
 | Loading & progress | [Undo toast with draining timer](https://www.uxe.fyi/skills/undo-toast-drain) | Destructive actions you allow undoing: delete, archive, send. |
 | Entrances & reveals | [Highlighter wipe](https://www.uxe.fyi/skills/highlighter-wipe) | The one phrase in a hero or result that matters most. |

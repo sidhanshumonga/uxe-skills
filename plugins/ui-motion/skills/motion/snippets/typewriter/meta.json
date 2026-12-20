@@ -1,0 +1,27 @@
+{
+  "id": "typewriter",
+  "name": "Typewriter line",
+  "category": "loading",
+  "summary": "A line types itself out character by character with a blinking caret, then holds.",
+  "useWhen": "Hero taglines, empty states, an AI assistant's first prompt suggestion.",
+  "avoidWhen": "Text the user needs to read quickly, or anything longer than one line.",
+  "trigger": "on-mount",
+  "duration": "2000ms",
+  "easing": "steps()",
+  "tags": [
+    "text",
+    "typing",
+    "caret",
+    "hero",
+    "ai"
+  ],
+  "usage": "Set --n to the character count. Reveals with clip-path, so the line's width never changes (no layout shift).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

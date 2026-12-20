@@ -1,0 +1,26 @@
+{
+  "id": "ellipsis-dots",
+  "name": "Ellipsis dots",
+  "category": "loading",
+  "summary": "The three dots after a label appear one at a time, then reset, without the label moving.",
+  "useWhen": "Inline status text: 'Connecting…', 'Uploading…', 'Generating…'.",
+  "avoidWhen": "Labels that screen readers will repeat; keep the live region text static.",
+  "trigger": "loop",
+  "duration": "1500ms",
+  "easing": "step-end",
+  "tags": [
+    "text",
+    "ellipsis",
+    "status",
+    "inline"
+  ],
+  "usage": "Dots are always in the layout (just transparent), so the label never jitters.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

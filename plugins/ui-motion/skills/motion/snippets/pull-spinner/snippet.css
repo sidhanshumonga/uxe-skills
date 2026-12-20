@@ -1,0 +1,9 @@
+.ux-pull-spinner { --ux-dur: 1600ms; position: relative; width: 220px; height: 180px; overflow: hidden; border-radius: 18px; background: #fff; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+.ux-pull-spinner-puck { position: absolute; z-index: 1; left: 50%; top: 10px; display: grid; place-items: center; width: 36px; height: 36px; margin-left: -18px; border-radius: 50%; background: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.15); animation: ux-pull-spinner-puck var(--ux-dur) cubic-bezier(.2,.8,.2,1) infinite; }
+.ux-pull-spinner svg { width: 20px; height: 20px; fill: none; stroke: #7c5cff; stroke-width: 2.4; stroke-linecap: round; animation: ux-pull-spinner-turn var(--ux-dur) linear infinite; }
+.ux-pull-spinner-feed { display: grid; gap: 10px; padding: 18px; animation: ux-pull-spinner-feed var(--ux-dur) cubic-bezier(.2,.8,.2,1) infinite; }
+.ux-pull-spinner-feed i { height: 34px; border-radius: 8px; background: #efecf4; }
+@keyframes ux-pull-spinner-puck { 0% { transform: translateY(-50px); } 30%, 75% { transform: translateY(8px); } 100% { transform: translateY(-50px); } }
+@keyframes ux-pull-spinner-feed { 0% { transform: none; } 30%, 75% { transform: translateY(46px); } 100% { transform: none; } }
+@keyframes ux-pull-spinner-turn { 0% { transform: rotate(-180deg); } 30% { transform: rotate(0deg); } 100% { transform: rotate(540deg); } }
+@media (prefers-reduced-motion: reduce) { .ux-pull-spinner-puck, .ux-pull-spinner-feed { animation: none; } .ux-pull-spinner-puck { transform: translateY(8px); } .ux-pull-spinner-feed { transform: translateY(46px); } .ux-pull-spinner svg { animation-duration: 3s; } }

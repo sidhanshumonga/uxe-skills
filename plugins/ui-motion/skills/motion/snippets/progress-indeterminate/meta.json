@@ -1,0 +1,25 @@
+{
+  "id": "progress-indeterminate",
+  "name": "Indeterminate bar",
+  "category": "loading",
+  "summary": "A thin bar where a highlight slides across repeatedly, accelerating through the middle.",
+  "useWhen": "Top-of-page or top-of-card loading where duration is unknown.",
+  "avoidWhen": "Uploads and downloads; those know their progress, so show it.",
+  "trigger": "loop",
+  "duration": "1500ms",
+  "easing": "cubic-bezier(.65,0,.35,1)",
+  "tags": [
+    "progress",
+    "bar",
+    "indeterminate",
+    "page load"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

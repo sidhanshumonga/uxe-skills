@@ -1,0 +1,7 @@
+.ux-progress-ring { --ux-dur: 600ms; position: relative; display: inline-grid; place-items: center; width: 88px; height: 88px; font: 700 1.1rem system-ui, sans-serif; font-variant-numeric: tabular-nums; }
+.ux-progress-ring svg { position: absolute; inset: 0; transform: rotate(-90deg); }
+.ux-progress-ring circle { fill: none; stroke-width: 4; }
+.ux-progress-ring-track { stroke: #e4e0ec; }
+.ux-progress-ring-fill { stroke: #2ebd85; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p)); transition: stroke-dashoffset var(--ux-dur) cubic-bezier(.2,.8,.2,1); animation: ux-progress-ring var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+@keyframes ux-progress-ring { from { stroke-dashoffset: 100; } }
+@media (prefers-reduced-motion: reduce) { .ux-progress-ring-fill { transition: none; animation: none; } }

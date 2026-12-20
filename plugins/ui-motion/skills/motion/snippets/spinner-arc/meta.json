@@ -1,0 +1,26 @@
+{
+  "id": "spinner-arc",
+  "name": "Arc spinner",
+  "category": "loading",
+  "summary": "A single arc that rotates while its length breathes in and out, like the native spinners.",
+  "useWhen": "Indeterminate waits of a second or more inside a card, panel or page.",
+  "avoidWhen": "Waits under ~300ms (show nothing) and full pages with known structure (use skeletons).",
+  "trigger": "loop",
+  "duration": "1400ms",
+  "easing": "linear + ease-in-out",
+  "tags": [
+    "spinner",
+    "loader",
+    "indeterminate",
+    "svg"
+  ],
+  "usage": "Reduced motion keeps a slow rotation (a frozen spinner reads as 'stuck') but drops the breathing arc.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,4 @@
+.ux-progress-indeterminate { --ux-dur: 1500ms; position: relative; width: 240px; height: 4px; overflow: hidden; border-radius: 2px; background: #e4e0ec; }
+.ux-progress-indeterminate span { position: absolute; top: 0; bottom: 0; left: 0; width: 40%; background: #7c5cff; border-radius: 2px; animation: ux-progress-indeterminate var(--ux-dur) cubic-bezier(.65,0,.35,1) infinite; }
+@keyframes ux-progress-indeterminate { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (prefers-reduced-motion: reduce) { .ux-progress-indeterminate span { animation-name: ux-progress-indeterminate-pulse; transform: none; } @keyframes ux-progress-indeterminate-pulse { 50% { opacity: .35; } } }
