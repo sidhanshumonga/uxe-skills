@@ -1,0 +1,28 @@
+{
+  "id": "flip-clock",
+  "name": "Split-flap clock",
+  "category": "playful",
+  "summary": "A split-flap display where the top half of each digit folds down over the next, like a station board.",
+  "useWhen": "Countdowns to a launch, live counters, retro dashboards, event pages.",
+  "avoidWhen": "Numbers that change faster than ~4 times a second.",
+  "trigger": "loop",
+  "duration": "600ms",
+  "easing": "cubic-bezier(.55,0,.75,.3) then ease-out",
+  "tags": [
+    "clock",
+    "countdown",
+    "split flap",
+    "retro",
+    "3d",
+    "counter"
+  ],
+  "usage": "Four half-cards per digit: static new-top, static old-bottom, a top flap that folds away (old), and a bottom flap that folds down (new). Only rotateX animates.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

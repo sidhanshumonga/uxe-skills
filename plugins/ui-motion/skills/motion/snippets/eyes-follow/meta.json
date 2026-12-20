@@ -1,0 +1,27 @@
+{
+  "id": "eyes-follow",
+  "name": "Watching eyes",
+  "category": "playful",
+  "summary": "A pair of cartoon eyes follows your cursor around the page and blinks every few seconds.",
+  "useWhen": "Login screens (eyes cover when typing a password), 404 pages, mascots.",
+  "avoidWhen": "Anything that should feel calm; being watched is a strong effect.",
+  "trigger": "loop",
+  "duration": "4000ms",
+  "easing": "ease-out",
+  "tags": [
+    "eyes",
+    "cursor",
+    "mascot",
+    "404",
+    "interactive"
+  ],
+  "usage": "Pointer updates are batched into one rAF per frame; the pupils only ever change transform.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

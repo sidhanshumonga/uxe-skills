@@ -1,0 +1,28 @@
+{
+  "id": "heartbeat",
+  "name": "Heartbeat monitor",
+  "category": "playful",
+  "summary": "An ECG trace sweeps across with a fading tail while the heart pumps exactly on each spike.",
+  "useWhen": "Health and fitness stats, 'live' system monitors, uptime pages with personality.",
+  "avoidWhen": "Medical-grade displays; it's decorative, not data.",
+  "trigger": "loop",
+  "duration": "1200ms",
+  "easing": "linear",
+  "tags": [
+    "ecg",
+    "heart",
+    "health",
+    "live",
+    "monitor",
+    "svg"
+  ],
+  "usage": "The pump keyframes (58%, 70%) are timed to the moment the dash passes the QRS spike, giving the 'lub-dub' double beat.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

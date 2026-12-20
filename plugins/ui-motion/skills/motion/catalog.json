@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 74,
+  "count": 86,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -82,6 +82,48 @@
       "code": {
         "html": "<div class=\"ux-ai-read-sweep\" role=\"status\" aria-label=\"Analysing\">\n  <p>Hook lands in 1.2s. Retention dips at the cut to b-roll…</p>\n</div>\n",
         "css": ".ux-ai-read-sweep {\n  --ux-dur: 1800ms;\n  position: relative;\n  overflow: hidden;\n  max-width: 320px;\n  padding: 16px 18px;\n  border-radius: 14px;\n  background: #16161a;\n  color: #cfcfd6;\n  font: 500 .95rem/1.5 system-ui, sans-serif;\n  isolation: isolate;\n}\n.ux-ai-read-sweep p { margin: 0; }\n.ux-ai-read-sweep::after {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  background: linear-gradient(100deg, transparent 30%, rgba(160,140,255,.35) 50%, transparent 70%);\n  transform: translate3d(-130%, 0, 0);\n  animation: ux-ai-read-sweep var(--ux-dur) cubic-bezier(.4,0,.2,1) infinite;\n  pointer-events: none;\n}\n@keyframes ux-ai-read-sweep {\n  0%   { opacity: 0; transform: translate3d(-130%, 0, 0); }\n  12%  { opacity: 1; }\n  88%  { opacity: 1; }\n  100% { opacity: 0; transform: translate3d(130%, 0, 0); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-ai-read-sweep::after { animation: none; opacity: .35; transform: none; }\n}\n"
+      }
+    },
+    {
+      "id": "balloon-float",
+      "name": "Balloon pop",
+      "category": "playful",
+      "summary": "A balloon bobs on a swaying string; tap it and it pops into shards while the string falls, then a new one floats up.",
+      "useWhen": "Celebration screens, empty states with personality, kids' apps.",
+      "avoidWhen": "Serious flows; and don't hide real actions behind it.",
+      "trigger": "loop",
+      "duration": "3200ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "balloon",
+        "pop",
+        "celebration",
+        "idle",
+        "playful"
+      ],
+      "usage": "The balloon is pure CSS (radial-gradient highlight plus a triangle knot); the rig sways from a pivot at the string's end.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3234,
+      "code": {
+        "html": "<button class=\"ux-balloon-float\" type=\"button\" aria-label=\"Pop the balloon\"><span class=\"ux-balloon-float-rig\"><span class=\"ux-balloon-float-ball\"></span><span class=\"ux-balloon-float-string\"></span></span><i></i><i></i><i></i><i></i><i></i><i></i></button>\n",
+        "css": ".ux-balloon-float { --ux-dur: 3200ms; position: relative; width: 140px; height: 190px; padding: 0; border: 0; background: none; cursor: pointer; }\n.ux-balloon-float-rig { position: absolute; left: 50%; top: 16px; width: 70px; margin-left: -35px; transform-origin: 50% 170px; animation: ux-balloon-float var(--ux-dur) ease-in-out infinite; }\n.ux-balloon-float-ball { display: block; width: 70px; height: 84px; border-radius: 50% 50% 48% 48% / 55% 55% 45% 45%; background: radial-gradient(circle at 32% 28%, #ffd0dc 0 8%, #ff5c8a 30%, #d8285c); }\n.ux-balloon-float-ball::after { content: \"\"; position: absolute; left: 50%; top: 82px; margin-left: -5px; border: 5px solid transparent; border-bottom: 7px solid #d8285c; transform: rotate(180deg); }\n.ux-balloon-float-string { display: block; width: 2px; height: 80px; margin: 6px auto 0; background: linear-gradient(#a8a3ae, transparent); }\n.ux-balloon-float i { position: absolute; left: 50%; top: 58px; width: 10px; height: 6px; border-radius: 2px; background: #ff5c8a; opacity: 0; }\n.ux-balloon-float i:nth-of-type(1) { --a: 0deg; } .ux-balloon-float i:nth-of-type(2) { --a: 60deg; } .ux-balloon-float i:nth-of-type(3) { --a: 120deg; background: #d8285c; } .ux-balloon-float i:nth-of-type(4) { --a: 180deg; } .ux-balloon-float i:nth-of-type(5) { --a: 240deg; background: #d8285c; } .ux-balloon-float i:nth-of-type(6) { --a: 300deg; }\n.ux-balloon-float.is-popped .ux-balloon-float-ball { animation: ux-balloon-float-pop 1600ms both; }\n.ux-balloon-float.is-popped .ux-balloon-float-string { animation: ux-balloon-float-fall 1600ms both; }\n.ux-balloon-float.is-popped i { animation: ux-balloon-float-shard 500ms cubic-bezier(.1,.8,.3,1) both; }\n.ux-balloon-float:focus-visible { outline: 2px solid #ff5c8a; outline-offset: 4px; border-radius: 12px; }\n@keyframes ux-balloon-float { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }\n@keyframes ux-balloon-float-pop { 0% { transform: scale(1.08); opacity: 1; } 4%, 70% { transform: scale(1.3); opacity: 0; } 71% { transform: translateY(160px) scale(1); opacity: 0; } 100% { transform: none; opacity: 1; } }\n@keyframes ux-balloon-float-fall { 0% { transform: none; opacity: 1; } 40% { transform: translateY(60px) rotate(12deg); opacity: 0; } 71% { transform: translateY(160px); opacity: 0; } 100% { transform: none; opacity: 1; } }\n@keyframes ux-balloon-float-shard { 0% { opacity: 1; transform: rotate(var(--a)) translateY(-10px); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-60px) rotate(90deg) scale(.5); } }\n@media (prefers-reduced-motion: reduce) { .ux-balloon-float-rig { animation: none; } .ux-balloon-float.is-popped .ux-balloon-float-ball, .ux-balloon-float.is-popped .ux-balloon-float-string, .ux-balloon-float.is-popped i { animation: none; } }\n",
+        "js": "function mount(root) {\n  const btn = root.matches('.ux-balloon-float') ? root : root.querySelector('.ux-balloon-float');\n  let t;\n  const pop = () => { if (btn.classList.contains('is-popped')) return; btn.classList.add('is-popped'); t = setTimeout(() => btn.classList.remove('is-popped'), 1650); };\n  btn.addEventListener('click', pop);\n  return () => { clearTimeout(t); btn.removeEventListener('click', pop); };\n}\n"
       }
     },
     {
@@ -553,6 +595,48 @@
       }
     },
     {
+      "id": "coin-flip",
+      "name": "Coin flip",
+      "category": "playful",
+      "summary": "A gold coin is tossed up, spins end over end, and lands heads or tails while its shadow shrinks and grows.",
+      "useWhen": "Coin tosses, A/B pickers, 'who pays' games, decision helpers.",
+      "avoidWhen": "Serious choices; it's a toy.",
+      "trigger": "on-event",
+      "duration": "1200ms",
+      "easing": "cubic-bezier(.2,.6,.3,1)",
+      "tags": [
+        "coin",
+        "3d",
+        "flip",
+        "random",
+        "game"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "animation-timing-function",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3202,
+      "code": {
+        "html": "<button class=\"ux-coin-flip\" type=\"button\" aria-label=\"Flip a coin\"><span class=\"ux-coin-flip-toss\"><span class=\"ux-coin-flip-coin\"><i>H</i><i>T</i></span></span><span class=\"ux-coin-flip-shadow\"></span><span class=\"ux-coin-flip-sr\" aria-live=\"polite\"></span></button>\n",
+        "css": ".ux-coin-flip { --ux-dur: 1200ms; --s: 0deg; --e: 0deg; position: relative; display: grid; justify-items: center; width: 140px; height: 170px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 500px; }\n.ux-coin-flip-toss { margin-top: 60px; }\n.ux-coin-flip-coin { position: relative; display: block; width: 72px; height: 72px; transform-style: preserve-3d; transform: rotateX(var(--e)); }\n.ux-coin-flip i { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; font: 900 1.6rem Georgia, serif; font-style: normal; color: #8a5a00; backface-visibility: hidden;\n  background: radial-gradient(circle at 35% 30%, #fff3b0, #ffd24a 40%, #e0a100 75%, #b77c00); box-shadow: inset 0 0 0 4px #f5c13a, inset 0 0 0 6px #b77c00; }\n.ux-coin-flip i:last-child { transform: rotateX(180deg); }\n.ux-coin-flip-shadow { position: absolute; bottom: 14px; width: 66px; height: 12px; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.28), transparent 70%); }\n.ux-coin-flip.is-flipping .ux-coin-flip-coin { animation: ux-coin-flip-spin var(--ux-dur) cubic-bezier(.2,.6,.3,1) both; }\n.ux-coin-flip.is-flipping .ux-coin-flip-toss { animation: ux-coin-flip-toss var(--ux-dur) both; }\n.ux-coin-flip.is-flipping .ux-coin-flip-shadow { animation: ux-coin-flip-shadow var(--ux-dur) both; }\n.ux-coin-flip:focus-visible { outline: 2px solid #e0a100; outline-offset: 4px; border-radius: 12px; }\n.ux-coin-flip-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n@keyframes ux-coin-flip-spin { from { transform: rotateX(var(--s)); } to { transform: rotateX(var(--e)); } }\n@keyframes ux-coin-flip-toss { 0% { transform: none; animation-timing-function: cubic-bezier(.25,.6,.5,1); } 45% { transform: translateY(-70px) scale(1.08); animation-timing-function: cubic-bezier(.5,0,.75,.4); } 82% { transform: none; animation-timing-function: ease-out; } 90% { transform: translateY(-6px); } 100% { transform: none; } }\n@keyframes ux-coin-flip-shadow { 0%, 82%, 100% { transform: none; opacity: 1; } 45% { transform: scale(.45); opacity: .35; } }\n@media (prefers-reduced-motion: reduce) { .ux-coin-flip.is-flipping .ux-coin-flip-coin, .ux-coin-flip.is-flipping .ux-coin-flip-toss, .ux-coin-flip.is-flipping .ux-coin-flip-shadow { animation: none; } }\n",
+        "js": "// Flips to heads or tails at random. onResult('heads' | 'tails').\nfunction mount(root, { onResult = () => {} } = {}) {\n  const btn = root.matches('.ux-coin-flip') ? root : root.querySelector('.ux-coin-flip');\n  const sr = btn.querySelector('.ux-coin-flip-sr');\n  let a = 0, t;\n  const flip = () => {\n    const heads = Math.random() < .5;\n    const next = (Math.floor(a / 360) + 5) * 360 + (heads ? 0 : 180);\n    btn.style.setProperty('--s', a + 'deg'); btn.style.setProperty('--e', next + 'deg'); a = next;\n    btn.classList.remove('is-flipping'); void btn.offsetWidth; btn.classList.add('is-flipping');\n    clearTimeout(t); t = setTimeout(() => { sr.textContent = heads ? 'Heads' : 'Tails'; onResult(heads ? 'heads' : 'tails'); }, 1200);\n  };\n  btn.addEventListener('click', flip);\n  t = setTimeout(flip, 300);\n  return () => { clearTimeout(t); btn.removeEventListener('click', flip); };\n}\n"
+      }
+    },
+    {
       "id": "confetti-burst",
       "name": "Confetti burst",
       "category": "feedback",
@@ -761,6 +845,49 @@
       }
     },
     {
+      "id": "dice-roll",
+      "name": "3D dice roll",
+      "category": "playful",
+      "summary": "A real 3D die tumbles, bounces and lands on a random face, with its shadow tracking the hop.",
+      "useWhen": "Randomisers, 'surprise me' buttons, games, picking a winner.",
+      "avoidWhen": "Anything where the result matters seriously; it's a toy.",
+      "trigger": "on-event",
+      "duration": "1100ms",
+      "easing": "cubic-bezier(.15,.75,.3,1)",
+      "tags": [
+        "dice",
+        "3d",
+        "random",
+        "game",
+        "roll"
+      ],
+      "usage": "Faces are drawn with radial-gradient pips, so the whole die is six divs and no images.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "animation-timing-function",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 5541,
+      "code": {
+        "html": "<button class=\"ux-dice-roll\" type=\"button\" aria-label=\"Roll the die\"><span class=\"ux-dice-roll-hop\"><span class=\"ux-dice-roll-cube\"><i></i><i></i><i></i><i></i><i></i><i></i></span></span><span class=\"ux-dice-roll-shadow\"></span><span class=\"ux-dice-roll-sr\" aria-live=\"polite\"></span></button>\n",
+        "css": ".ux-dice-roll { --ux-dur: 1100ms; --sx: 0deg; --sy: 0deg; --ex: -20deg; --ey: 30deg; position: relative; display: grid; justify-items: center; width: 140px; height: 150px; padding: 0; border: 0; background: none; cursor: pointer; perspective: 600px; }\n.ux-dice-roll-hop { margin-top: 30px; animation: ux-dice-roll-hop var(--ux-dur) both; }\n.ux-dice-roll-cube { position: relative; display: block; width: 60px; height: 60px; transform-style: preserve-3d; transform: rotateX(var(--ex)) rotateY(var(--ey)); }\n.ux-dice-roll.is-rolling .ux-dice-roll-cube { animation: ux-dice-roll var(--ux-dur) cubic-bezier(.15,.75,.3,1) both; }\n.ux-dice-roll i { position: absolute; inset: 0; border-radius: 12px; background-color: #fffdf7; box-shadow: inset 0 0 0 1px #e6dfcf, inset 0 -4px 8px rgba(0,0,0,.06); backface-visibility: hidden; }\n.ux-dice-roll i:nth-child(1) { transform: rotateY(0deg) translateZ(30px); background-image: radial-gradient(circle at 50% 50%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll i:nth-child(2) { transform: rotateX(-90deg) translateZ(30px); background-image: radial-gradient(circle at 27% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 73%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll i:nth-child(3) { transform: rotateY(90deg) translateZ(30px); background-image: radial-gradient(circle at 27% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 50% 50%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 73%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll i:nth-child(4) { transform: rotateY(-90deg) translateZ(30px); background-image: radial-gradient(circle at 27% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 27% 73%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 73%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll i:nth-child(5) { transform: rotateX(90deg) translateZ(30px); background-image: radial-gradient(circle at 27% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 27%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 50% 50%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 27% 73%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 73%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll i:nth-child(6) { transform: rotateY(180deg) translateZ(30px); background-image: radial-gradient(circle at 27% 25%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 25%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 27% 50%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 50%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 27% 75%, #1f1f1f 0 4.5px, transparent 5px), radial-gradient(circle at 73% 75%, #1f1f1f 0 4.5px, transparent 5px); }\n.ux-dice-roll-shadow { position: absolute; bottom: 22px; width: 64px; height: 12px; border-radius: 50%; background: radial-gradient(rgba(0,0,0,.25), transparent 70%); }\n.ux-dice-roll.is-rolling .ux-dice-roll-shadow { animation: ux-dice-roll-shadow var(--ux-dur) both; }\n.ux-dice-roll.is-rolling .ux-dice-roll-hop { animation-name: ux-dice-roll-hop; }\n.ux-dice-roll:not(.is-rolling) .ux-dice-roll-hop { animation: none; }\n.ux-dice-roll:focus-visible { outline: 2px solid #7c5cff; outline-offset: 4px; border-radius: 12px; }\n.ux-dice-roll-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n@keyframes ux-dice-roll { from { transform: rotateX(var(--sx)) rotateY(var(--sy)); } to { transform: rotateX(var(--ex)) rotateY(var(--ey)); } }\n@keyframes ux-dice-roll-hop { 0% { transform: none; animation-timing-function: cubic-bezier(.3,0,.6,.4); } 35% { transform: translateY(-46px); animation-timing-function: cubic-bezier(.4,0,.8,.6); } 62% { transform: none; animation-timing-function: ease-out; } 74% { transform: translateY(-10px); animation-timing-function: ease-in; } 86%, 100% { transform: none; } }\n@keyframes ux-dice-roll-shadow { 0%, 62%, 86%, 100% { transform: none; opacity: 1; } 35% { transform: scale(.55); opacity: .4; } 74% { transform: scale(.85); } }\n@media (prefers-reduced-motion: reduce) { .ux-dice-roll.is-rolling .ux-dice-roll-cube, .ux-dice-roll.is-rolling .ux-dice-roll-hop, .ux-dice-roll.is-rolling .ux-dice-roll-shadow { animation: none; } }\n",
+        "js": "// Rolls to a random face (or opts.value). Calls onResult(n) when the die lands.\nfunction mount(root, { onResult = () => {} } = {}) {\n  const btn = root.matches('.ux-dice-roll') ? root : root.querySelector('.ux-dice-roll');\n  const sr = btn.querySelector('.ux-dice-roll-sr');\n  const FACE = { 1: [0, 0], 2: [90, 0], 3: [0, -90], 4: [0, 90], 5: [-90, 0], 6: [0, 180] };\n  let x = -20, y = 30, t;\n  const roll = (n = 1 + Math.floor(Math.random() * 6)) => {\n    const [fx, fy] = FACE[n];\n    const nx = fx - 15 + 360 * (2 + Math.round(Math.random())), ny = fy + 20 + 360 * 2;\n    btn.style.setProperty('--sx', (x % 360) + 'deg'); btn.style.setProperty('--sy', (y % 360) + 'deg');\n    btn.style.setProperty('--ex', nx + 'deg'); btn.style.setProperty('--ey', ny + 'deg');\n    x = nx; y = ny;\n    btn.classList.remove('is-rolling'); void btn.offsetWidth; btn.classList.add('is-rolling');\n    clearTimeout(t); t = setTimeout(() => { sr.textContent = 'Rolled a ' + n; onResult(n); }, 1100);\n  };\n  const onClick = () => roll();\n  btn.addEventListener('click', onClick);\n  t = setTimeout(roll, 300);\n  return () => { clearTimeout(t); btn.removeEventListener('click', onClick); };\n}\n"
+      }
+    },
+    {
       "id": "dots-bounce",
       "name": "Bouncing dots",
       "category": "loading",
@@ -961,6 +1088,47 @@
       }
     },
     {
+      "id": "eyes-follow",
+      "name": "Watching eyes",
+      "category": "playful",
+      "summary": "A pair of cartoon eyes follows your cursor around the page and blinks every few seconds.",
+      "useWhen": "Login screens (eyes cover when typing a password), 404 pages, mascots.",
+      "avoidWhen": "Anything that should feel calm; being watched is a strong effect.",
+      "trigger": "loop",
+      "duration": "4000ms",
+      "easing": "ease-out",
+      "tags": [
+        "eyes",
+        "cursor",
+        "mascot",
+        "404",
+        "interactive"
+      ],
+      "usage": "Pointer updates are batched into one rAF per frame; the pupils only ever change transform.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2305,
+      "code": {
+        "html": "<div class=\"ux-eyes-follow\" aria-hidden=\"true\"><span><i></i></span><span><i></i></span></div>\n",
+        "css": ".ux-eyes-follow { --ux-dur: 4000ms; display: flex; gap: 10px; padding: 20px 26px; border-radius: 999px; background: #ffd166; }\n.ux-eyes-follow span { position: relative; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden; border-radius: 50%; background: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }\n.ux-eyes-follow span::after { content: \"\"; position: absolute; inset: 0; background: #e8b84a; transform: translateY(-100%); animation: ux-eyes-follow-blink var(--ux-dur) infinite; }\n.ux-eyes-follow i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 3px, #1f1f1f 3.5px); transform: translate(var(--x, 0px), var(--y, 0px)); transition: transform 120ms ease-out; animation: ux-eyes-follow-idle 6s ease-in-out infinite; }\n.ux-eyes-follow.is-tracking i { animation: none; }\n@keyframes ux-eyes-follow-blink { 0%, 92%, 100% { transform: translateY(-100%); } 95% { transform: none; } }\n@keyframes ux-eyes-follow-idle { 0%, 20%, 100% { transform: none; } 30%, 45% { transform: translate(-12px, 2px); } 55%, 70% { transform: translate(12px, -4px); } }\n@media (prefers-reduced-motion: reduce) { .ux-eyes-follow span::after, .ux-eyes-follow i { animation: none; transition: none; } }\n",
+        "js": "// Pupils track the pointer anywhere on the page (max 14px off-centre). Without a pointer they glance around.\nfunction mount(root) {\n  const el = root.matches('.ux-eyes-follow') ? root : root.querySelector('.ux-eyes-follow');\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  const pupils = [...el.querySelectorAll('i')];\n  let raf = 0, px = 0, py = 0;\n  const draw = () => {\n    raf = 0;\n    pupils.forEach((p) => {\n      const r = p.parentElement.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);\n      const d = Math.hypot(dx, dy) || 1, m = Math.min(14, d / 8);\n      p.style.setProperty('--x', (dx / d) * m + 'px'); p.style.setProperty('--y', (dy / d) * m + 'px');\n    });\n  };\n  const move = (e) => { px = e.clientX; py = e.clientY; el.classList.add('is-tracking'); if (!raf) raf = requestAnimationFrame(draw); };\n  addEventListener('pointermove', move, { passive: true });\n  return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); };\n}\n"
+      }
+    },
+    {
       "id": "fade-up",
       "name": "Fade up",
       "category": "entrance",
@@ -997,6 +1165,90 @@
       "code": {
         "html": "<article class=\"ux-fade-up\"><h3>Weekly summary</h3><p>Revenue is up 12% and two experiments shipped.</p></article>\n",
         "css": ".ux-fade-up { --ux-dur: 500ms; box-sizing: border-box; width: 260px; padding: 18px 20px; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.07); font: 400 .95rem/1.45 system-ui, sans-serif; animation: ux-fade-up var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; }\n.ux-fade-up h3 { margin: 0 0 6px; font-size: 1.05rem; }\n.ux-fade-up p { margin: 0; color: #55525d; }\n@keyframes ux-fade-up { from { opacity: 0; transform: translateY(12px); } }\n@media (prefers-reduced-motion: reduce) { .ux-fade-up { animation-name: ux-fade-up-fade; } @keyframes ux-fade-up-fade { from { opacity: 0; } } }\n"
+      }
+    },
+    {
+      "id": "firework-burst",
+      "name": "Firework burst",
+      "category": "playful",
+      "summary": "Shells streak up and burst into rings of glowing sparks that droop under gravity and fade.",
+      "useWhen": "Big wins: first sale, goal reached, launch day, new year.",
+      "avoidWhen": "Routine confirmations; save it for moments worth celebrating.",
+      "trigger": "loop",
+      "duration": "2400ms",
+      "easing": "cubic-bezier(.1,.7,.3,1)",
+      "tags": [
+        "fireworks",
+        "celebration",
+        "night",
+        "particles",
+        "launch"
+      ],
+      "usage": "Each spark sits in a rotated wrapper; gravity is a separate `translate` on the wrapper, so the rings droop as they fade without any JS.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform",
+        "translate"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 2232,
+      "code": {
+        "html": "<div class=\"ux-firework-burst\" role=\"img\" aria-label=\"Fireworks\"><div class=\"ux-firework-burst-shell\"><span style=\"--a:0deg\"><i></i></span><span style=\"--a:30deg\"><i></i></span><span style=\"--a:60deg\"><i></i></span><span style=\"--a:90deg\"><i></i></span><span style=\"--a:120deg\"><i></i></span><span style=\"--a:150deg\"><i></i></span><span style=\"--a:180deg\"><i></i></span><span style=\"--a:210deg\"><i></i></span><span style=\"--a:240deg\"><i></i></span><span style=\"--a:270deg\"><i></i></span><span style=\"--a:300deg\"><i></i></span><span style=\"--a:330deg\"><i></i></span></div><div class=\"ux-firework-burst-shell\"><span style=\"--a:0deg\"><i></i></span><span style=\"--a:30deg\"><i></i></span><span style=\"--a:60deg\"><i></i></span><span style=\"--a:90deg\"><i></i></span><span style=\"--a:120deg\"><i></i></span><span style=\"--a:150deg\"><i></i></span><span style=\"--a:180deg\"><i></i></span><span style=\"--a:210deg\"><i></i></span><span style=\"--a:240deg\"><i></i></span><span style=\"--a:270deg\"><i></i></span><span style=\"--a:300deg\"><i></i></span><span style=\"--a:330deg\"><i></i></span></div><div class=\"ux-firework-burst-shell\"><span style=\"--a:0deg\"><i></i></span><span style=\"--a:30deg\"><i></i></span><span style=\"--a:60deg\"><i></i></span><span style=\"--a:90deg\"><i></i></span><span style=\"--a:120deg\"><i></i></span><span style=\"--a:150deg\"><i></i></span><span style=\"--a:180deg\"><i></i></span><span style=\"--a:210deg\"><i></i></span><span style=\"--a:240deg\"><i></i></span><span style=\"--a:270deg\"><i></i></span><span style=\"--a:300deg\"><i></i></span><span style=\"--a:330deg\"><i></i></span></div></div>\n",
+        "css": ".ux-firework-burst { --ux-dur: 2400ms; position: relative; width: 260px; height: 190px; overflow: hidden; border-radius: 18px; background: radial-gradient(ellipse at 50% 120%, #2a1f5c, #0b0a1a 70%); }\n.ux-firework-burst-shell { --c: #ffd166; position: absolute; left: 30%; top: 38%; width: 0; height: 0; animation: ux-firework-burst-rise var(--ux-dur) cubic-bezier(.2,.7,.4,1) infinite; }\n.ux-firework-burst-shell:nth-child(2) { --c: #ff5c8a; left: 68%; top: 30%; animation-delay: 700ms; }\n.ux-firework-burst-shell:nth-child(3) { --c: #5cf2b5; left: 50%; top: 52%; animation-delay: 1400ms; }\n.ux-firework-burst-shell::before { content: \"\"; position: absolute; left: -1.5px; top: 0; width: 3px; height: 16px; border-radius: 2px; background: linear-gradient(var(--c), transparent); animation: ux-firework-burst-trail var(--ux-dur) linear infinite; animation-delay: inherit; }\n.ux-firework-burst span { position: absolute; transform: rotate(var(--a)); }\n.ux-firework-burst span i { position: absolute; left: -1.5px; width: 3px; height: 12px; border-radius: 2px; background: linear-gradient(var(--c), transparent); opacity: 0; animation: ux-firework-burst-spark var(--ux-dur) cubic-bezier(.1,.7,.3,1) infinite; animation-delay: inherit; }\n.ux-firework-burst-shell span:nth-child(odd) i { height: 8px; }\n.ux-firework-burst-shell span { animation: ux-firework-burst-gravity var(--ux-dur) ease-in infinite; animation-delay: inherit; }\n@keyframes ux-firework-burst-rise { 0% { transform: translateY(150px); } 28%, 100% { transform: none; } }\n@keyframes ux-firework-burst-trail { 0% { opacity: 1; } 27% { opacity: 1; } 29%, 100% { opacity: 0; } }\n@keyframes ux-firework-burst-spark { 0%, 28% { opacity: 0; transform: translateY(0) scaleY(.3); } 30% { opacity: 1; } 60% { opacity: .9; transform: translateY(-52px) scaleY(1); } 85%, 100% { opacity: 0; transform: translateY(-60px) scaleY(.4); } }\n@keyframes ux-firework-burst-gravity { 0%, 30% { translate: 0 0; } 100% { translate: 0 22px; } }\n@media (prefers-reduced-motion: reduce) { .ux-firework-burst-shell, .ux-firework-burst-shell::before, .ux-firework-burst span, .ux-firework-burst span i { animation: none; } .ux-firework-burst span i { opacity: .8; transform: translateY(-40px); } }\n"
+      }
+    },
+    {
+      "id": "flip-clock",
+      "name": "Split-flap clock",
+      "category": "playful",
+      "summary": "A split-flap display where the top half of each digit folds down over the next, like a station board.",
+      "useWhen": "Countdowns to a launch, live counters, retro dashboards, event pages.",
+      "avoidWhen": "Numbers that change faster than ~4 times a second.",
+      "trigger": "loop",
+      "duration": "600ms",
+      "easing": "cubic-bezier(.55,0,.75,.3) then ease-out",
+      "tags": [
+        "clock",
+        "countdown",
+        "split flap",
+        "retro",
+        "3d",
+        "counter"
+      ],
+      "usage": "Four half-cards per digit: static new-top, static old-bottom, a top flap that folds away (old), and a bottom flap that folds down (new). Only rotateX animates.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2520,
+      "code": {
+        "html": "<div class=\"ux-flip-clock\" role=\"timer\" aria-label=\"Seconds\"><span class=\"ux-flip-clock-digit\" data-v=\"0\"></span><span class=\"ux-flip-clock-digit\" data-v=\"0\"></span></div>\n",
+        "css": ".ux-flip-clock { --ux-dur: 600ms; display: inline-flex; gap: 6px; font: 800 3.2rem/1 ui-monospace, Menlo, monospace; color: #f5f1e8; }\n.ux-flip-clock-digit { position: relative; display: block; width: 62px; height: 84px; perspective: 300px; }\n.ux-flip-clock-digit b { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; background: #232129; font-weight: inherit; backface-visibility: hidden; }\n.ux-flip-clock-digit b::before { content: attr(data-n); position: absolute; left: 0; right: 0; height: 84px; display: grid; place-items: center; }\n.ux-flip-clock-digit b.t { top: 0; border-radius: 10px 10px 0 0; transform-origin: 50% 100%; box-shadow: inset 0 -1px 0 rgba(0,0,0,.6); }\n.ux-flip-clock-digit b.b { bottom: 0; border-radius: 0 0 10px 10px; transform-origin: 50% 0; background: #2b2933; }\n.ux-flip-clock-digit b.b::before { top: -42px; }\n.ux-flip-clock-digit b.ft { z-index: 2; animation: ux-flip-clock-top calc(var(--ux-dur) / 2) cubic-bezier(.55,0,.75,.3) both; }\n.ux-flip-clock-digit b.fb { z-index: 2; animation: ux-flip-clock-bottom calc(var(--ux-dur) / 2) ease-out calc(var(--ux-dur) / 2) both; }\n@keyframes ux-flip-clock-top { from { transform: none; } to { transform: rotateX(-90deg); } }\n@keyframes ux-flip-clock-bottom { from { transform: rotateX(90deg); } to { transform: none; } }\n@media (prefers-reduced-motion: reduce) { .ux-flip-clock-digit b.ft, .ux-flip-clock-digit b.fb { animation: none; display: none; } }\n",
+        "js": "// Shows seconds (00–59) by default. Pass getValue() to show your own two-digit number.\nfunction mount(root, { getValue = () => new Date().getSeconds() } = {}) {\n  const el = root.matches('.ux-flip-clock') ? root : root.querySelector('.ux-flip-clock');\n  const digits = [...el.querySelectorAll('.ux-flip-clock-digit')];\n  const half = (cls, n) => { const b = document.createElement('b'); b.className = cls; b.dataset.n = n; return b; };\n  const set = (d, n, animate) => {\n    const old = d.dataset.v; if (old === n && d.firstChild) return; d.dataset.v = n;\n    d.replaceChildren(half('t', n), half('b', animate ? old : n));\n    if (!animate) return;\n    const ft = half('t ft', old), fb = half('b fb', n);\n    d.append(ft, fb);\n    fb.addEventListener('animationend', () => { d.replaceChildren(half('t', n), half('b', n)); }, { once: true });\n  };\n  const tick = (animate) => String(getValue()).padStart(2, '0').split('').forEach((n, i) => set(digits[i], n, animate));\n  tick(false);\n  const t = setInterval(() => tick(true), 1000);\n  return () => clearInterval(t);\n}\n"
       }
     },
     {
@@ -1038,6 +1290,47 @@
       }
     },
     {
+      "id": "gift-open",
+      "name": "Gift unbox",
+      "category": "playful",
+      "summary": "The box trembles, the lid pops off and spins away, and a reward card rises out in a burst of sparkles.",
+      "useWhen": "Rewards, referral bonuses, unlocking a feature, birthday surprises.",
+      "avoidWhen": "Anything the user didn't earn or ask for (surprise pop-ups feel like ads).",
+      "trigger": "on-event",
+      "duration": "1400ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "gift",
+        "reward",
+        "unbox",
+        "surprise",
+        "celebration"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 4061,
+      "code": {
+        "html": "<button class=\"ux-gift-open\" type=\"button\" aria-label=\"Open your gift\"><span class=\"ux-gift-open-card\">50% off</span><span class=\"ux-gift-open-box\"></span><span class=\"ux-gift-open-lid\"></span><i></i><i></i><i></i><i></i><i></i><i></i></button>\n",
+        "css": ".ux-gift-open { --ux-dur: 1400ms; position: relative; width: 150px; height: 170px; padding: 0; border: 0; background: none; cursor: pointer; }\n.ux-gift-open > span { position: absolute; left: 50%; }\n.ux-gift-open-box { bottom: 10px; width: 92px; height: 70px; margin-left: -46px; border-radius: 6px; background: linear-gradient(90deg, transparent 42%, #ffd166 42% 58%, transparent 58%), linear-gradient(#ff5c8a, #e23a6a); }\n.ux-gift-open-lid { bottom: 76px; width: 104px; height: 24px; margin-left: -52px; border-radius: 6px; background: linear-gradient(90deg, transparent 42%, #ffd166 42% 58%, transparent 58%), #ff7aa2; transform-origin: 20% 100%; }\n.ux-gift-open-lid::before, .ux-gift-open-lid::after { content: \"\"; position: absolute; bottom: 100%; left: 50%; width: 26px; height: 18px; border: 5px solid #ffd166; border-radius: 50% 50% 0 50%; transform: translateX(-100%) rotate(20deg); }\n.ux-gift-open-lid::after { border-radius: 50% 50% 50% 0; transform: rotate(-20deg); }\n.ux-gift-open-card { bottom: 30px; padding: 10px 14px; margin-left: -55px; width: 110px; white-space: nowrap; box-sizing: border-box; border-radius: 10px; background: #fff; box-shadow: 0 6px 18px rgba(0,0,0,.15); font: 900 1rem system-ui, sans-serif; color: #e23a6a; text-align: center; opacity: 0; }\n.ux-gift-open i { position: absolute; left: 50%; top: 60px; width: 8px; height: 8px; border-radius: 2px; background: #ffd166; opacity: 0; transform: rotate(45deg); }\n.ux-gift-open i:nth-of-type(1) { --a: -70deg; } .ux-gift-open i:nth-of-type(2) { --a: -40deg; background: #7c5cff; } .ux-gift-open i:nth-of-type(3) { --a: -10deg; background: #2ebd85; }\n.ux-gift-open i:nth-of-type(4) { --a: 15deg; } .ux-gift-open i:nth-of-type(5) { --a: 45deg; background: #ff5c8a; } .ux-gift-open i:nth-of-type(6) { --a: 72deg; background: #7c5cff; }\n.ux-gift-open.is-open .ux-gift-open-box { animation: ux-gift-open-shake 420ms ease-in-out; }\n.ux-gift-open.is-open .ux-gift-open-lid { animation: ux-gift-open-shake 420ms ease-in-out, ux-gift-open-lid 700ms cubic-bezier(.3,.6,.4,1) 420ms forwards; }\n.ux-gift-open.is-open .ux-gift-open-card { animation: ux-gift-open-card 600ms cubic-bezier(.34,1.56,.64,1) 520ms forwards; }\n.ux-gift-open.is-open i { animation: ux-gift-open-spark 800ms cubic-bezier(.2,.8,.3,1) 480ms; }\n.ux-gift-open:focus-visible { outline: 2px solid #ff5c8a; outline-offset: 4px; border-radius: 12px; }\n@keyframes ux-gift-open-shake { 0%, 100% { transform: none; } 20% { transform: rotate(-4deg); } 40% { transform: rotate(4deg) translateY(-2px); } 60% { transform: rotate(-3deg); } 80% { transform: rotate(2deg); } }\n@keyframes ux-gift-open-lid { 0% { transform: none; } 40% { transform: translate(-6px, -56px) rotate(-18deg); opacity: 1; } 100% { transform: translate(-70px, -20px) rotate(-120deg); opacity: 0; } }\n@keyframes ux-gift-open-card { from { opacity: 0; transform: translateY(20px) scale(.6); } to { opacity: 1; transform: translateY(-64px) rotate(-4deg); } }\n@keyframes ux-gift-open-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) rotate(45deg); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-80px) rotate(200deg) scale(.4); } }\n@media (prefers-reduced-motion: reduce) { .ux-gift-open.is-open .ux-gift-open-box, .ux-gift-open.is-open i { animation: none; } .ux-gift-open.is-open .ux-gift-open-lid { animation: none; opacity: 0; } .ux-gift-open.is-open .ux-gift-open-card { animation: none; opacity: 1; transform: translateY(-64px); } }\n",
+        "js": "// Opens on click (and once on mount for the demo). Click again to re-wrap.\nfunction mount(root) {\n  const btn = root.matches('.ux-gift-open') ? root : root.querySelector('.ux-gift-open');\n  const toggle = () => { const o = !btn.classList.contains('is-open'); btn.classList.remove('is-open'); void btn.offsetWidth; btn.classList.toggle('is-open', o); btn.setAttribute('aria-label', o ? 'Gift opened: 50% off' : 'Open your gift'); };\n  btn.addEventListener('click', toggle);\n  const t = setTimeout(toggle, 400);\n  return () => { clearTimeout(t); btn.removeEventListener('click', toggle); };\n}\n"
+      }
+    },
+    {
       "id": "glitch-text",
       "name": "Glitch text",
       "category": "ambient",
@@ -1074,6 +1367,48 @@
       "code": {
         "html": "<h2 class=\"ux-glitch-text\" data-text=\"GAME OVER\">GAME OVER</h2>\n",
         "css": ".ux-glitch-text {\n  --ux-dur: 2400ms;\n  position: relative;\n  margin: 0;\n  padding: .35em .5em;\n  border-radius: 10px;\n  background: #0b0b0a;\n  color: #f2f2f2;\n  font: 900 2.4rem/1 ui-monospace, monospace;\n  letter-spacing: .04em;\n}\n.ux-glitch-text::before, .ux-glitch-text::after {\n  content: attr(data-text);\n  position: absolute;\n  inset: 0;\n  padding: inherit;\n  pointer-events: none;\n}\n.ux-glitch-text::before { color: #ff2e88; clip-path: inset(0 0 55% 0); animation: ux-glitch-text-a var(--ux-dur) steps(1) infinite; }\n.ux-glitch-text::after  { color: #2ee6ff; clip-path: inset(50% 0 0 0); animation: ux-glitch-text-b var(--ux-dur) steps(1) infinite; }\n@keyframes ux-glitch-text-a {\n  0%, 86%, 100% { transform: none; }\n  88% { transform: translate(-3px, 1px); }\n  92% { transform: translate(2px, -1px); }\n  96% { transform: translate(-1px, 0); }\n}\n@keyframes ux-glitch-text-b {\n  0%, 84%, 100% { transform: none; }\n  87% { transform: translate(3px, -1px); }\n  91% { transform: translate(-2px, 1px); }\n  95% { transform: translate(1px, 1px); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-glitch-text::before, .ux-glitch-text::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "hand-wave",
+      "name": "Hello wave",
+      "category": "playful",
+      "summary": "A hand waves from the wrist with a natural rhythm, then rests; the greeting slides in beside it.",
+      "useWhen": "Onboarding greetings, profile intros, empty inbox, chatbot hello.",
+      "avoidWhen": "Repeated on every screen; wave once per session.",
+      "trigger": "on-mount",
+      "duration": "1800ms",
+      "easing": "ease-in-out",
+      "tags": [
+        "wave",
+        "hello",
+        "greeting",
+        "emoji",
+        "onboarding"
+      ],
+      "usage": "The pivot sits at the wrist (72% 82%), which is what makes it read as a wave rather than a wobble.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "clip-path",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1015,
+      "code": {
+        "html": "<p class=\"ux-hand-wave\"><span class=\"ux-hand-wave-hand\" aria-hidden=\"true\">👋</span><span class=\"ux-hand-wave-text\">Hi, I'm Sid</span></p>\n",
+        "css": ".ux-hand-wave { --ux-dur: 1800ms; display: inline-flex; align-items: center; gap: 12px; margin: 0; font: 800 1.7rem system-ui, sans-serif; }\n.ux-hand-wave-hand { display: inline-block; font-size: 2.4rem; transform-origin: 72% 82%; animation: ux-hand-wave var(--ux-dur) ease-in-out 200ms both; }\n.ux-hand-wave-text { display: inline-block; clip-path: inset(0 100% 0 0); animation: ux-hand-wave-text 600ms cubic-bezier(.65,0,.35,1) 350ms forwards; }\n@keyframes ux-hand-wave { 0% { transform: scale(.4) rotate(-20deg); opacity: 0; } 10% { transform: rotate(0); opacity: 1; } 20% { transform: rotate(16deg); } 30% { transform: rotate(-8deg); } 40% { transform: rotate(16deg); } 50% { transform: rotate(-6deg); } 60% { transform: rotate(12deg); } 75% { transform: rotate(-2deg); } 100% { transform: none; } }\n@keyframes ux-hand-wave-text { to { clip-path: inset(0 0 0 0); } }\n@media (prefers-reduced-motion: reduce) { .ux-hand-wave-hand, .ux-hand-wave-text { animation: none; } .ux-hand-wave-text { clip-path: none; } }\n"
       }
     },
     {
@@ -1117,6 +1452,48 @@
       "code": {
         "html": "<label class=\"ux-heart-burst\">\n  <input type=\"checkbox\" checked aria-label=\"Like\" />\n  <svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4h2c.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z\"/></svg>\n  <i></i><i></i><i></i><i></i><i></i><i></i>\n</label>\n",
         "css": ".ux-heart-burst { --ux-dur: 600ms; position: relative; display: inline-grid; place-items: center; width: 56px; height: 56px; cursor: pointer; }\n.ux-heart-burst input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }\n.ux-heart-burst svg { width: 32px; height: 32px; fill: none; stroke: #8a8794; stroke-width: 2; transition: fill 150ms, stroke 150ms; }\n.ux-heart-burst input:checked ~ svg { fill: #ff3d6e; stroke: #ff3d6e; animation: ux-heart-burst-pop var(--ux-dur) cubic-bezier(.34,1.56,.64,1); }\n.ux-heart-burst input:focus-visible ~ svg { outline: 2px solid #ff3d6e; outline-offset: 6px; border-radius: 8px; }\n.ux-heart-burst i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #ff3d6e; opacity: 0; }\n.ux-heart-burst i:nth-of-type(1) { --a: 0deg; } .ux-heart-burst i:nth-of-type(2) { --a: 60deg; background: #ffb800; }\n.ux-heart-burst i:nth-of-type(3) { --a: 120deg; } .ux-heart-burst i:nth-of-type(4) { --a: 180deg; background: #7c5cff; }\n.ux-heart-burst i:nth-of-type(5) { --a: 240deg; } .ux-heart-burst i:nth-of-type(6) { --a: 300deg; background: #2ebd85; }\n.ux-heart-burst input:checked ~ i { animation: ux-heart-burst-spark var(--ux-dur) cubic-bezier(.2,.8,.3,1) 80ms; }\n@keyframes ux-heart-burst-pop { 0% { transform: scale(.6); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }\n@keyframes ux-heart-burst-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-26px) scale(.3); } }\n@media (prefers-reduced-motion: reduce) { .ux-heart-burst input:checked ~ svg, .ux-heart-burst input:checked ~ i { animation: none; } }\n"
+      }
+    },
+    {
+      "id": "heartbeat",
+      "name": "Heartbeat monitor",
+      "category": "playful",
+      "summary": "An ECG trace sweeps across with a fading tail while the heart pumps exactly on each spike.",
+      "useWhen": "Health and fitness stats, 'live' system monitors, uptime pages with personality.",
+      "avoidWhen": "Medical-grade displays; it's decorative, not data.",
+      "trigger": "loop",
+      "duration": "1200ms",
+      "easing": "linear",
+      "tags": [
+        "ecg",
+        "heart",
+        "health",
+        "live",
+        "monitor",
+        "svg"
+      ],
+      "usage": "The pump keyframes (58%, 70%) are timed to the moment the dash passes the QRS spike, giving the 'lub-dub' double beat.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "stroke-dashoffset",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": true
+      },
+      "bytes": 1196,
+      "code": {
+        "html": "<div class=\"ux-heartbeat\" role=\"img\" aria-label=\"Heart rate 72 bpm\"><svg viewBox=\"0 0 200 60\" aria-hidden=\"true\"><path class=\"ux-heartbeat-grid\" d=\"M0 30H200\"/><path class=\"ux-heartbeat-line\" pathLength=\"100\" d=\"M0 32H60l8-6 6 6h10l6 18 8-46 7 40 5-12h14l7-6 7 6H200\"/></svg><span class=\"ux-heartbeat-bpm\"><b aria-hidden=\"true\">❤</b> 72 <small>bpm</small></span></div>\n",
+        "css": ".ux-heartbeat { --ux-dur: 1200ms; display: grid; gap: 6px; width: 250px; padding: 16px; box-sizing: border-box; border-radius: 16px; background: #0f1419; color: #fff; font: 800 1.4rem system-ui, sans-serif; }\n.ux-heartbeat svg { width: 100%; height: 60px; overflow: visible; }\n.ux-heartbeat path { fill: none; stroke-linecap: round; stroke-linejoin: round; }\n.ux-heartbeat-grid { stroke: rgba(255,255,255,.08); stroke-width: 1; }\n.ux-heartbeat-line { stroke: #ff4d6d; stroke-width: 2.5; stroke-dasharray: 32 68; animation: ux-heartbeat-trace var(--ux-dur) linear infinite; }\n.ux-heartbeat-bpm b { display: inline-block; color: #ff4d6d; animation: ux-heartbeat-pump var(--ux-dur) infinite; }\n.ux-heartbeat-bpm small { font-size: .8rem; color: #8a93a0; }\n@keyframes ux-heartbeat-trace { from { stroke-dashoffset: 32; } to { stroke-dashoffset: -68; } }\n@keyframes ux-heartbeat-pump { 0%, 52%, 100% { transform: scale(1); } 58% { transform: scale(1.35); } 64% { transform: scale(1.05); } 70% { transform: scale(1.22); } 80% { transform: scale(1); } }\n@media (prefers-reduced-motion: reduce) { .ux-heartbeat-line { animation: none; stroke-dasharray: none; } .ux-heartbeat-bpm b { animation: none; } }\n"
       }
     },
     {
@@ -1279,6 +1656,47 @@
       "code": {
         "html": "<label class=\"ux-input-valid\"><span>Email</span><span class=\"ux-input-valid-field\"><input type=\"email\" value=\"sid@uxe.fyi\" required /><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12.5l4.5 4.5L19 7\"/></svg></span></label>\n",
         "css": ".ux-input-valid { --ux-dur: 260ms; display: grid; gap: 6px; width: 260px; font: 600 .9rem system-ui, sans-serif; }\n.ux-input-valid-field { position: relative; display: block; }\n.ux-input-valid input { box-sizing: border-box; width: 100%; padding: .7em 2.4em .7em .8em; border: 2px solid #d6d3dc; border-radius: 10px; font: 500 1rem system-ui, sans-serif; outline: none; transition: border-color 200ms; }\n.ux-input-valid input:focus { border-color: #7c5cff; }\n.ux-input-valid input:valid:not(:placeholder-shown) { border-color: #2ebd85; }\n.ux-input-valid svg { position: absolute; right: 10px; top: 50%; width: 20px; height: 20px; margin-top: -10px; fill: none; stroke: #2ebd85; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: translateX(-6px) scale(.6); transition: opacity 160ms, transform var(--ux-dur) cubic-bezier(.2,.9,.3,1.3); }\n.ux-input-valid input:valid:not(:placeholder-shown) + svg { opacity: 1; transform: none; }\n@media (prefers-reduced-motion: reduce) { .ux-input-valid svg { transition: opacity 120ms; transform: none; } }\n"
+      }
+    },
+    {
+      "id": "jelly-wobble",
+      "name": "Jelly press",
+      "category": "playful",
+      "summary": "The button squashes toward the exact spot you pressed, then wobbles back like jelly.",
+      "useWhen": "Big friendly buttons in games, kids' apps, playful brands.",
+      "avoidWhen": "Productivity UIs pressed hundreds of times a day.",
+      "trigger": "on-event",
+      "duration": "650ms",
+      "easing": "keyframed spring",
+      "tags": [
+        "button",
+        "jelly",
+        "squash",
+        "press",
+        "spring"
+      ],
+      "usage": "The squash is anchored at the pointer, so pressing a corner squishes into that corner.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1630,
+      "code": {
+        "html": "<button class=\"ux-jelly-wobble\" type=\"button\">Press me</button>\n",
+        "css": ".ux-jelly-wobble { --ux-dur: 650ms; padding: 1em 2em; border: 0; border-radius: 22px; background: linear-gradient(180deg, #8f74ff, #6a46ff); color: #fff; font: 800 1.15rem system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 0 #4a2fd1; transform-origin: var(--ox, 50%) var(--oy, 50%); }\n.ux-jelly-wobble.is-jelly { animation: ux-jelly-wobble var(--ux-dur) both; }\n.ux-jelly-wobble:focus-visible { outline: 3px solid #ffb800; outline-offset: 4px; }\n@keyframes ux-jelly-wobble { 0% { transform: none; } 18% { transform: scale(1.12, .82); } 36% { transform: scale(.9, 1.1); } 52% { transform: scale(1.05, .95); } 68% { transform: scale(.98, 1.02); } 84% { transform: scale(1.01, .99); } 100% { transform: none; } }\n@media (prefers-reduced-motion: reduce) { .ux-jelly-wobble.is-jelly { animation: none; } }\n",
+        "js": "// Sets transform-origin to the press point so the squash collapses toward your finger.\nfunction mount(root) {\n  const btn = root.matches('.ux-jelly-wobble') ? root : root.querySelector('.ux-jelly-wobble');\n  const onDown = (e) => {\n    const r = btn.getBoundingClientRect();\n    btn.style.setProperty('--ox', (e.clientX ? e.clientX - r.left : r.width / 2) + 'px');\n    btn.style.setProperty('--oy', (e.clientY ? e.clientY - r.top : r.height / 2) + 'px');\n    btn.classList.remove('is-jelly'); void btn.offsetWidth; btn.classList.add('is-jelly');\n  };\n  btn.addEventListener('pointerdown', onDown);\n  const k = (e) => { if (e.key === ' ' || e.key === 'Enter') onDown({}); };\n  btn.addEventListener('keydown', k);\n  return () => { btn.removeEventListener('pointerdown', onDown); btn.removeEventListener('keydown', k); };\n}\n"
       }
     },
     {
@@ -1902,6 +2320,50 @@
       }
     },
     {
+      "id": "rocket-launch",
+      "name": "Rocket launch",
+      "category": "playful",
+      "summary": "Press Deploy: the rocket rumbles, smoke puffs out, it blasts off through the top of the button and the label flips to Deployed.",
+      "useWhen": "Deploy, publish, launch and 'go live' buttons.",
+      "avoidWhen": "Buttons pressed many times a day, and anything that can fail after the animation plays.",
+      "trigger": "on-event",
+      "duration": "1600ms",
+      "easing": "cubic-bezier(.6,0,.9,.4)",
+      "tags": [
+        "rocket",
+        "deploy",
+        "launch",
+        "button",
+        "publish"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2923,
+      "code": {
+        "html": "<button class=\"ux-rocket-launch\" type=\"button\"><span class=\"ux-rocket-launch-rocket\" aria-hidden=\"true\">🚀</span><span class=\"ux-rocket-launch-label\">Deploy</span><span class=\"ux-rocket-launch-done\">Deployed ✓</span><i></i><i></i><i></i></button>\n",
+        "css": ".ux-rocket-launch { --ux-dur: 1600ms; position: relative; display: inline-grid; grid-template-columns: auto auto; align-items: center; gap: 10px; padding: .9em 1.6em; border: 0; border-radius: 14px; background: #111827; color: #fff; font: 700 1.05rem system-ui, sans-serif; cursor: pointer; }\n.ux-rocket-launch-rocket { display: inline-block; font-size: 1.2rem; transform: rotate(-45deg); }\n.ux-rocket-launch-label, .ux-rocket-launch-done { grid-area: 1 / 2; transition: opacity 200ms, transform 300ms cubic-bezier(.2,.8,.2,1); }\n.ux-rocket-launch-done { opacity: 0; transform: translateY(8px); color: #5cf2b5; }\n.ux-rocket-launch i { position: absolute; left: 1.4em; bottom: 8px; width: 14px; height: 14px; border-radius: 50%; background: #d1d5db; opacity: 0; }\n.ux-rocket-launch.is-launching .ux-rocket-launch-rocket { animation: ux-rocket-launch var(--ux-dur) both; }\n.ux-rocket-launch.is-launching i { animation: ux-rocket-launch-smoke 900ms ease-out 350ms both; }\n.ux-rocket-launch.is-launching i:nth-of-type(2) { --dx: -16px; animation-delay: 420ms; } .ux-rocket-launch.is-launching i:nth-of-type(3) { --dx: 14px; animation-delay: 480ms; }\n.ux-rocket-launch.is-done .ux-rocket-launch-label { opacity: 0; transform: translateY(-8px); }\n.ux-rocket-launch.is-done .ux-rocket-launch-done { opacity: 1; transform: none; }\n.ux-rocket-launch.is-done .ux-rocket-launch-rocket { opacity: 0; }\n.ux-rocket-launch:focus-visible { outline: 2px solid #5cf2b5; outline-offset: 3px; }\n@keyframes ux-rocket-launch { 0% { transform: rotate(-45deg); } 5%, 15%, 25% { transform: translate(-1px, 1px) rotate(-47deg); } 10%, 20%, 30% { transform: translate(1px, -1px) rotate(-43deg); } 35% { transform: translateY(2px) rotate(-45deg) scale(.95); } 100% { transform: translateY(-160px) rotate(-45deg) scale(1.2); opacity: 0; } }\n@keyframes ux-rocket-launch-smoke { 0% { opacity: .9; transform: scale(.3); } 100% { opacity: 0; transform: translate(var(--dx, 0), 6px) scale(2.2); } }\n@media (prefers-reduced-motion: reduce) { .ux-rocket-launch.is-launching .ux-rocket-launch-rocket, .ux-rocket-launch.is-launching i { animation: none; } .ux-rocket-launch-label, .ux-rocket-launch-done { transition: opacity 150ms; transform: none !important; } }\n",
+        "js": "// Launch → 'Deployed' for 2s → back to idle. Hook your real deploy into onLaunch.\nfunction mount(root, { onLaunch = () => {} } = {}) {\n  const btn = root.matches('.ux-rocket-launch') ? root : root.querySelector('.ux-rocket-launch');\n  const ts = [];\n  const go = () => {\n    if (btn.classList.contains('is-launching')) return;\n    onLaunch(); btn.classList.add('is-launching');\n    ts.push(setTimeout(() => btn.classList.add('is-done'), 1100));\n    ts.push(setTimeout(() => btn.classList.remove('is-launching', 'is-done'), 3200));\n  };\n  btn.addEventListener('click', go);\n  ts.push(setTimeout(go, 500));\n  return () => { ts.forEach(clearTimeout); btn.removeEventListener('click', go); };\n}\n"
+      }
+    },
+    {
       "id": "row-dismiss",
       "name": "Swipe-away dismiss",
       "category": "feedback",
@@ -2268,6 +2730,47 @@
       "code": {
         "html": "<ul class=\"ux-slide-in-list\"><li>Design review</li><li>Ship pricing page</li><li>Reply to Ana</li><li>Book flights</li></ul>\n",
         "css": ".ux-slide-in-list { --ux-dur: 380ms; display: grid; gap: 8px; width: 240px; margin: 0; padding: 0; list-style: none; font: 500 .95rem system-ui, sans-serif; }\n.ux-slide-in-list li { padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.07); animation: ux-slide-in-list var(--ux-dur) cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(min(var(--i, 0), 8) * 40ms); }\n.ux-slide-in-list li:nth-child(2) { --i: 1; } .ux-slide-in-list li:nth-child(3) { --i: 2; } .ux-slide-in-list li:nth-child(4) { --i: 3; } .ux-slide-in-list li:nth-child(5) { --i: 4; } .ux-slide-in-list li:nth-child(n+6) { --i: 5; }\n@keyframes ux-slide-in-list { from { opacity: 0; transform: translateX(-16px); } }\n@media (prefers-reduced-motion: reduce) { .ux-slide-in-list li { animation-name: ux-slide-in-list-fade; animation-delay: 0ms; } @keyframes ux-slide-in-list-fade { from { opacity: 0; } } }\n"
+      }
+    },
+    {
+      "id": "slot-reel",
+      "name": "Slot machine reels",
+      "category": "playful",
+      "summary": "Three reels blur past, then stop one after another with a mechanical overshoot and a flash when they match.",
+      "useWhen": "Prize draws, randomised rewards, 'spin for a discount', game UIs.",
+      "avoidWhen": "Real-money gambling contexts.",
+      "trigger": "on-event",
+      "duration": "1800ms",
+      "easing": "cubic-bezier(.15,.6,.25,1.12)",
+      "tags": [
+        "slot machine",
+        "reels",
+        "random",
+        "prize",
+        "game"
+      ],
+      "usage": "Reels stop left to right (60%, 80%, 100% of the duration). The easing overshoots slightly past the symbol and settles, like a real reel catching its detent.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3281,
+      "code": {
+        "html": "<div class=\"ux-slot-reel\"><div class=\"ux-slot-reel-window\" aria-hidden=\"true\"><span><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b></span><span><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b></span><span><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b><b>🍒</b><b>🍋</b><b>🔔</b><b>⭐</b><b>7️⃣</b><b>🍇</b></span></div><button type=\"button\">Spin</button><span class=\"ux-slot-reel-sr\" aria-live=\"polite\"></span></div>\n",
+        "css": ".ux-slot-reel { --ux-dur: 1800ms; --h: 52px; display: grid; justify-items: center; gap: 12px; font: 700 1rem system-ui, sans-serif; }\n.ux-slot-reel-window { display: flex; gap: 6px; padding: 8px; border-radius: 16px; background: linear-gradient(#2b1d5e, #1a1238); box-shadow: inset 0 0 0 3px #ffd166; }\n.ux-slot-reel-window > span { --from: 0; --to: 0; display: grid; width: 56px; height: var(--h); overflow: hidden; border-radius: 10px; background: #fff; -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); }\n.ux-slot-reel-window b { display: grid; place-items: center; height: var(--h); font-size: 1.7rem; transform: translateY(calc(var(--to) * var(--h) * -1)); }\n.ux-slot-reel.is-spinning .ux-slot-reel-window b { animation: ux-slot-reel calc(var(--ux-dur) * var(--k, 1)) cubic-bezier(.15,.6,.25,1.12) both; }\n.ux-slot-reel-window > span:nth-child(1) { --k: .6; } .ux-slot-reel-window > span:nth-child(2) { --k: .8; } .ux-slot-reel-window > span:nth-child(3) { --k: 1; }\n.ux-slot-reel.is-win .ux-slot-reel-window { animation: ux-slot-reel-win 300ms ease-in-out 3; }\n.ux-slot-reel button { padding: .6em 1.6em; border: 0; border-radius: 999px; background: #ffd166; color: #2b1d5e; font: inherit; cursor: pointer; }\n.ux-slot-reel-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n@keyframes ux-slot-reel { from { transform: translateY(calc(var(--from) * var(--h) * -1)); } to { transform: translateY(calc(var(--to) * var(--h) * -1)); } }\n@keyframes ux-slot-reel-win { 50% { transform: scale(1.06); } }\n@media (prefers-reduced-motion: reduce) { .ux-slot-reel.is-spinning .ux-slot-reel-window b, .ux-slot-reel.is-win .ux-slot-reel-window { animation: none; } }\n",
+        "js": "// Spins to random symbols (1 in 4 spins is a forced win for the demo). Strips hold 4 loops of 6 symbols.\nfunction mount(root, { onResult = () => {} } = {}) {\n  const el = root.matches('.ux-slot-reel') ? root : root.querySelector('.ux-slot-reel');\n  const reels = [...el.querySelectorAll('.ux-slot-reel-window > span')], sr = el.querySelector('.ux-slot-reel-sr'), btn = el.querySelector('button');\n  const N = 6, SYM = ['cherry', 'lemon', 'bell', 'star', 'seven', 'grapes'];\n  let t;\n  const spin = () => {\n    const win = Math.random() < .25, first = Math.floor(Math.random() * N);\n    const res = reels.map(() => (win ? first : Math.floor(Math.random() * N)));\n    reels.forEach((r, i) => { r.style.setProperty('--from', String(res[i])); r.style.setProperty('--to', String(res[i] + N * 3)); });\n    el.classList.remove('is-spinning', 'is-win'); void el.offsetWidth; el.classList.add('is-spinning');\n    clearTimeout(t);\n    t = setTimeout(() => {\n      reels.forEach((r, i) => { r.style.setProperty('--from', String(res[i])); r.style.setProperty('--to', String(res[i])); });\n      el.classList.remove('is-spinning');\n      const w = res.every((x) => x === res[0]); el.classList.toggle('is-win', w);\n      sr.textContent = res.map((x) => SYM[x]).join(', ') + (w ? ' — you win!' : ''); onResult(res, w);\n    }, 1850);\n  };\n  btn.addEventListener('click', spin);\n  t = setTimeout(spin, 300);\n  return () => { clearTimeout(t); btn.removeEventListener('click', spin); };\n}\n"
       }
     },
     {

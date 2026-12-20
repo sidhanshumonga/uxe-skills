@@ -1,0 +1,8 @@
+.ux-eyes-follow { --ux-dur: 4000ms; display: flex; gap: 10px; padding: 20px 26px; border-radius: 999px; background: #ffd166; }
+.ux-eyes-follow span { position: relative; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden; border-radius: 50%; background: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }
+.ux-eyes-follow span::after { content: ""; position: absolute; inset: 0; background: #e8b84a; transform: translateY(-100%); animation: ux-eyes-follow-blink var(--ux-dur) infinite; }
+.ux-eyes-follow i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 3px, #1f1f1f 3.5px); transform: translate(var(--x, 0px), var(--y, 0px)); transition: transform 120ms ease-out; animation: ux-eyes-follow-idle 6s ease-in-out infinite; }
+.ux-eyes-follow.is-tracking i { animation: none; }
+@keyframes ux-eyes-follow-blink { 0%, 92%, 100% { transform: translateY(-100%); } 95% { transform: none; } }
+@keyframes ux-eyes-follow-idle { 0%, 20%, 100% { transform: none; } 30%, 45% { transform: translate(-12px, 2px); } 55%, 70% { transform: translate(12px, -4px); } }
+@media (prefers-reduced-motion: reduce) { .ux-eyes-follow span::after, .ux-eyes-follow i { animation: none; transition: none; } }

@@ -1,0 +1,14 @@
+.ux-firework-burst { --ux-dur: 2400ms; position: relative; width: 260px; height: 190px; overflow: hidden; border-radius: 18px; background: radial-gradient(ellipse at 50% 120%, #2a1f5c, #0b0a1a 70%); }
+.ux-firework-burst-shell { --c: #ffd166; position: absolute; left: 30%; top: 38%; width: 0; height: 0; animation: ux-firework-burst-rise var(--ux-dur) cubic-bezier(.2,.7,.4,1) infinite; }
+.ux-firework-burst-shell:nth-child(2) { --c: #ff5c8a; left: 68%; top: 30%; animation-delay: 700ms; }
+.ux-firework-burst-shell:nth-child(3) { --c: #5cf2b5; left: 50%; top: 52%; animation-delay: 1400ms; }
+.ux-firework-burst-shell::before { content: ""; position: absolute; left: -1.5px; top: 0; width: 3px; height: 16px; border-radius: 2px; background: linear-gradient(var(--c), transparent); animation: ux-firework-burst-trail var(--ux-dur) linear infinite; animation-delay: inherit; }
+.ux-firework-burst span { position: absolute; transform: rotate(var(--a)); }
+.ux-firework-burst span i { position: absolute; left: -1.5px; width: 3px; height: 12px; border-radius: 2px; background: linear-gradient(var(--c), transparent); opacity: 0; animation: ux-firework-burst-spark var(--ux-dur) cubic-bezier(.1,.7,.3,1) infinite; animation-delay: inherit; }
+.ux-firework-burst-shell span:nth-child(odd) i { height: 8px; }
+.ux-firework-burst-shell span { animation: ux-firework-burst-gravity var(--ux-dur) ease-in infinite; animation-delay: inherit; }
+@keyframes ux-firework-burst-rise { 0% { transform: translateY(150px); } 28%, 100% { transform: none; } }
+@keyframes ux-firework-burst-trail { 0% { opacity: 1; } 27% { opacity: 1; } 29%, 100% { opacity: 0; } }
+@keyframes ux-firework-burst-spark { 0%, 28% { opacity: 0; transform: translateY(0) scaleY(.3); } 30% { opacity: 1; } 60% { opacity: .9; transform: translateY(-52px) scaleY(1); } 85%, 100% { opacity: 0; transform: translateY(-60px) scaleY(.4); } }
+@keyframes ux-firework-burst-gravity { 0%, 30% { translate: 0 0; } 100% { translate: 0 22px; } }
+@media (prefers-reduced-motion: reduce) { .ux-firework-burst-shell, .ux-firework-burst-shell::before, .ux-firework-burst span, .ux-firework-burst span i { animation: none; } .ux-firework-burst span i { opacity: .8; transform: translateY(-40px); } }

@@ -1,0 +1,27 @@
+{
+  "id": "slot-reel",
+  "name": "Slot machine reels",
+  "category": "playful",
+  "summary": "Three reels blur past, then stop one after another with a mechanical overshoot and a flash when they match.",
+  "useWhen": "Prize draws, randomised rewards, 'spin for a discount', game UIs.",
+  "avoidWhen": "Real-money gambling contexts.",
+  "trigger": "on-event",
+  "duration": "1800ms",
+  "easing": "cubic-bezier(.15,.6,.25,1.12)",
+  "tags": [
+    "slot machine",
+    "reels",
+    "random",
+    "prize",
+    "game"
+  ],
+  "usage": "Reels stop left to right (60%, 80%, 100% of the duration). The easing overshoots slightly past the symbol and settles, like a real reel catching its detent.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

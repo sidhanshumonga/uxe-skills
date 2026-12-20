@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**74 animations**, each with a live demo and copyable code:
+**86 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
@@ -113,8 +113,20 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Entrances & reveals | [Scroll stagger reveal](https://www.uxe.fyi/skills/stagger-reveal) | Feature grids, card lists, pricing tiers on marketing pages. |
 | Entrances & reveals | [Tag cascade](https://www.uxe.fyi/skills/tag-cascade) | Skills lists, filter chips, interests, AI-suggested labels. |
 | Entrances & reveals | [Word rise](https://www.uxe.fyi/skills/word-rise) | Hero headlines and section titles on marketing pages. |
+| Playful | [Balloon pop](https://www.uxe.fyi/skills/balloon-float) | Celebration screens, empty states with personality, kids' apps. |
 | Playful | [Card deal](https://www.uxe.fyi/skills/card-deal) | Card games, onboarding choices, 'pick one' moments. |
+| Playful | [Coin flip](https://www.uxe.fyi/skills/coin-flip) | Coin tosses, A/B pickers, 'who pays' games, decision helpers. |
+| Playful | [3D dice roll](https://www.uxe.fyi/skills/dice-roll) | Randomisers, 'surprise me' buttons, games, picking a winner. |
 | Playful | [Envelope open](https://www.uxe.fyi/skills/envelope-open) | Digital invites, gift reveals, 'you've got mail' moments. |
+| Playful | [Watching eyes](https://www.uxe.fyi/skills/eyes-follow) | Login screens (eyes cover when typing a password), 404 pages, mascots. |
+| Playful | [Firework burst](https://www.uxe.fyi/skills/firework-burst) | Big wins: first sale, goal reached, launch day, new year. |
+| Playful | [Split-flap clock](https://www.uxe.fyi/skills/flip-clock) | Countdowns to a launch, live counters, retro dashboards, event pages. |
+| Playful | [Gift unbox](https://www.uxe.fyi/skills/gift-open) | Rewards, referral bonuses, unlocking a feature, birthday surprises. |
+| Playful | [Hello wave](https://www.uxe.fyi/skills/hand-wave) | Onboarding greetings, profile intros, empty inbox, chatbot hello. |
+| Playful | [Heartbeat monitor](https://www.uxe.fyi/skills/heartbeat) | Health and fitness stats, 'live' system monitors, uptime pages with personality. |
+| Playful | [Jelly press](https://www.uxe.fyi/skills/jelly-wobble) | Big friendly buttons in games, kids' apps, playful brands. |
+| Playful | [Rocket launch](https://www.uxe.fyi/skills/rocket-launch) | Deploy, publish, launch and 'go live' buttons. |
+| Playful | [Slot machine reels](https://www.uxe.fyi/skills/slot-reel) | Prize draws, randomised rewards, 'spin for a discount', game UIs. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |
 | Surfaces & navigation | [First-run nav hint](https://www.uxe.fyi/skills/nav-hint) | Pointing out a new tab or gesture after an update. |
 | Ambient & attention | [Breathing halo](https://www.uxe.fyi/skills/breathing-halo) | Calm or meditative screens, focus timers, hero backdrops. |

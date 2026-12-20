@@ -1,0 +1,26 @@
+{
+  "id": "gift-open",
+  "name": "Gift unbox",
+  "category": "playful",
+  "summary": "The box trembles, the lid pops off and spins away, and a reward card rises out in a burst of sparkles.",
+  "useWhen": "Rewards, referral bonuses, unlocking a feature, birthday surprises.",
+  "avoidWhen": "Anything the user didn't earn or ask for (surprise pop-ups feel like ads).",
+  "trigger": "on-event",
+  "duration": "1400ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "gift",
+    "reward",
+    "unbox",
+    "surprise",
+    "celebration"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

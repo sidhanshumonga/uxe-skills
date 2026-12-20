@@ -1,0 +1,27 @@
+{
+  "id": "firework-burst",
+  "name": "Firework burst",
+  "category": "playful",
+  "summary": "Shells streak up and burst into rings of glowing sparks that droop under gravity and fade.",
+  "useWhen": "Big wins: first sale, goal reached, launch day, new year.",
+  "avoidWhen": "Routine confirmations; save it for moments worth celebrating.",
+  "trigger": "loop",
+  "duration": "2400ms",
+  "easing": "cubic-bezier(.1,.7,.3,1)",
+  "tags": [
+    "fireworks",
+    "celebration",
+    "night",
+    "particles",
+    "launch"
+  ],
+  "usage": "Each spark sits in a rotated wrapper; gravity is a separate `translate` on the wrapper, so the rings droop as they fade without any JS.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

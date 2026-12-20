@@ -1,0 +1,26 @@
+{
+  "id": "coin-flip",
+  "name": "Coin flip",
+  "category": "playful",
+  "summary": "A gold coin is tossed up, spins end over end, and lands heads or tails while its shadow shrinks and grows.",
+  "useWhen": "Coin tosses, A/B pickers, 'who pays' games, decision helpers.",
+  "avoidWhen": "Serious choices; it's a toy.",
+  "trigger": "on-event",
+  "duration": "1200ms",
+  "easing": "cubic-bezier(.2,.6,.3,1)",
+  "tags": [
+    "coin",
+    "3d",
+    "flip",
+    "random",
+    "game"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}
