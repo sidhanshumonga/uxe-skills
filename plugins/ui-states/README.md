@@ -16,7 +16,7 @@ Every view that waits on data has at least four states: loading, empty, error an
 The scanner is plain Node with no dependencies:
 
 ```bash
-node plugins/ui-states/skills/states/scripts/scan-states.mjs src/
+node plugins/ui-states/skills/states/scripts/scan-states.js src/
 ```
 
 It is a heuristic: it reads each component that fetches data and checks that the same file mentions a loading, error and (for lists) empty branch. Treat its output as a list of places to look, not a verdict.

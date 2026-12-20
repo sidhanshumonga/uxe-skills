@@ -6,7 +6,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/forms/scripts/lint-forms.mjs\" --hook",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/skills/forms/scripts/lint-forms.js\" --hook",
             "timeout": 10
           }
         ]

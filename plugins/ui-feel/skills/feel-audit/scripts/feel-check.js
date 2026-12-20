@@ -4,7 +4,10 @@
 // name, touch targets under 24px, horizontal overflow and tiny text on a phone, layout shift,
 // main-thread blocking during load, disabled zoom, and motion that ignores reduced motion.
 // Zero dependencies: Node 22+ (built-in WebSocket) and Chrome or Chromium.
-//   node feel-check.mjs <url | file.html> [--viewport 390x844] [--cpu 4] [--tabs 40] [--json] [--chrome <path>]
+//   node feel-check.js <url | file.html> [--viewport 390x844] [--cpu 4] [--tabs 40] [--json] [--chrome <path>] [--show-url] [--no-sandbox]
+// Output shows the URL without credentials, query string or fragment (they can hold tokens);
+// pass --show-url to print it in full. Chrome always runs sandboxed unless you pass --no-sandbox,
+// which Chrome needs when running as root (for example in a container). Only use it for pages you trust.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -19,9 +22,26 @@ const CPU = Number(opt('--cpu', 4));
 const TABS = Number(opt('--tabs', 40));
 const CHROME = opt('--chrome', process.env.CHROME_PATH);
 const JSON_OUT = flag('--json');
+const SHOW_URL = flag('--show-url');
+const NO_SANDBOX = flag('--no-sandbox');
 const target = argv.find((a) => !a.startsWith('--'));
-if (!target) { console.error('usage: feel-check.mjs <url | file.html> [--viewport WxH] [--cpu n] [--tabs n] [--json]'); process.exit(2); }
+if (!target) { console.error('usage: feel-check.js <url | file.html> [--viewport WxH] [--cpu n] [--tabs n] [--json] [--show-url] [--no-sandbox]'); process.exit(2); }
+if (process.getuid?.() === 0 && !NO_SANDBOX) {
+  console.error('feel-check: running as root, where Chrome refuses to start with its sandbox on.\nRun as a normal user, or pass --no-sandbox if this is a disposable container and you trust the page.');
+  process.exit(2);
+}
 const URL_ = /^https?:\/\//.test(target) ? target : pathToFileURL(resolve(target)).href;
+// What reports show: no username/password, query string or fragment, unless --show-url.
+export function redactUrl(u) {
+  try {
+    const x = new URL(u);
+    if (x.protocol === 'file:') return x.href;
+    const hidden = x.username || x.password || x.search || x.hash;
+    x.username = ''; x.password = ''; x.search = ''; x.hash = '';
+    return x.href + (hidden ? ' (credentials, query and fragment hidden; --show-url to show)' : '');
+  } catch { return '<url>'; }
+}
+const SHOWN_URL = SHOW_URL ? URL_ : redactUrl(URL_);
 const tmp = mkdtempSync(join(tmpdir(), 'feel-check-'));
 
 function findChrome() {
@@ -35,7 +55,7 @@ function findChrome() {
 
 async function launch() {
   const proc = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${join(tmp, 'p')}`, '--no-first-run',
-    '--no-default-browser-check', '--disable-extensions', '--mute-audio', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
+    '--no-default-browser-check', '--disable-extensions', '--mute-audio', ...(NO_SANDBOX ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, fail) => {
     let buf = ''; const t = setTimeout(() => fail(new Error('Chrome did not start within 45s')), 45000);
     proc.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); ok(m[1]); } });
@@ -169,9 +189,9 @@ function verdicts({ page, steps, loops }) {
 try {
   const res = await run();
   const v = verdicts(res);
-  if (JSON_OUT) console.log(JSON.stringify({ url: URL_, viewport: `${VW}x${VH}`, cpu: CPU, checks: v, raw: res }, null, 2));
+  if (JSON_OUT) console.log(JSON.stringify({ url: SHOWN_URL, viewport: `${VW}x${VH}`, cpu: CPU, checks: v, raw: res }, null, 2));
   else {
-    console.log(`feel-check ${URL_}  (${VW}×${VH}, ${CPU}× CPU)\n`);
+    console.log(`feel-check ${SHOWN_URL}  (${VW}×${VH}, ${CPU}× CPU)\n`);
     for (const c of v) {
       console.log(`${c.level === 'pass' ? '✓' : c.level === 'warn' ? '!' : '✗'} ${c.check.padEnd(15)} ${c.detail}`);
       for (const i of c.items.slice(0, 5)) console.log(`    ${i}`);

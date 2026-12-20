@@ -15,7 +15,7 @@ Accessibility for the parts of a UI people *operate*: focus, keyboard, names, ta
 - The lint hook runs after every edit and stays silent when the file is clean.
 
 ```bash
-node plugins/ui-a11y/skills/interaction-a11y/scripts/lint-a11y.mjs src/
+node plugins/ui-a11y/skills/interaction-a11y/scripts/lint-a11y.js src/
 ```
 
 The linter is static, so it catches what can be seen in markup and CSS. It doesn't replace a screen-reader pass or a tool like axe on the running page.

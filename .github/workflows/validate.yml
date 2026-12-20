@@ -51,6 +51,7 @@ jobs:
         run: node scripts/test-checkers.mjs --browser
       - name: Validate plugin and marketplace manifests
         run: |
-          npm install -g @anthropic-ai/claude-code >/dev/null 2>&1
+          # Pinned to a reviewed version; bump it on purpose, not on every run.
+          npm install -g @anthropic-ai/claude-code@2.1.353 >/dev/null 2>&1
           for p in plugins/*/; do claude plugin validate "./$p"; done
           claude plugin validate .

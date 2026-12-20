@@ -82,4 +82,4 @@ Accessible dialog, menu button, tabs, toast region and route-change focus, in pl
 - Open and close every dialog and menu: focus goes in, and comes back to the trigger.
 - Zoom to 200% and narrow to 320px: nothing is cut off or overlapping.
 - Run a screen reader on the key flow (VoiceOver: Cmd+F5; NVDA on Windows), or at least the browser's accessibility tree, and check every control's name and state.
-- Run `node scripts/lint-a11y.mjs <files>` (relative to this skill's folder). For the running page, add axe (`@axe-core/playwright` or the browser extension) if the project allows it.
+- Run `node scripts/lint-a11y.js <files>` (relative to this skill's folder). For the running page, add axe (`@axe-core/playwright` or the browser extension) if the project allows it.

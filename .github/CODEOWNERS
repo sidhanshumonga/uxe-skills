@@ -1,0 +1,12 @@
+# Every pull request needs the maintainer's review. With "Require review from
+# Code Owners" on in branch protection, that review is enforced.
+*  @sidhanshumonga
+
+# Code that runs on users' machines or in CI. Listed explicitly so it stays
+# owned by the maintainer even if area owners are added above.
+/plugins/*/hooks/                         @sidhanshumonga
+/plugins/*/skills/*/scripts/              @sidhanshumonga
+/plugins/ui-motion/skills/motion/snippets/ @sidhanshumonga
+/scripts/                                 @sidhanshumonga
+/.github/                                 @sidhanshumonga
+/.claude-plugin/                          @sidhanshumonga

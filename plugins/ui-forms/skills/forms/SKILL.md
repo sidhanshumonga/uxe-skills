@@ -70,4 +70,4 @@ Use what the project uses (native forms, React Hook Form, Formik, TanStack Form,
 - Submit with two errors: focus lands on the first one, and a screen reader hears the message.
 - Throttle the network and submit twice quickly: one request, values kept on failure.
 - On a phone (or device emulation), each field opens the right keyboard.
-- Run `node scripts/lint-forms.mjs <files>` (relative to this skill's folder) and fix the warnings or explain why you kept them.
+- Run `node scripts/lint-forms.js <files>` (relative to this skill's folder) and fix the warnings or explain why you kept them.

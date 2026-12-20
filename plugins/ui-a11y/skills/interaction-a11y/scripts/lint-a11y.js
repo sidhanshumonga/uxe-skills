@@ -2,8 +2,8 @@
 // lint-a11y: static checks for interaction accessibility in HTML, JSX, Vue, Svelte and CSS.
 // Zero dependencies. It sees markup and styles, not the running page; pair it with a manual
 // keyboard pass and axe for the full picture.
-//   node lint-a11y.mjs [--json] <file|dir>...     exit 1 when there are errors
-//   node lint-a11y.mjs --hook                     Claude Code PostToolUse hook (reads JSON on stdin)
+//   node lint-a11y.js [--json] <file|dir>...     exit 1 when there are errors
+//   node lint-a11y.js --hook                     Claude Code PostToolUse hook (reads JSON on stdin)
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -146,7 +146,7 @@ async function main() {
   const args = process.argv.slice(2);
   if (args.includes('--hook')) return runHook();
   const targets = args.filter((a) => !a.startsWith('--'));
-  if (!targets.length) { console.error('usage: lint-a11y.mjs [--json] <file|dir>...'); process.exit(2); }
+  if (!targets.length) { console.error('usage: lint-a11y.js [--json] <file|dir>...'); process.exit(2); }
   const files = targets.flatMap((t) => walk(t, []));
   const all = files.flatMap(lintFile);
   if (args.includes('--json')) console.log(JSON.stringify(all, null, 2));

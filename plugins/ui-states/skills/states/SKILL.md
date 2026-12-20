@@ -75,4 +75,4 @@ Use the project's existing data layer and components. Framework patterns, includ
 - Throttle the network (DevTools "Slow 4G") and reload: no flash, no layout jump between skeleton and content.
 - Block the request (DevTools → Network → Block request URL): the error appears in place, with a working retry.
 - Return an empty array: the empty state shows with its action.
-- Run the scanner on the files you touched: `node scripts/scan-states.mjs <files or folder>` (path relative to this skill's folder). It is a heuristic; explain any finding you keep.
+- Run the scanner on the files you touched: `node scripts/scan-states.js <files or folder>` (path relative to this skill's folder). It is a heuristic; explain any finding you keep.

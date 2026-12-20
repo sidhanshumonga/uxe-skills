@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scan-optimistic: flags optimistic updates without a rollback, and confirmation dialogs that
 // would be better as undo. Heuristic, zero-dependency; treat results as places to look.
-//   node scan-optimistic.mjs [--json] [--strict] <file|dir>...
+//   node scan-optimistic.js [--json] [--strict] <file|dir>...
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -57,7 +57,7 @@ function walk(p, out) {
 function main() {
   const args = process.argv.slice(2);
   const targets = args.filter((a) => !a.startsWith('--'));
-  if (!targets.length) { console.error('usage: scan-optimistic.mjs [--json] [--strict] <file|dir>...'); process.exit(2); }
+  if (!targets.length) { console.error('usage: scan-optimistic.js [--json] [--strict] <file|dir>...'); process.exit(2); }
   const files = targets.flatMap((t) => walk(t, []));
   const all = files.flatMap((f) => scanSource(readFileSync(f, 'utf8'), f));
   if (args.includes('--json')) console.log(JSON.stringify(all, null, 2));

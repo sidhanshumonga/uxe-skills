@@ -8,7 +8,7 @@ argument-hint: "[path, defaults to the project root]"
 
 Target: **$ARGUMENTS** (or the project root if empty).
 
-1. Run the scanner: `node "${CLAUDE_PLUGIN_ROOT}/skills/states/scripts/scan-states.mjs" <target>`. It skips `node_modules`, build output and tests.
+1. Run the scanner: `node "${CLAUDE_PLUGIN_ROOT}/skills/states/scripts/scan-states.js" <target>`. It skips `node_modules`, build output and tests.
 2. Read `${CLAUDE_PLUGIN_ROOT}/skills/states/SKILL.md` for the rules.
 3. For each finding, open the file and its parent to confirm. Drop findings a parent already handles, and say you dropped them.
 4. Beyond the scanner, look for:

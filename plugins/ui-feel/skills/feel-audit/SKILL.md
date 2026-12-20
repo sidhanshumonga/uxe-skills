@@ -13,11 +13,11 @@ Target: **$ARGUMENTS**. The first argument is the URL; an optional second is the
 Pick the 1–3 pages that matter most (home or landing, the main working screen, and the key form). For each:
 
 ```bash
-node scripts/feel-check.mjs <url>                                # phone, 4× slower CPU
-node scripts/feel-check.mjs <url> --viewport 1440x900 --cpu 1    # desktop
+node scripts/feel-check.js <url>                                # phone, 4× slower CPU
+node scripts/feel-check.js <url> --viewport 1440x900 --cpu 1    # desktop
 ```
 
-Paths are relative to this skill's folder (in the plugin: `${CLAUDE_PLUGIN_ROOT}/skills/feel-audit/`). It needs Node 22+ and Chrome or Chromium; pass `--chrome <path>` if Chrome isn't found.
+Paths are relative to this skill's folder (in the plugin: `${CLAUDE_PLUGIN_ROOT}/skills/feel-audit/`). It needs Node 22+ and Chrome or Chromium; pass `--chrome <path>` if Chrome isn't found. Chrome runs with its sandbox on, so as root (some containers) the check stops; ask the user before re-running with `--no-sandbox`, and only for pages they trust. Reports hide the URL's query string and fragment; don't add `--show-url` unless the user asks, since URLs can hold tokens.
 
 What each check means and how to fix it is in `references/checks.md`. If the `ui-motion` plugin is installed, also run its `motion-perf` skill on the page and on the main interaction.
 
