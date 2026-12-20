@@ -3,3 +3,9 @@
   font-variant-numeric: tabular-nums;
   margin: 0;
 }
+.ux-count-up [data-ux-count-to] {
+  display: inline-block;
+  min-width: var(--ux-count-width, 6ch);
+  text-align: right;
+  contain: layout paint;
+}

@@ -16,7 +16,7 @@ Requests are reviewed regularly. Well-described ones are often picked up by the 
    - `snippet.css`: every selector starts with `.ux-<your-id>` and every `@keyframes` name starts with `ux-<your-id>`
    - `snippet.js` (optional): defines `function mount(root, options)` and returns a cleanup function. `root` may be the snippet's element or any ancestor, so look your element up with `root.querySelector`. No network, no cookies, no `eval`.
    - `snippet.swift` (optional): a SwiftUI equivalent that honours `accessibilityReduceMotion`.
-2. Run `node scripts/build.mjs`. It validates your snippet and regenerates the catalog.
+2. Run `node scripts/build.mjs`. It validates your snippet and regenerates the catalog. Then run `node scripts/perf-catalog.mjs <your-id>`, which measures it in headless Chrome (needs Chrome installed).
 3. Open a pull request using the template. Include a short screen recording if you can.
 
 ### The bar every snippet must clear

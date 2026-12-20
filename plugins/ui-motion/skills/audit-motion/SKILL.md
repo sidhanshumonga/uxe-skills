@@ -17,4 +17,5 @@ Target: **$ARGUMENTS** (or the project root if empty).
    - hover-only effects with no focus equivalent
    - loops next to text people read
 4. Report findings grouped as **Fix now** (errors and accessibility gaps), **Improve** (performance and consistency) and **Consider** (taste), with file:line for each. For each fix, name the catalog snippet that solves it where one exists.
-5. Don't edit files unless the user asks. If they do, fix "Fix now" first and re-run the linter.
+5. If the app can run locally, measure the key pages and interactions with the `motion-perf` skill (`node "${CLAUDE_PLUGIN_ROOT}/skills/motion-perf/scripts/measure-motion.mjs" <url> [--action click:<selector>]`) and include the measured impact next to the static findings.
+6. Don't edit files unless the user asks. If they do, fix "Fix now" first and re-run the linter.

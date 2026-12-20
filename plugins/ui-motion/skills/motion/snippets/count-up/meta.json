@@ -23,5 +23,6 @@
     }
   ],
   "author": "Sidhanshu Monga",
-  "added": "2026-12-20"
+  "added": "2026-12-20",
+  "usage": "Changing text re-lays out the number every frame while it counts (about 1s). contain: layout paint plus a fixed min-width (--ux-count-width) keeps that work to the number itself, so nothing around it moves. Use it for a few hero stats, not for dozens of counters at once."
 }
