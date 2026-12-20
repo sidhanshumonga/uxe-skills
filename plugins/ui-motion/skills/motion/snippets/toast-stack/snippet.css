@@ -1,0 +1,9 @@
+.ux-toast-stack { --ux-dur: 400ms; position: relative; display: grid; justify-items: center; align-content: end; width: 280px; height: 210px; font: 500 .9rem system-ui, sans-serif; }
+.ux-toast-stack ol { position: absolute; left: 10px; right: 10px; bottom: 54px; margin: 0; padding: 0; list-style: none; }
+.ux-toast-stack li { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.04);
+  transform: translateY(calc(var(--k) * -10px)) scale(calc(1 - var(--k) * .05)); opacity: calc(1 - var(--k) * .25); transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), opacity 250ms; animation: ux-toast-stack-in var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-toast-stack li[data-gone] { opacity: 0; transform: translateY(-30px) scale(.8); }
+.ux-toast-stack:hover li, .ux-toast-stack:focus-within li { transform: translateY(calc(var(--k) * -52px)); opacity: 1; }
+.ux-toast-stack button { position: relative; z-index: 20; padding: .6em 1.1em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: 600 .9rem system-ui, sans-serif; cursor: pointer; }
+@keyframes ux-toast-stack-in { from { transform: translateY(18px) scale(.92); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-toast-stack li { transition: opacity 150ms; animation-name: ux-toast-stack-fade; } @keyframes ux-toast-stack-fade { from { opacity: 0; } } }

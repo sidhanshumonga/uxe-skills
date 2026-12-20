@@ -1,0 +1,27 @@
+{
+  "id": "search-expand",
+  "name": "Expanding search",
+  "category": "surface",
+  "summary": "A search icon opens into a full field: the field is wiped open with clip-path from the icon, so nothing around it reflows.",
+  "useWhen": "Headers and toolbars where search is secondary but should be one tap away.",
+  "avoidWhen": "Pages where search is the main task; show the full field from the start.",
+  "trigger": "on-event",
+  "duration": "320ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "search",
+    "input",
+    "header",
+    "expand",
+    "clip-path"
+  ],
+  "usage": "The input always occupies its full width in the layout; only its clip-path changes, so neighbouring header items never move.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

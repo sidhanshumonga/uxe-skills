@@ -1,0 +1,9 @@
+.ux-search-expand { --ux-dur: 320ms; position: relative; width: 250px; height: 46px; }
+.ux-search-expand input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; padding: 0 48px 0 16px; border: 2px solid #1f1f1f; border-radius: 999px; background: #fff; font: 500 .95rem system-ui, sans-serif; outline: none;
+  clip-path: inset(0 0 0 calc(100% - 46px) round 999px); transition: clip-path var(--ux-dur) cubic-bezier(.2,.8,.2,1); }
+.ux-search-expand.is-open input { clip-path: inset(0 0 0 0 round 999px); }
+.ux-search-expand button { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #1f1f1f; cursor: pointer; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), background-color 200ms; }
+.ux-search-expand.is-open button { transform: scale(.78); background: #3d2fbf; }
+.ux-search-expand svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.ux-search-expand-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (prefers-reduced-motion: reduce) { .ux-search-expand input, .ux-search-expand button { transition: none; } }

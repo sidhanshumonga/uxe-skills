@@ -1,0 +1,27 @@
+{
+  "id": "dropdown-menu",
+  "name": "Unfolding menu",
+  "category": "surface",
+  "summary": "The menu unfolds from its trigger corner with clip-path, items cascade in, and one highlight glides between items as you hover.",
+  "useWhen": "Account menus, 'more' menus, action lists.",
+  "avoidWhen": "Native selects on mobile; let the OS picker handle those.",
+  "trigger": "on-event",
+  "duration": "260ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "dropdown",
+    "menu",
+    "popover",
+    "hover",
+    "clip-path"
+  ],
+  "usage": "One highlight element moves between rows (translateY) instead of each row fading its own background, which is what makes hover feel fluid.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

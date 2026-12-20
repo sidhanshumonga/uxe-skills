@@ -1,0 +1,10 @@
+.ux-side-drawer { --ux-dur: 420ms; position: relative; width: 280px; height: 200px; overflow: hidden; border-radius: 16px; background: #1b1a20; font: 500 .9rem system-ui, sans-serif; }
+.ux-side-drawer-page { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px; border-radius: 16px; background: #f4f1ea; transition: transform var(--ux-dur) cubic-bezier(.32,.72,0,1), opacity var(--ux-dur); }
+.ux-side-drawer button { padding: .45em .8em; border: 0; border-radius: 8px; background: #1f1f1f; color: #fff; font: inherit; cursor: pointer; }
+.ux-side-drawer aside { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; padding: 14px; box-sizing: border-box; background: #fff; border-radius: 16px 0 0 16px; box-shadow: -8px 0 24px rgba(0,0,0,.15); transform: translateX(105%); transition: transform var(--ux-dur) cubic-bezier(.32,.72,0,1); }
+.ux-side-drawer aside h4 { margin: 0 0 8px; } .ux-side-drawer aside p { margin: 0 0 6px; padding: 8px; border-radius: 8px; background: #f4f1ea; opacity: 0; transform: translateX(16px); transition: opacity 200ms, transform 300ms cubic-bezier(.2,.8,.2,1); }
+.ux-side-drawer.is-open .ux-side-drawer-page { transform: scale(.92); opacity: .6; }
+.ux-side-drawer.is-open aside { transform: none; }
+.ux-side-drawer.is-open aside p { opacity: 1; transform: none; transition-delay: calc(120ms + var(--i, 0) * 50ms); }
+.ux-side-drawer aside p:nth-of-type(2) { --i: 1; } .ux-side-drawer aside p:nth-of-type(3) { --i: 2; }
+@media (prefers-reduced-motion: reduce) { .ux-side-drawer-page, .ux-side-drawer aside, .ux-side-drawer aside p { transition-duration: 1ms; transition-delay: 0ms !important; } }

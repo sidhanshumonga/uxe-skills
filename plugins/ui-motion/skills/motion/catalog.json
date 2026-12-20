@@ -1,7 +1,7 @@
 {
   "version": 1,
   "generated": "scripts/build.mjs",
-  "count": 86,
+  "count": 98,
   "snippets": [
     {
       "id": "accordion-reveal",
@@ -637,6 +637,52 @@
       }
     },
     {
+      "id": "command-palette",
+      "name": "Command palette",
+      "category": "surface",
+      "summary": "⌘K opens a palette that drops in with a slight scale; results filter as you type and the selection bar glides between rows.",
+      "useWhen": "Power-user navigation, actions search, docs search.",
+      "avoidWhen": "Primary navigation for new users; it's a shortcut, not a menu.",
+      "trigger": "on-event",
+      "duration": "220ms",
+      "easing": "cubic-bezier(.2,.9,.3,1)",
+      "tags": [
+        "command palette",
+        "cmdk",
+        "search",
+        "keyboard",
+        "spotlight"
+      ],
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".3",
+        ".8",
+        ".9",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3129,
+      "code": {
+        "html": "<div class=\"ux-command-palette is-open\" role=\"dialog\" aria-label=\"Command palette\"><input type=\"text\" placeholder=\"Type a command…\" aria-label=\"Command\" />\n  <ul role=\"listbox\"><span class=\"ux-command-palette-sel\" aria-hidden=\"true\"></span><li role=\"option\">🚀 Deploy to production</li><li role=\"option\">🌿 Create branch</li><li role=\"option\">🔍 Search docs</li><li role=\"option\">⚙️ Open settings</li></ul></div>\n",
+        "css": ".ux-command-palette { --ux-dur: 220ms; width: 280px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.2), 0 0 0 1px rgba(0,0,0,.06); font: 500 .9rem system-ui, sans-serif; opacity: 0; transform: translateY(-8px) scale(.97); transition: opacity 150ms, transform var(--ux-dur) cubic-bezier(.2,.9,.3,1); }\n.ux-command-palette.is-open { opacity: 1; transform: none; }\n.ux-command-palette input { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-bottom: 1px solid #eee; font: 500 1rem system-ui, sans-serif; outline: none; }\n.ux-command-palette ul { position: relative; margin: 0; padding: 6px; list-style: none; }\n.ux-command-palette li { position: relative; z-index: 1; padding: 10px; border-radius: 9px; cursor: pointer; animation: ux-command-palette-row 200ms ease-out both; }\n.ux-command-palette li[hidden] { display: none; }\n.ux-command-palette-sel { position: absolute; left: 6px; right: 6px; top: 6px; height: 38px; border-radius: 9px; background: #efeaff; box-shadow: inset 3px 0 0 #7c5cff; transform: translateY(var(--y, 0)); transition: transform 160ms cubic-bezier(.2,.8,.2,1); }\n@keyframes ux-command-palette-row { from { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-command-palette, .ux-command-palette-sel { transition: opacity 120ms; } .ux-command-palette li { animation: none; } }\n",
+        "js": "// Filters rows as you type; ↑/↓ move the selection; ⌘K / Ctrl+K toggles. The demo types 'de' once.\nfunction mount(root) {\n  const el = root.matches('.ux-command-palette') ? root : root.querySelector('.ux-command-palette');\n  const input = el.querySelector('input'), sel = el.querySelector('.ux-command-palette-sel'), rows = [...el.querySelectorAll('li')];\n  let i = 0;\n  const vis = () => rows.filter((r) => !r.hidden);\n  const mark = () => { const v = vis(); i = Math.max(0, Math.min(i, v.length - 1)); sel.style.opacity = v.length ? 1 : 0; if (v[i]) { sel.style.setProperty('--y', v[i].offsetTop - 6 + 'px'); rows.forEach((r) => r.setAttribute('aria-selected', r === v[i])); } };\n  const filter = () => { const q = input.value.toLowerCase(); rows.forEach((r) => (r.hidden = !r.textContent.toLowerCase().includes(q))); i = 0; mark(); };\n  const key = (e) => {\n    if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); el.classList.toggle('is-open'); input.focus(); }\n    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); i += e.key === 'ArrowDown' ? 1 : -1; i = (i + vis().length) % vis().length; mark(); }\n  };\n  const over = (e) => { const r = e.target.closest('li'); if (r) { i = vis().indexOf(r); mark(); } };\n  input.addEventListener('input', filter); addEventListener('keydown', key); el.addEventListener('pointermove', over);\n  mark();\n  const ts = [setTimeout(() => { input.value = 'd'; filter(); }, 700), setTimeout(() => { input.value = 'de'; filter(); }, 900), setTimeout(() => { input.value = ''; filter(); }, 2600)];\n  return () => { ts.forEach(clearTimeout); input.removeEventListener('input', filter); removeEventListener('keydown', key); el.removeEventListener('pointermove', over); };\n}\n"
+      }
+    },
+    {
       "id": "confetti-burst",
       "name": "Confetti burst",
       "category": "feedback",
@@ -677,6 +723,47 @@
         "html": "<div class=\"ux-confetti-burst\"><strong>You shipped it</strong></div>\n",
         "css": ".ux-confetti-burst {\n  position: relative;\n  display: grid;\n  place-items: center;\n  min-height: 160px;\n  font: 700 1.25rem system-ui, sans-serif;\n}\n.ux-confetti-burst canvas {\n  position: absolute;\n  inset: 0;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-confetti-burst canvas { display: none; }\n}\n",
         "js": "// mount(root) fires one burst and returns a cleanup function.\n// root can be the .ux-confetti-burst element or any ancestor of it.\nfunction mount(root) {\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  root = root.matches('.ux-confetti-burst') ? root : root.querySelector('.ux-confetti-burst') || root;\n  const canvas = document.createElement('canvas');\n  root.appendChild(canvas);\n  const dpr = Math.min(devicePixelRatio || 1, 2);\n  const { width, height } = root.getBoundingClientRect();\n  canvas.width = width * dpr;\n  canvas.height = height * dpr;\n  const ctx = canvas.getContext('2d');\n  ctx.scale(dpr, dpr);\n  const colors = ['#FF4D2E', '#FFD23F', '#3DDC84', '#6FD3FF', '#F4538A', '#2EBD85'];\n  const parts = Array.from({ length: 90 }, () => ({\n    x: width / 2, y: height / 2,\n    vx: (Math.random() - 0.5) * 9, vy: Math.random() * -9 - 3,\n    s: Math.random() * 6 + 4, r: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,\n    c: colors[(Math.random() * colors.length) | 0],\n  }));\n  const start = performance.now();\n  let raf = 0;\n  const frame = (now) => {\n    const t = (now - start) / 1600;\n    ctx.clearRect(0, 0, width, height);\n    for (const p of parts) {\n      p.vy += 0.28; p.vx *= 0.99; p.x += p.vx; p.y += p.vy; p.r += p.vr;\n      ctx.save();\n      ctx.globalAlpha = Math.max(0, 1 - t);\n      ctx.translate(p.x, p.y);\n      ctx.rotate(p.r);\n      ctx.fillStyle = p.c;\n      ctx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2);\n      ctx.restore();\n    }\n    if (t < 1) raf = requestAnimationFrame(frame); else canvas.remove();\n  };\n  raf = requestAnimationFrame(frame);\n  return () => { cancelAnimationFrame(raf); canvas.remove(); };\n}\n"
+      }
+    },
+    {
+      "id": "context-menu",
+      "name": "Context menu from the pointer",
+      "category": "surface",
+      "summary": "Right-click opens a menu that scales out from the exact pixel you clicked, flipping to stay on screen near edges.",
+      "useWhen": "Canvas apps, file browsers, editors with right-click actions.",
+      "avoidWhen": "Hiding actions that have no other way in; context menus aren't discoverable.",
+      "trigger": "on-event",
+      "duration": "180ms",
+      "easing": "cubic-bezier(.2,.9,.3,1)",
+      "tags": [
+        "context menu",
+        "right click",
+        "menu",
+        "canvas"
+      ],
+      "usage": "The demo opens near the bottom-right corner on purpose, to show the menu flipping up and left with its origin at the click point.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2543,
+      "code": {
+        "html": "<div class=\"ux-context-menu\" tabindex=\"0\" aria-label=\"Canvas, right-click for actions\"><span class=\"ux-context-menu-hint\">Right-click anywhere</span>\n  <ul role=\"menu\" hidden><li role=\"menuitem\">Copy</li><li role=\"menuitem\">Paste here</li><li role=\"menuitem\">Bring to front</li></ul></div>\n",
+        "css": ".ux-context-menu { --ux-dur: 180ms; position: relative; width: 270px; height: 190px; border-radius: 16px; background: radial-gradient(#d8d2c4 1px, transparent 1.5px) 0 0 / 16px 16px, #f7f4ee; font: 500 .9rem system-ui, sans-serif; }\n.ux-context-menu-hint { position: absolute; left: 12px; bottom: 10px; color: #8a8794; font-size: .8rem; }\n.ux-context-menu ul { position: absolute; left: var(--x); top: var(--y); width: 150px; margin: 0; padding: 5px; list-style: none; border-radius: 10px; background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); transform-origin: var(--ox) var(--oy); animation: ux-context-menu var(--ux-dur) cubic-bezier(.2,.9,.3,1); }\n.ux-context-menu li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }\n.ux-context-menu li:hover { background: #3d2fbf; color: #fff; }\n@keyframes ux-context-menu { from { opacity: 0; transform: scale(.85); } }\n@media (prefers-reduced-motion: reduce) { .ux-context-menu ul { animation-name: ux-context-menu-fade; } @keyframes ux-context-menu-fade { from { opacity: 0; } } }\n",
+        "js": "// Opens at the pointer; if it would overflow, it opens up and/or left and the scale origin flips to match.\nfunction mount(root) {\n  const el = root.matches('.ux-context-menu') ? root : root.querySelector('.ux-context-menu');\n  const menu = el.querySelector('ul');\n  const open = (x, y) => {\n    menu.hidden = false;\n    const w = menu.offsetWidth, h = menu.offsetHeight, left = x + w > el.clientWidth, up = y + h > el.clientHeight;\n    menu.style.setProperty('--x', (left ? x - w : x) + 'px'); menu.style.setProperty('--y', (up ? y - h : y) + 'px');\n    menu.style.setProperty('--ox', left ? '100%' : '0'); menu.style.setProperty('--oy', up ? '100%' : '0');\n    menu.getAnimations().forEach((a) => { a.cancel(); a.play(); });\n  };\n  const ctx = (e) => { e.preventDefault(); const r = el.getBoundingClientRect(); open(e.clientX - r.left, e.clientY - r.top); };\n  const close = (e) => { if (!menu.contains(e.target)) menu.hidden = true; };\n  const key = (e) => { if (e.key === 'Escape') menu.hidden = true; if (e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) { e.preventDefault(); open(20, 20); } };\n  el.addEventListener('contextmenu', ctx); el.addEventListener('pointerdown', close); el.addEventListener('keydown', key);\n  const demo = setTimeout(() => open(190, 120), 400);\n  return () => { clearTimeout(demo); el.removeEventListener('contextmenu', ctx); el.removeEventListener('pointerdown', close); el.removeEventListener('keydown', key); };\n}\n"
       }
     },
     {
@@ -968,6 +1055,53 @@
       }
     },
     {
+      "id": "dropdown-menu",
+      "name": "Unfolding menu",
+      "category": "surface",
+      "summary": "The menu unfolds from its trigger corner with clip-path, items cascade in, and one highlight glides between items as you hover.",
+      "useWhen": "Account menus, 'more' menus, action lists.",
+      "avoidWhen": "Native selects on mobile; let the OS picker handle those.",
+      "trigger": "on-event",
+      "duration": "260ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "dropdown",
+        "menu",
+        "popover",
+        "hover",
+        "clip-path"
+      ],
+      "usage": "One highlight element moves between rows (translateY) instead of each row fading its own background, which is what makes hover feel fluid.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "clip-path",
+        "opacity",
+        "transform",
+        "visibility"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 3315,
+      "code": {
+        "html": "<div class=\"ux-dropdown-menu is-open\"><button type=\"button\" aria-haspopup=\"menu\" aria-expanded=\"true\">Options ▾</button>\n  <ul role=\"menu\"><span class=\"ux-dropdown-menu-hl\" aria-hidden=\"true\"></span><li role=\"menuitem\" tabindex=\"-1\">Rename</li><li role=\"menuitem\" tabindex=\"-1\">Duplicate</li><li role=\"menuitem\" tabindex=\"-1\">Move to…</li><li role=\"menuitem\" tabindex=\"-1\" class=\"is-danger\">Delete</li></ul></div>\n",
+        "css": ".ux-dropdown-menu { --ux-dur: 260ms; position: relative; display: inline-block; height: 210px; font: 500 .92rem system-ui, sans-serif; }\n.ux-dropdown-menu > button { padding: .6em 1em; border: 1px solid #dcd8e2; border-radius: 10px; background: #fff; font: inherit; cursor: pointer; }\n.ux-dropdown-menu ul { position: absolute; top: calc(100% + 6px - 160px); left: 0; z-index: 1; width: 170px; margin: 0; padding: 6px; list-style: none; border-radius: 12px; background: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.14), 0 0 0 1px rgba(0,0,0,.05); clip-path: inset(0 100% 100% 0 round 12px); visibility: hidden; transition: clip-path var(--ux-dur) cubic-bezier(.2,.8,.2,1), visibility 0s var(--ux-dur); }\n.ux-dropdown-menu ul { top: 46px; }\n.ux-dropdown-menu.is-open ul { clip-path: inset(0 0 0 0 round 12px); visibility: visible; transition-delay: 0s; }\n.ux-dropdown-menu li { position: relative; padding: 9px 10px; border-radius: 8px; cursor: pointer; outline: none; opacity: 0; transform: translateY(-4px); transition: opacity 150ms, transform 200ms; }\n.ux-dropdown-menu.is-open li { opacity: 1; transform: none; transition-delay: calc(60ms + var(--i, 0) * 30ms); }\n.ux-dropdown-menu li:nth-of-type(2) { --i: 1; } .ux-dropdown-menu li:nth-of-type(3) { --i: 2; } .ux-dropdown-menu li:nth-of-type(4) { --i: 3; }\n.ux-dropdown-menu li.is-danger { color: #d92d20; }\n.ux-dropdown-menu-hl { position: absolute; left: 6px; right: 6px; top: 6px; height: 37px; border-radius: 8px; background: #f1eff6; opacity: 0; transform: translateY(var(--y, 0)); transition: transform 180ms cubic-bezier(.2,.8,.2,1), opacity 120ms; }\n.ux-dropdown-menu-hl.is-on { opacity: 1; }\n@media (prefers-reduced-motion: reduce) { .ux-dropdown-menu ul, .ux-dropdown-menu li, .ux-dropdown-menu-hl { transition-duration: 1ms; transition-delay: 0s !important; } }\n",
+        "js": "// Toggle on click; the highlight follows hover and arrow keys. Esc closes and returns focus.\nfunction mount(root) {\n  const el = root.matches('.ux-dropdown-menu') ? root : root.querySelector('.ux-dropdown-menu');\n  const btn = el.querySelector('button'), hl = el.querySelector('.ux-dropdown-menu-hl'), items = [...el.querySelectorAll('li')];\n  const at = (li) => { if (!li) return hl.classList.remove('is-on'); hl.style.setProperty('--y', li.offsetTop - 6 + 'px'); hl.classList.add('is-on'); };\n  const toggle = (v = !el.classList.contains('is-open')) => { el.classList.toggle('is-open', v); btn.setAttribute('aria-expanded', v); if (!v) at(null); };\n  const over = (e) => at(e.target.closest('li'));\n  const key = (e) => {\n    const i = items.indexOf(document.activeElement);\n    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); toggle(true); const n = items[(i + (e.key === 'ArrowDown' ? 1 : items.length - 1)) % items.length]; n.focus(); at(n); }\n    if (e.key === 'Escape') { toggle(false); btn.focus(); }\n  };\n  const click = () => toggle();\n  btn.addEventListener('click', click); el.addEventListener('pointerover', over); el.addEventListener('keydown', key);\n  const ul = el.querySelector('ul'), leave = () => at(null); ul.addEventListener('pointerleave', leave);\n  return () => { btn.removeEventListener('click', click); el.removeEventListener('pointerover', over); el.removeEventListener('keydown', key); ul.removeEventListener('pointerleave', leave); };\n}\n"
+      }
+    },
+    {
       "id": "ellipsis-dots",
       "name": "Ellipsis dots",
       "category": "loading",
@@ -1126,6 +1260,52 @@
         "html": "<div class=\"ux-eyes-follow\" aria-hidden=\"true\"><span><i></i></span><span><i></i></span></div>\n",
         "css": ".ux-eyes-follow { --ux-dur: 4000ms; display: flex; gap: 10px; padding: 20px 26px; border-radius: 999px; background: #ffd166; }\n.ux-eyes-follow span { position: relative; display: grid; place-items: center; width: 54px; height: 54px; overflow: hidden; border-radius: 50%; background: #fff; box-shadow: inset 0 -4px 0 rgba(0,0,0,.08); }\n.ux-eyes-follow span::after { content: \"\"; position: absolute; inset: 0; background: #e8b84a; transform: translateY(-100%); animation: ux-eyes-follow-blink var(--ux-dur) infinite; }\n.ux-eyes-follow i { width: 22px; height: 22px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff 0 3px, #1f1f1f 3.5px); transform: translate(var(--x, 0px), var(--y, 0px)); transition: transform 120ms ease-out; animation: ux-eyes-follow-idle 6s ease-in-out infinite; }\n.ux-eyes-follow.is-tracking i { animation: none; }\n@keyframes ux-eyes-follow-blink { 0%, 92%, 100% { transform: translateY(-100%); } 95% { transform: none; } }\n@keyframes ux-eyes-follow-idle { 0%, 20%, 100% { transform: none; } 30%, 45% { transform: translate(-12px, 2px); } 55%, 70% { transform: translate(12px, -4px); } }\n@media (prefers-reduced-motion: reduce) { .ux-eyes-follow span::after, .ux-eyes-follow i { animation: none; transition: none; } }\n",
         "js": "// Pupils track the pointer anywhere on the page (max 14px off-centre). Without a pointer they glance around.\nfunction mount(root) {\n  const el = root.matches('.ux-eyes-follow') ? root : root.querySelector('.ux-eyes-follow');\n  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return () => {};\n  const pupils = [...el.querySelectorAll('i')];\n  let raf = 0, px = 0, py = 0;\n  const draw = () => {\n    raf = 0;\n    pupils.forEach((p) => {\n      const r = p.parentElement.getBoundingClientRect(), dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);\n      const d = Math.hypot(dx, dy) || 1, m = Math.min(14, d / 8);\n      p.style.setProperty('--x', (dx / d) * m + 'px'); p.style.setProperty('--y', (dy / d) * m + 'px');\n    });\n  };\n  const move = (e) => { px = e.clientX; py = e.clientY; el.classList.add('is-tracking'); if (!raf) raf = requestAnimationFrame(draw); };\n  addEventListener('pointermove', move, { passive: true });\n  return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); };\n}\n"
+      }
+    },
+    {
+      "id": "fab-dial",
+      "name": "Speed-dial FAB",
+      "category": "surface",
+      "summary": "The + turns into ×, and three action buttons fan out on an arc with a springy stagger, each with its label.",
+      "useWhen": "Mobile create menus: new note, photo, voice memo.",
+      "avoidWhen": "Desktop layouts and more than 4 actions.",
+      "trigger": "on-event",
+      "duration": "360ms",
+      "easing": "cubic-bezier(.34,1.56,.64,1)",
+      "tags": [
+        "fab",
+        "speed dial",
+        "mobile",
+        "menu",
+        "radial"
+      ],
+      "usage": "Each action sits on the arc via rotate(a) translateX(r) rotate(-a), so the icons stay upright; set --a per action to change the arc.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".64",
+        "1)",
+        "1.56",
+        "background-color",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 1933,
+      "code": {
+        "html": "<div class=\"ux-fab-dial is-open\"><button type=\"button\" class=\"ux-fab-dial-main\" aria-expanded=\"true\" aria-label=\"Create\">+</button>\n  <a href=\"#\" style=\"--a: 180deg; --i: 0\" aria-label=\"New note\">📝</a><a href=\"#\" style=\"--a: 225deg; --i: 1\" aria-label=\"Photo\">📷</a><a href=\"#\" style=\"--a: 270deg; --i: 2\" aria-label=\"Voice memo\">🎙️</a></div>\n",
+        "css": ".ux-fab-dial { --ux-dur: 360ms; position: relative; width: 190px; height: 190px; }\n.ux-fab-dial-main, .ux-fab-dial a { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; border-radius: 50%; }\n.ux-fab-dial-main { z-index: 1; width: 58px; height: 58px; border: 0; background: #ff5c35; color: #fff; font: 300 2rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(255,92,53,.45); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1), background-color 200ms; }\n.ux-fab-dial.is-open .ux-fab-dial-main { transform: rotate(135deg); background: #1f1f1f; }\n.ux-fab-dial a { right: 17px; bottom: 17px; width: 44px; height: 44px; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.1rem; text-decoration: none; opacity: 0; transform: rotate(var(--a)) translateX(0) rotate(calc(var(--a) * -1)) scale(.4); transition: transform 200ms ease-in, opacity 150ms; }\n.ux-fab-dial.is-open a { opacity: 1; transform: rotate(var(--a)) translateX(95px) rotate(calc(var(--a) * -1)); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 45ms), opacity 150ms calc(var(--i) * 45ms); }\n.ux-fab-dial a:focus-visible, .ux-fab-dial-main:focus-visible { outline: 2px solid #ff5c35; outline-offset: 3px; }\n@media (prefers-reduced-motion: reduce) { .ux-fab-dial-main, .ux-fab-dial a, .ux-fab-dial.is-open a { transition: opacity 150ms; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-fab-dial') ? root : root.querySelector('.ux-fab-dial');\n  const main = el.querySelector('.ux-fab-dial-main');\n  const toggle = () => { const o = el.classList.toggle('is-open'); main.setAttribute('aria-expanded', o); };\n  main.addEventListener('click', toggle);\n  const t = setInterval(toggle, 1500);\n  main.addEventListener('pointerdown', () => clearInterval(t), { once: true });\n  return () => { clearInterval(t); main.removeEventListener('click', toggle); };\n}\n"
       }
     },
     {
@@ -1992,6 +2172,48 @@
       }
     },
     {
+      "id": "modal-pop",
+      "name": "Modal from its button",
+      "category": "surface",
+      "summary": "The dialog grows out of the exact button that opened it and shrinks back into it on close, over a fading backdrop.",
+      "useWhen": "Dialogs opened from a specific control: edit, share, details.",
+      "avoidWhen": "Dialogs that open on their own (errors, timeouts); there's no origin to grow from.",
+      "trigger": "on-event",
+      "duration": "320ms",
+      "easing": "cubic-bezier(.2,.9,.25,1)",
+      "tags": [
+        "modal",
+        "dialog",
+        "flip",
+        "origin",
+        "overlay"
+      ],
+      "usage": "The dialog itself never moves in the layout: the origin offset is applied only inside the keyframes (translate + scale), then dropped.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2899,
+      "code": {
+        "html": "<div class=\"ux-modal-pop\"><button type=\"button\" class=\"ux-modal-pop-open\">Share project</button>\n  <dialog aria-labelledby=\"ux-modal-pop-t\"><h3 id=\"ux-modal-pop-t\">Share “Motion kit”</h3><p>Anyone with the link can view.</p><button type=\"button\" class=\"ux-modal-pop-close\">Done</button></dialog></div>\n",
+        "css": ".ux-modal-pop { --ux-dur: 320ms; font: 500 .95rem system-ui, sans-serif; }\n.ux-modal-pop button { padding: .7em 1.2em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: 600 .95rem system-ui, sans-serif; cursor: pointer; }\n.ux-modal-pop dialog { width: 240px; padding: 20px; border: 0; border-radius: 18px; background: #fff; box-shadow: 0 20px 60px rgba(0,0,0,.25); transform-origin: var(--ox, 50%) var(--oy, 50%); }\n.ux-modal-pop dialog h3 { margin: 0 0 6px; font-size: 1.1rem; } .ux-modal-pop dialog p { margin: 0 0 16px; color: #6d6a75; }\n.ux-modal-pop dialog[open] { animation: ux-modal-pop-in var(--ux-dur) cubic-bezier(.2,.9,.25,1); }\n.ux-modal-pop dialog.is-closing { animation: ux-modal-pop-out 200ms cubic-bezier(.5,0,.75,0) forwards; }\n.ux-modal-pop dialog::backdrop { background: rgba(15,12,30,.4); animation: ux-modal-pop-fade var(--ux-dur) ease-out; }\n.ux-modal-pop dialog.is-closing::backdrop { animation: ux-modal-pop-fade 200ms ease-in reverse forwards; }\n@keyframes ux-modal-pop-in { from { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.2); } 40% { opacity: 1; } }\n@keyframes ux-modal-pop-out { to { opacity: 0; transform: translate(var(--dx, 0), var(--dy, 0)) scale(.2); } }\n@keyframes ux-modal-pop-fade { from { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-modal-pop dialog[open], .ux-modal-pop dialog.is-closing, .ux-modal-pop dialog::backdrop { animation-name: ux-modal-pop-fade; } .ux-modal-pop dialog.is-closing { animation-direction: reverse; } }\n",
+        "js": "// Measures the trigger and offsets the dialog's start so it scales out of the button. Uses native <dialog> for focus and Esc.\nfunction mount(root) {\n  const el = root.matches('.ux-modal-pop') ? root : root.querySelector('.ux-modal-pop');\n  const dlg = el.querySelector('dialog'), openBtn = el.querySelector('.ux-modal-pop-open');\n  const aim = () => {\n    const b = openBtn.getBoundingClientRect(), d = dlg.getBoundingClientRect();\n    dlg.style.setProperty('--dx', (b.left + b.width / 2) - (d.left + d.width / 2) + 'px');\n    dlg.style.setProperty('--dy', (b.top + b.height / 2) - (d.top + d.height / 2) + 'px');\n  };\n  const open = () => { dlg.showModal(); aim(); dlg.getAnimations().forEach((a) => { a.cancel(); a.play(); }); };\n  const close = (e) => { e && e.preventDefault(); if (!dlg.open || dlg.classList.contains('is-closing')) return; dlg.classList.add('is-closing'); dlg.addEventListener('animationend', () => { dlg.classList.remove('is-closing'); dlg.close(); openBtn.focus(); }, { once: true }); };\n  openBtn.addEventListener('click', open);\n  el.querySelector('.ux-modal-pop-close').addEventListener('click', () => close());\n  dlg.addEventListener('cancel', close);\n  const t = setTimeout(open, 400);\n  return () => { clearTimeout(t); openBtn.removeEventListener('click', open); dlg.removeEventListener('cancel', close); if (dlg.open) dlg.close(); };\n}\n"
+      }
+    },
+    {
       "id": "nav-hint",
       "name": "First-run nav hint",
       "category": "surface",
@@ -2527,6 +2749,52 @@
       }
     },
     {
+      "id": "search-expand",
+      "name": "Expanding search",
+      "category": "surface",
+      "summary": "A search icon opens into a full field: the field is wiped open with clip-path from the icon, so nothing around it reflows.",
+      "useWhen": "Headers and toolbars where search is secondary but should be one tap away.",
+      "avoidWhen": "Pages where search is the main task; show the full field from the start.",
+      "trigger": "on-event",
+      "duration": "320ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "search",
+        "input",
+        "header",
+        "expand",
+        "clip-path"
+      ],
+      "usage": "The input always occupies its full width in the layout; only its clip-path changes, so neighbouring header items never move.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "background-color",
+        "clip-path",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2067,
+      "code": {
+        "html": "<div class=\"ux-search-expand\"><label><span class=\"ux-search-expand-sr\">Search</span><input type=\"search\" placeholder=\"Search snippets…\" tabindex=\"-1\" /></label><button type=\"button\" aria-label=\"Open search\" aria-expanded=\"false\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"6.5\"/><path d=\"M16 16l4 4\"/></svg></button></div>\n",
+        "css": ".ux-search-expand { --ux-dur: 320ms; position: relative; width: 250px; height: 46px; }\n.ux-search-expand input { position: absolute; inset: 0; box-sizing: border-box; width: 100%; padding: 0 48px 0 16px; border: 2px solid #1f1f1f; border-radius: 999px; background: #fff; font: 500 .95rem system-ui, sans-serif; outline: none;\n  clip-path: inset(0 0 0 calc(100% - 46px) round 999px); transition: clip-path var(--ux-dur) cubic-bezier(.2,.8,.2,1); }\n.ux-search-expand.is-open input { clip-path: inset(0 0 0 0 round 999px); }\n.ux-search-expand button { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 46px; height: 46px; border: 0; border-radius: 50%; background: #1f1f1f; cursor: pointer; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), background-color 200ms; }\n.ux-search-expand.is-open button { transform: scale(.78); background: #3d2fbf; }\n.ux-search-expand svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }\n.ux-search-expand-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }\n@media (prefers-reduced-motion: reduce) { .ux-search-expand input, .ux-search-expand button { transition: none; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-search-expand') ? root : root.querySelector('.ux-search-expand');\n  const btn = el.querySelector('button'), input = el.querySelector('input');\n  const set = (o) => { el.classList.toggle('is-open', o); btn.setAttribute('aria-expanded', o); input.tabIndex = o ? 0 : -1; if (o) input.focus({ preventScroll: true }); };\n  const click = () => set(!el.classList.contains('is-open'));\n  const key = (e) => { if (e.key === 'Escape') { set(false); btn.focus(); } };\n  btn.addEventListener('click', click); input.addEventListener('keydown', key);\n  const t = setInterval(click, 1600);\n  el.addEventListener('pointerdown', () => clearInterval(t), { once: true });\n  return () => { clearInterval(t); btn.removeEventListener('click', click); input.removeEventListener('keydown', key); };\n}\n"
+      }
+    },
+    {
       "id": "search-radar",
       "name": "Searching radar",
       "category": "loading",
@@ -2564,6 +2832,51 @@
       "code": {
         "html": "<div class=\"ux-search-radar\" role=\"status\" aria-label=\"Searching nearby\"><span class=\"ux-search-radar-sweep\"></span><i></i><i></i><i></i></div>\n",
         "css": ".ux-search-radar { --ux-dur: 2400ms; position: relative; width: 140px; height: 140px; overflow: hidden; border-radius: 50%; background: radial-gradient(circle, transparent 0 22%, rgba(46,189,133,.25) 22.5% 23%, transparent 23.5% 46%, rgba(46,189,133,.25) 46.5% 47%, transparent 47.5%), #0f1f19; }\n.ux-search-radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, rgba(46,189,133,.55), transparent 25%); animation: ux-search-radar var(--ux-dur) linear infinite; }\n.ux-search-radar i { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #5cf2b5; opacity: 0; animation: ux-search-radar-blip var(--ux-dur) ease-out infinite; }\n.ux-search-radar i:nth-of-type(1) { top: 28%; left: 62%; animation-delay: 300ms; } .ux-search-radar i:nth-of-type(2) { top: 64%; left: 70%; animation-delay: 900ms; } .ux-search-radar i:nth-of-type(3) { top: 58%; left: 24%; animation-delay: 1700ms; }\n@keyframes ux-search-radar { to { transform: rotate(360deg); } }\n@keyframes ux-search-radar-blip { 0% { opacity: 0; transform: scale(.4); } 8% { opacity: 1; transform: scale(1.2); } 40% { opacity: 1; transform: scale(1); } 70%, 100% { opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-search-radar-sweep { animation-duration: 8s; } .ux-search-radar i { animation: none; opacity: .8; } }\n"
+      }
+    },
+    {
+      "id": "segmented-control",
+      "name": "Segmented control with clean text inversion",
+      "category": "surface",
+      "summary": "The thumb slides between options while a second, white copy of the labels is clipped to the thumb, so the text inverts exactly as the thumb passes, even halfway through a letter.",
+      "useWhen": "View switchers (Day/Week/Month), billing period toggles, 2–4 options.",
+      "avoidWhen": "More than 4 options or labels that wrap.",
+      "trigger": "on-event",
+      "duration": "360ms",
+      "easing": "cubic-bezier(.3,1.3,.5,1)",
+      "tags": [
+        "segmented",
+        "toggle",
+        "switcher",
+        "clip-path",
+        "pricing"
+      ],
+      "usage": "The white labels are a second layer clipped to the thumb's exact rectangle, using the same easing as the thumb, so mid-slide a letter can be half dark and half white.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".5",
+        "1)",
+        "1.3",
+        "clip-path",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2508,
+      "code": {
+        "html": "<div class=\"ux-segmented-control\" role=\"radiogroup\" aria-label=\"Billing\" style=\"--i: 0\">\n  <div class=\"ux-segmented-control-row\"><button role=\"radio\" aria-checked=\"true\" type=\"button\">Monthly</button><button role=\"radio\" aria-checked=\"false\" type=\"button\">Yearly</button><button role=\"radio\" aria-checked=\"false\" type=\"button\">Lifetime</button></div>\n  <div class=\"ux-segmented-control-ink\" aria-hidden=\"true\"><span>Monthly</span><span>Yearly</span><span>Lifetime</span></div></div>\n",
+        "css": ".ux-segmented-control { --ux-dur: 360ms; --n: 3; --pad: 4px; position: relative; display: inline-block; width: 270px; padding: var(--pad); box-sizing: border-box; border-radius: 12px; background: #ece8e0; font: 600 .9rem system-ui, sans-serif; }\n.ux-segmented-control-row, .ux-segmented-control-ink { display: grid; grid-template-columns: repeat(var(--n), 1fr); }\n.ux-segmented-control button { padding: .6em 0; border: 0; background: none; color: #55525d; font: inherit; cursor: pointer; border-radius: 9px; }\n.ux-segmented-control button:focus-visible { outline: 2px solid #3d2fbf; outline-offset: -2px; }\n.ux-segmented-control::before { content: \"\"; position: absolute; top: var(--pad); left: var(--pad); width: calc((100% - 2 * var(--pad)) / var(--n)); bottom: var(--pad); border-radius: 9px; background: #3d2fbf; transform: translateX(calc(var(--i) * 100%)); transition: transform var(--ux-dur) cubic-bezier(.3,1.3,.5,1); }\n.ux-segmented-control-ink { position: absolute; inset: var(--pad); color: #fff; pointer-events: none; align-items: center; text-align: center;\n  clip-path: inset(0 calc((var(--n) - 1 - var(--i)) * 100% / var(--n)) 0 calc(var(--i) * 100% / var(--n)) round 9px); transition: clip-path var(--ux-dur) cubic-bezier(.3,1.3,.5,1); }\n@media (prefers-reduced-motion: reduce) { .ux-segmented-control::before, .ux-segmented-control-ink { transition: none; } }\n",
+        "js": "// Sets --i on the group; the thumb and the white text layer both read it.\nfunction mount(root) {\n  const el = root.matches('.ux-segmented-control') ? root : root.querySelector('.ux-segmented-control');\n  const btns = [...el.querySelectorAll('[role=radio]')];\n  const set = (i) => { el.style.setProperty('--i', i); btns.forEach((b, j) => { b.setAttribute('aria-checked', i === j); b.tabIndex = i === j ? 0 : -1; }); };\n  const click = (e) => { const b = e.target.closest('[role=radio]'); if (b) set(btns.indexOf(b)); };\n  const key = (e) => { const i = btns.indexOf(document.activeElement); if (i < 0) return; const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (d) { const n = (i + d + btns.length) % btns.length; set(n); btns[n].focus(); } };\n  el.addEventListener('click', click); el.addEventListener('keydown', key); set(0);\n  let i = 0; const demo = setInterval(() => set(++i % btns.length), 1400);\n  el.addEventListener('pointerdown', () => clearInterval(demo), { once: true });\n  return () => { clearInterval(demo); el.removeEventListener('click', click); el.removeEventListener('keydown', key); };\n}\n"
       }
     },
     {
@@ -2646,6 +2959,53 @@
       "code": {
         "html": "<button class=\"ux-shine-sweep\">Go Pro</button>\n",
         "css": ".ux-shine-sweep {\n  --ux-dur: 3200ms;\n  position: relative;\n  overflow: hidden;\n  padding: .85em 1.6em;\n  border: 0;\n  border-radius: 12px;\n  background: linear-gradient(135deg, #ff3d88, #ff8a5c);\n  color: #fff;\n  font: 700 1rem system-ui, sans-serif;\n  isolation: isolate;\n}\n.ux-shine-sweep::after {\n  content: \"\";\n  position: absolute;\n  top: -20%;\n  bottom: -20%;\n  left: 0;\n  width: 40%;\n  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);\n  transform: translateX(-150%) skewX(-20deg);\n  animation: ux-shine-sweep var(--ux-dur) ease-in-out infinite;\n  pointer-events: none;\n}\n@keyframes ux-shine-sweep {\n  0%   { transform: translateX(-150%) skewX(-20deg); }\n  30%, 100% { transform: translateX(300%) skewX(-20deg); }\n}\n@media (prefers-reduced-motion: reduce) {\n  .ux-shine-sweep::after { animation: none; display: none; }\n}\n"
+      }
+    },
+    {
+      "id": "side-drawer",
+      "name": "Depth drawer",
+      "category": "surface",
+      "summary": "A drawer slides in from the edge while the page behind it sinks back slightly, and the drawer's rows cascade in.",
+      "useWhen": "Carts, filters, navigation drawers, detail panels.",
+      "avoidWhen": "Persistent sidebars that are always open.",
+      "trigger": "on-event",
+      "duration": "420ms",
+      "easing": "cubic-bezier(.32,.72,0,1)",
+      "tags": [
+        "drawer",
+        "sidebar",
+        "panel",
+        "depth",
+        "overlay"
+      ],
+      "usage": "The easing (.32,.72,0,1) is the iOS sheet curve: fast out of the gate, very long settle.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".72",
+        ".8",
+        "0",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2199,
+      "code": {
+        "html": "<div class=\"ux-side-drawer is-open\"><div class=\"ux-side-drawer-page\"><b>Store</b><button type=\"button\">Cart (3)</button></div>\n  <aside aria-label=\"Cart\"><h4>Your cart</h4><p>Linen shirt</p><p>Canvas tote</p><p>Wool socks</p><button type=\"button\" class=\"ux-side-drawer-close\">Close</button></aside></div>\n",
+        "css": ".ux-side-drawer { --ux-dur: 420ms; position: relative; width: 280px; height: 200px; overflow: hidden; border-radius: 16px; background: #1b1a20; font: 500 .9rem system-ui, sans-serif; }\n.ux-side-drawer-page { position: absolute; inset: 0; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px; border-radius: 16px; background: #f4f1ea; transition: transform var(--ux-dur) cubic-bezier(.32,.72,0,1), opacity var(--ux-dur); }\n.ux-side-drawer button { padding: .45em .8em; border: 0; border-radius: 8px; background: #1f1f1f; color: #fff; font: inherit; cursor: pointer; }\n.ux-side-drawer aside { position: absolute; top: 0; right: 0; bottom: 0; width: 64%; padding: 14px; box-sizing: border-box; background: #fff; border-radius: 16px 0 0 16px; box-shadow: -8px 0 24px rgba(0,0,0,.15); transform: translateX(105%); transition: transform var(--ux-dur) cubic-bezier(.32,.72,0,1); }\n.ux-side-drawer aside h4 { margin: 0 0 8px; } .ux-side-drawer aside p { margin: 0 0 6px; padding: 8px; border-radius: 8px; background: #f4f1ea; opacity: 0; transform: translateX(16px); transition: opacity 200ms, transform 300ms cubic-bezier(.2,.8,.2,1); }\n.ux-side-drawer.is-open .ux-side-drawer-page { transform: scale(.92); opacity: .6; }\n.ux-side-drawer.is-open aside { transform: none; }\n.ux-side-drawer.is-open aside p { opacity: 1; transform: none; transition-delay: calc(120ms + var(--i, 0) * 50ms); }\n.ux-side-drawer aside p:nth-of-type(2) { --i: 1; } .ux-side-drawer aside p:nth-of-type(3) { --i: 2; }\n@media (prefers-reduced-motion: reduce) { .ux-side-drawer-page, .ux-side-drawer aside, .ux-side-drawer aside p { transition-duration: 1ms; transition-delay: 0ms !important; } }\n",
+        "js": "function mount(root) {\n  const el = root.matches('.ux-side-drawer') ? root : root.querySelector('.ux-side-drawer');\n  const open = el.querySelector('.ux-side-drawer-page button'), close = el.querySelector('.ux-side-drawer-close');\n  const set = (v) => () => el.classList.toggle('is-open', v);\n  const o = set(true), c = set(false);\n  open.addEventListener('click', o); close.addEventListener('click', c);\n  return () => { open.removeEventListener('click', o); close.removeEventListener('click', c); };\n}\n"
       }
     },
     {
@@ -3150,6 +3510,47 @@
       }
     },
     {
+      "id": "tabs-indicator",
+      "name": "Stretchy tab indicator",
+      "category": "surface",
+      "summary": "The active-tab pill stretches toward the new tab, its leading edge arriving first, then the trailing edge catches up.",
+      "useWhen": "Tabs, filters, nav bars, any 'one of these is selected' row.",
+      "avoidWhen": "Vertical lists with many items.",
+      "trigger": "on-event",
+      "duration": "380ms",
+      "easing": "two-phase stretch",
+      "tags": [
+        "tabs",
+        "indicator",
+        "navigation",
+        "pill",
+        "stretch"
+      ],
+      "usage": "Corner radius distorts slightly mid-stretch because of scaleX; at pill heights under ~40px it reads as a liquid stretch.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        "color"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2408,
+      "code": {
+        "html": "<div class=\"ux-tabs-indicator\" role=\"tablist\"><span class=\"ux-tabs-indicator-pill\" aria-hidden=\"true\"></span><button role=\"tab\" aria-selected=\"true\" type=\"button\">Overview</button><button role=\"tab\" aria-selected=\"false\" type=\"button\">Activity</button><button role=\"tab\" aria-selected=\"false\" type=\"button\">Settings</button></div>\n",
+        "css": ".ux-tabs-indicator { --ux-dur: 380ms; position: relative; display: inline-flex; padding: 5px; border-radius: 999px; background: #ece8e0; }\n.ux-tabs-indicator button { position: relative; z-index: 1; padding: .55em 1em; border: 0; border-radius: 999px; background: none; color: #55525d; font: 600 .9rem system-ui, sans-serif; cursor: pointer; transition: color 200ms; }\n.ux-tabs-indicator button[aria-selected=\"true\"] { color: #1f1f1f; }\n.ux-tabs-indicator-pill { position: absolute; top: 5px; bottom: 5px; left: 0; width: 100px; border-radius: 999px; background: #fff; box-shadow: 0 1px 4px rgba(0,0,0,.12); transform-origin: 0 50%; }\n@media (prefers-reduced-motion: reduce) { .ux-tabs-indicator button { transition: none; } }\n",
+        "js": "// The pill is a fixed 100px box moved with translateX and sized with scaleX. Moving between tabs runs three keyframes:\n// the current tab, the span covering both tabs (leading edge has arrived), then the new tab.\nfunction mount(root) {\n  const el = root.matches('.ux-tabs-indicator') ? root : root.querySelector('.ux-tabs-indicator');\n  const pill = el.querySelector('.ux-tabs-indicator-pill'), tabs = [...el.querySelectorAll('[role=tab]')];\n  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;\n  const box = (l, w) => `translateX(${l}px) scaleX(${w / 100})`;\n  let cur = tabs.find((t) => t.getAttribute('aria-selected') === 'true');\n  pill.style.transform = box(cur.offsetLeft, cur.offsetWidth);\n  const select = (next) => {\n    if (next === cur) return;\n    const a = [cur.offsetLeft, cur.offsetWidth], b = [next.offsetLeft, next.offsetWidth];\n    const l = Math.min(a[0], b[0]), r = Math.max(a[0] + a[1], b[0] + b[1]);\n    const end = box(...b);\n    if (!reduce) pill.animate([{ transform: box(...a) }, { transform: box(l, r - l), offset: .45 }, { transform: end }], { duration: 380, easing: 'cubic-bezier(.6,0,.3,1)' });\n    pill.style.transform = end;\n    cur.setAttribute('aria-selected', 'false'); next.setAttribute('aria-selected', 'true'); cur = next;\n  };\n  const click = (e) => { const t = e.target.closest('[role=tab]'); if (t) select(t); };\n  el.addEventListener('click', click);\n  let i = 0; const demo = setInterval(() => select(tabs[++i % tabs.length]), 1300);\n  const stop = () => clearInterval(demo); el.addEventListener('pointerdown', stop, { once: true });\n  return () => { clearInterval(demo); el.removeEventListener('click', click); };\n}\n"
+      }
+    },
+    {
       "id": "tag-cascade",
       "name": "Tag cascade",
       "category": "entrance",
@@ -3309,6 +3710,51 @@
       }
     },
     {
+      "id": "toast-stack",
+      "name": "Stacked toasts",
+      "category": "surface",
+      "summary": "Toasts collapse into a neat deck (each one smaller and tucked behind the last) and fan out into a list when you hover.",
+      "useWhen": "Apps that can fire several notifications in a row.",
+      "avoidWhen": "One-off confirmations; a single toast is enough.",
+      "trigger": "on-event",
+      "duration": "400ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "toast",
+        "notifications",
+        "stack",
+        "sonner",
+        "deck"
+      ],
+      "usage": "Every toast is absolutely positioned and placed with transform only; hovering just changes the step size from 10px (deck) to 52px (list).",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2480,
+      "code": {
+        "html": "<div class=\"ux-toast-stack\"><ol aria-live=\"polite\"></ol><button type=\"button\">Notify me</button></div>\n",
+        "css": ".ux-toast-stack { --ux-dur: 400ms; position: relative; display: grid; justify-items: center; align-content: end; width: 280px; height: 210px; font: 500 .9rem system-ui, sans-serif; }\n.ux-toast-stack ol { position: absolute; left: 10px; right: 10px; bottom: 54px; margin: 0; padding: 0; list-style: none; }\n.ux-toast-stack li { position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 8px; align-items: center; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: 0 4px 14px rgba(0,0,0,.12), 0 0 0 1px rgba(0,0,0,.04);\n  transform: translateY(calc(var(--k) * -10px)) scale(calc(1 - var(--k) * .05)); opacity: calc(1 - var(--k) * .25); transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), opacity 250ms; animation: ux-toast-stack-in var(--ux-dur) cubic-bezier(.2,.8,.2,1); }\n.ux-toast-stack li[data-gone] { opacity: 0; transform: translateY(-30px) scale(.8); }\n.ux-toast-stack:hover li, .ux-toast-stack:focus-within li { transform: translateY(calc(var(--k) * -52px)); opacity: 1; }\n.ux-toast-stack button { position: relative; z-index: 20; padding: .6em 1.1em; border: 0; border-radius: 10px; background: #1f1f1f; color: #fff; font: 600 .9rem system-ui, sans-serif; cursor: pointer; }\n@keyframes ux-toast-stack-in { from { transform: translateY(18px) scale(.92); opacity: 0; } }\n@media (prefers-reduced-motion: reduce) { .ux-toast-stack li { transition: opacity 150ms; animation-name: ux-toast-stack-fade; } @keyframes ux-toast-stack-fade { from { opacity: 0; } } }\n",
+        "js": "// Newest toast is --k: 0 (front). Keeps 3 visible; older ones fade out and are removed.\nfunction mount(root) {\n  const el = root.matches('.ux-toast-stack') ? root : root.querySelector('.ux-toast-stack');\n  const list = el.querySelector('ol'), btn = el.querySelector('button');\n  const MSG = ['✅ Changes saved', '📦 Export ready', '👋 Ana joined', '🔔 2 new comments', '🚀 Deploy finished'];\n  let n = 0;\n  const push = () => {\n    const li = document.createElement('li'); li.textContent = MSG[n++ % MSG.length]; list.appendChild(li);\n    const all = [...list.children].filter((x) => !x.dataset.gone).reverse();\n    all.forEach((x, k) => { x.style.setProperty('--k', k); x.style.zIndex = 10 - k; if (k > 2) { x.dataset.gone = ''; setTimeout(() => x.remove(), 400); } });\n  };\n  btn.addEventListener('click', push);\n  const ts = [300, 900, 1500].map((d) => setTimeout(push, d));\n  return () => { ts.forEach(clearTimeout); btn.removeEventListener('click', push); };\n}\n"
+      }
+    },
+    {
       "id": "toggle-spring",
       "name": "Spring toggle switch",
       "category": "feedback",
@@ -3360,6 +3806,51 @@
       "code": {
         "html": "<label class=\"ux-toggle-spring\"><input type=\"checkbox\" role=\"switch\" checked /><span class=\"ux-toggle-spring-track\"><span class=\"ux-toggle-spring-thumb\"></span></span>Dark mode</label>\n",
         "css": ".ux-toggle-spring { --ux-dur: 420ms; display: inline-flex; align-items: center; gap: 12px; font: 500 1rem system-ui, sans-serif; cursor: pointer; }\n.ux-toggle-spring input { position: absolute; opacity: 0; width: 1px; height: 1px; }\n.ux-toggle-spring-track { position: relative; width: 52px; height: 32px; border-radius: 999px; background: #d6d3dc; transition: background-color 200ms; }\n.ux-toggle-spring-thumb { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25);\n  transition: transform var(--ux-dur) linear(0, 0.157, 0.48, 0.799, 1.027, 1.141, 1.161, 1.127, 1.072, 1.023, 0.99, 0.975, 0.977, 0.99, 1); }\n.ux-toggle-spring input:checked + .ux-toggle-spring-track { background: #2ebd85; }\n.ux-toggle-spring input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(20px); }\n.ux-toggle-spring:active .ux-toggle-spring-thumb { transform: scaleX(1.15); }\n.ux-toggle-spring:active input:checked + .ux-toggle-spring-track .ux-toggle-spring-thumb { transform: translateX(16px) scaleX(1.15); }\n.ux-toggle-spring input:focus-visible + .ux-toggle-spring-track { outline: 2px solid #2ebd85; outline-offset: 2px; }\n@media (prefers-reduced-motion: reduce) { .ux-toggle-spring-thumb { transition: none; } }\n"
+      }
+    },
+    {
+      "id": "tooltip",
+      "name": "Gliding toolbar tooltip",
+      "category": "surface",
+      "summary": "One tooltip serves the whole toolbar: the first one waits a beat, then it glides between buttons instantly as you move along.",
+      "useWhen": "Icon toolbars, editor controls, compact nav rails.",
+      "avoidWhen": "Essential information; tooltips are invisible on touch.",
+      "trigger": "on-event",
+      "duration": "200ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "tooltip",
+        "toolbar",
+        "hover",
+        "icons",
+        "editor"
+      ],
+      "usage": "This is the 'warm tooltip' pattern from macOS and Figma: the delay applies only to the first tooltip in a group.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [
+        ".2",
+        ".8",
+        "1)",
+        "opacity",
+        "transform"
+      ],
+      "badges": {
+        "compositorOnly": false,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2716,
+      "code": {
+        "html": "<div class=\"ux-tooltip\" role=\"toolbar\" aria-label=\"Formatting\"><button type=\"button\" aria-label=\"Bold\"><b>B</b></button><button type=\"button\" aria-label=\"Italic\"><i>I</i></button><button type=\"button\" aria-label=\"Underline\"><u>U</u></button><button type=\"button\" aria-label=\"Insert link\">🔗</button><span class=\"ux-tooltip-tip\" aria-hidden=\"true\"></span></div>\n",
+        "css": ".ux-tooltip { --ux-dur: 200ms; position: relative; display: inline-flex; gap: 4px; margin-top: 44px; padding: 6px; border-radius: 12px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.1); }\n.ux-tooltip button { width: 38px; height: 38px; border: 0; border-radius: 8px; background: none; font: 600 1rem Georgia, serif; cursor: pointer; }\n.ux-tooltip button:hover, .ux-tooltip button:focus-visible { background: #f1eff6; outline: none; }\n.ux-tooltip-tip { position: absolute; bottom: calc(100% + 8px); left: 0; padding: 5px 9px; border-radius: 7px; background: #1f1f1f; color: #fff; font: 500 .78rem system-ui, sans-serif; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateX(var(--x, 0)) translateY(4px) scale(.96); transition: opacity 120ms, transform var(--ux-dur) cubic-bezier(.2,.8,.2,1); }\n.ux-tooltip-tip::after { content: \"\"; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: #1f1f1f; }\n.ux-tooltip.is-tipping .ux-tooltip-tip { opacity: 1; transform: translateX(var(--x, 0)); }\n.ux-tooltip.is-cold .ux-tooltip-tip { transition: opacity 120ms; }\n@media (prefers-reduced-motion: reduce) { .ux-tooltip-tip { transition: opacity 120ms; } }\n",
+        "js": "// First hover waits 400ms; once a tip is showing, moving to the next button glides it over with no delay.\nfunction mount(root) {\n  const el = root.matches('.ux-tooltip') ? root : root.querySelector('.ux-tooltip');\n  const tip = el.querySelector('.ux-tooltip-tip');\n  let warm = false, t, cool;\n  const place = (b) => { tip.textContent = b.getAttribute('aria-label'); tip.style.setProperty('--x', b.offsetLeft + b.offsetWidth / 2 - tip.offsetWidth / 2 + 'px'); };\n  const show = (b) => {\n    clearTimeout(t); clearTimeout(cool);\n    if (warm) { place(b); el.classList.add('is-tipping'); return; }\n    t = setTimeout(() => { el.classList.add('is-cold'); place(b); requestAnimationFrame(() => { el.classList.remove('is-cold'); el.classList.add('is-tipping'); warm = true; }); }, 400);\n  };\n  const hide = () => { clearTimeout(t); el.classList.remove('is-tipping'); cool = setTimeout(() => (warm = false), 300); };\n  const over = (e) => { const b = e.target.closest('button'); b ? show(b) : 0; };\n  el.addEventListener('pointerover', over); el.addEventListener('pointerleave', hide);\n  el.addEventListener('focusin', over); el.addEventListener('focusout', hide);\n  const demo = setTimeout(() => show(el.querySelector('button')), 300);\n  return () => { clearTimeout(t); clearTimeout(cool); clearTimeout(demo); el.removeEventListener('pointerover', over); el.removeEventListener('pointerleave', hide); el.removeEventListener('focusin', over); el.removeEventListener('focusout', hide); };\n}\n"
       }
     },
     {
@@ -3487,6 +3978,45 @@
         "html": "<div class=\"ux-undo-toast-drain\" role=\"status\">\n  <span>Message archived</span>\n  <button type=\"button\">Undo</button>\n  <i class=\"ux-undo-toast-drain-bar\" aria-hidden=\"true\"></i>\n</div>\n",
         "css": ".ux-undo-toast-drain {\n  --ux-dur: 5000ms;\n  position: relative;\n  display: inline-flex;\n  align-items: center;\n  gap: 18px;\n  overflow: hidden;\n  padding: 12px 14px 14px 18px;\n  border-radius: 12px;\n  background: #1c1c1f;\n  color: #f2f2f2;\n  font: 500 .95rem system-ui, sans-serif;\n  animation: ux-undo-toast-drain-in 280ms cubic-bezier(.22,.61,.36,1) both;\n}\n.ux-undo-toast-drain button { border: 0; background: none; color: #ff6fa6; font: 700 .95rem system-ui, sans-serif; cursor: pointer; }\n.ux-undo-toast-drain-bar {\n  position: absolute;\n  left: 0;\n  right: 0;\n  bottom: 0;\n  height: 3px;\n  background: #ff3d88;\n  transform-origin: 0 50%;\n  animation: ux-undo-toast-drain-bar var(--ux-dur) linear forwards;\n}\n.ux-undo-toast-drain:hover .ux-undo-toast-drain-bar,\n.ux-undo-toast-drain:focus-within .ux-undo-toast-drain-bar { animation-play-state: paused; }\n@keyframes ux-undo-toast-drain-in { from { opacity: 0; transform: translateY(8px); } }\n@keyframes ux-undo-toast-drain-bar { from { transform: scaleX(1); } to { transform: scaleX(0); } }\n@media (prefers-reduced-motion: reduce) {\n  .ux-undo-toast-drain { animation: none; }\n}\n",
         "js": "// Commit the action when the bar finishes; cancel it on Undo.\nfunction mount(root, { onCommit = () => {}, onUndo = () => {} } = {}) {\n  const toast = root.querySelector('.ux-undo-toast-drain');\n  const bar = toast.querySelector('.ux-undo-toast-drain-bar');\n  const done = () => { onCommit(); toast.remove(); };\n  const undo = () => { bar.removeEventListener('animationend', done); onUndo(); toast.remove(); };\n  bar.addEventListener('animationend', done);\n  toast.querySelector('button').addEventListener('click', undo);\n  return () => bar.removeEventListener('animationend', done);\n}\n"
+      }
+    },
+    {
+      "id": "view-transition",
+      "name": "Card-to-detail morph",
+      "category": "surface",
+      "summary": "Tapping a card morphs its image and title into the detail view using the browser's View Transitions API: one element, two layouts.",
+      "useWhen": "List-to-detail navigation: products, photos, articles, contacts.",
+      "avoidWhen": "Unrelated screens; the morph implies 'this is the same thing, bigger'.",
+      "trigger": "on-event",
+      "duration": "400ms",
+      "easing": "cubic-bezier(.2,.8,.2,1)",
+      "tags": [
+        "view transitions",
+        "morph",
+        "shared element",
+        "navigation",
+        "detail"
+      ],
+      "usage": "The browser snapshots before and after and animates the named parts (card, image, title) between them on the compositor. Names must be unique on the page, so give each card its own view-transition-name when you have a list.",
+      "credit": [
+        {
+          "project": "uxe-skills",
+          "url": "https://github.com/sidhanshumonga/uxe-skills"
+        }
+      ],
+      "author": "Sidhanshu Monga",
+      "added": "2026-12-20",
+      "properties": [],
+      "badges": {
+        "compositorOnly": true,
+        "reducedMotion": true,
+        "zeroJs": false
+      },
+      "bytes": 2597,
+      "code": {
+        "html": "<div class=\"ux-view-transition\"><button type=\"button\" class=\"ux-view-transition-card\" aria-expanded=\"false\"><span class=\"ux-view-transition-img\"></span><span class=\"ux-view-transition-title\">Kyoto in autumn</span><span class=\"ux-view-transition-body\">Maple leaves, quiet temples and the best tofu you'll ever eat.</span></button></div>\n",
+        "css": ".ux-view-transition { --ux-dur: 400ms; display: grid; place-items: start center; width: 280px; height: 250px; font: 500 .9rem/1.4 system-ui, sans-serif; }\n.ux-view-transition-card { display: grid; grid-template-columns: 64px 1fr; align-items: center; gap: 12px; width: 240px; padding: 10px; border: 0; border-radius: 16px; background: #fff; box-shadow: 0 2px 10px rgba(0,0,0,.08); text-align: left; font: inherit; cursor: pointer; view-transition-name: ux-view-transition-card; }\n.ux-view-transition-img { height: 64px; border-radius: 12px; background: linear-gradient(135deg, #ff9a3c, #d9480f 60%, #7c2d12); view-transition-name: ux-view-transition-img; }\n.ux-view-transition-title { font-weight: 800; font-size: 1rem; view-transition-name: ux-view-transition-title; }\n.ux-view-transition-body { display: none; grid-column: 1 / -1; color: #55525d; }\n.ux-view-transition-card[aria-expanded=\"true\"] { grid-template-columns: 1fr; width: 270px; }\n.ux-view-transition-card[aria-expanded=\"true\"] .ux-view-transition-img { height: 96px; }\n.ux-view-transition-card[aria-expanded=\"true\"] .ux-view-transition-title { font-size: 1.25rem; }\n.ux-view-transition-card[aria-expanded=\"true\"] .ux-view-transition-body { display: block; }\n::view-transition-group(ux-view-transition-card), ::view-transition-group(ux-view-transition-img), ::view-transition-group(ux-view-transition-title) { animation-duration: var(--ux-dur, 400ms); animation-timing-function: cubic-bezier(.2,.8,.2,1); }\n::view-transition-old(ux-view-transition-title), ::view-transition-new(ux-view-transition-title) { height: 100%; object-fit: none; object-position: left center; }\n@media (prefers-reduced-motion: reduce) { ::view-transition-group(ux-view-transition-card), ::view-transition-group(ux-view-transition-img), ::view-transition-group(ux-view-transition-title) { animation-duration: 1ms; } }\n",
+        "js": "// Wraps the state change in document.startViewTransition; browsers without it just switch instantly.\nfunction mount(root) {\n  const el = root.matches('.ux-view-transition') ? root : root.querySelector('.ux-view-transition');\n  const card = el.querySelector('.ux-view-transition-card');\n  const flip = () => {\n    const apply = () => card.setAttribute('aria-expanded', card.getAttribute('aria-expanded') !== 'true');\n    document.startViewTransition ? document.startViewTransition(apply) : apply();\n  };\n  card.addEventListener('click', flip);\n  const t = setInterval(flip, 1800);\n  card.addEventListener('pointerdown', () => clearInterval(t), { once: true });\n  return () => { clearInterval(t); card.removeEventListener('click', flip); };\n}\n"
       }
     },
     {

@@ -1,0 +1,27 @@
+{
+  "id": "tooltip",
+  "name": "Gliding toolbar tooltip",
+  "category": "surface",
+  "summary": "One tooltip serves the whole toolbar: the first one waits a beat, then it glides between buttons instantly as you move along.",
+  "useWhen": "Icon toolbars, editor controls, compact nav rails.",
+  "avoidWhen": "Essential information; tooltips are invisible on touch.",
+  "trigger": "on-event",
+  "duration": "200ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "tooltip",
+    "toolbar",
+    "hover",
+    "icons",
+    "editor"
+  ],
+  "usage": "This is the 'warm tooltip' pattern from macOS and Figma: the delay applies only to the first tooltip in a group.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

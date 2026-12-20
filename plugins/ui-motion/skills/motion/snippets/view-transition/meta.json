@@ -1,0 +1,27 @@
+{
+  "id": "view-transition",
+  "name": "Card-to-detail morph",
+  "category": "surface",
+  "summary": "Tapping a card morphs its image and title into the detail view using the browser's View Transitions API: one element, two layouts.",
+  "useWhen": "List-to-detail navigation: products, photos, articles, contacts.",
+  "avoidWhen": "Unrelated screens; the morph implies 'this is the same thing, bigger'.",
+  "trigger": "on-event",
+  "duration": "400ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "view transitions",
+    "morph",
+    "shared element",
+    "navigation",
+    "detail"
+  ],
+  "usage": "The browser snapshots before and after and animates the named parts (card, image, title) between them on the compositor. Names must be unique on the page, so give each card its own view-transition-name when you have a list.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

@@ -1,0 +1,27 @@
+{
+  "id": "modal-pop",
+  "name": "Modal from its button",
+  "category": "surface",
+  "summary": "The dialog grows out of the exact button that opened it and shrinks back into it on close, over a fading backdrop.",
+  "useWhen": "Dialogs opened from a specific control: edit, share, details.",
+  "avoidWhen": "Dialogs that open on their own (errors, timeouts); there's no origin to grow from.",
+  "trigger": "on-event",
+  "duration": "320ms",
+  "easing": "cubic-bezier(.2,.9,.25,1)",
+  "tags": [
+    "modal",
+    "dialog",
+    "flip",
+    "origin",
+    "overlay"
+  ],
+  "usage": "The dialog itself never moves in the layout: the origin offset is applied only inside the keyframes (translate + scale), then dropped.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

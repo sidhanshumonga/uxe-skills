@@ -1,0 +1,9 @@
+.ux-command-palette { --ux-dur: 220ms; width: 280px; overflow: hidden; border-radius: 16px; background: #fff; box-shadow: 0 24px 60px rgba(0,0,0,.2), 0 0 0 1px rgba(0,0,0,.06); font: 500 .9rem system-ui, sans-serif; opacity: 0; transform: translateY(-8px) scale(.97); transition: opacity 150ms, transform var(--ux-dur) cubic-bezier(.2,.9,.3,1); }
+.ux-command-palette.is-open { opacity: 1; transform: none; }
+.ux-command-palette input { width: 100%; box-sizing: border-box; padding: 14px 16px; border: 0; border-bottom: 1px solid #eee; font: 500 1rem system-ui, sans-serif; outline: none; }
+.ux-command-palette ul { position: relative; margin: 0; padding: 6px; list-style: none; }
+.ux-command-palette li { position: relative; z-index: 1; padding: 10px; border-radius: 9px; cursor: pointer; animation: ux-command-palette-row 200ms ease-out both; }
+.ux-command-palette li[hidden] { display: none; }
+.ux-command-palette-sel { position: absolute; left: 6px; right: 6px; top: 6px; height: 38px; border-radius: 9px; background: #efeaff; box-shadow: inset 3px 0 0 #7c5cff; transform: translateY(var(--y, 0)); transition: transform 160ms cubic-bezier(.2,.8,.2,1); }
+@keyframes ux-command-palette-row { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ux-command-palette, .ux-command-palette-sel { transition: opacity 120ms; } .ux-command-palette li { animation: none; } }

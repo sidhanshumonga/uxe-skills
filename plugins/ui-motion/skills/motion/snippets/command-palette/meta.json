@@ -1,0 +1,26 @@
+{
+  "id": "command-palette",
+  "name": "Command palette",
+  "category": "surface",
+  "summary": "⌘K opens a palette that drops in with a slight scale; results filter as you type and the selection bar glides between rows.",
+  "useWhen": "Power-user navigation, actions search, docs search.",
+  "avoidWhen": "Primary navigation for new users; it's a shortcut, not a menu.",
+  "trigger": "on-event",
+  "duration": "220ms",
+  "easing": "cubic-bezier(.2,.9,.3,1)",
+  "tags": [
+    "command palette",
+    "cmdk",
+    "search",
+    "keyboard",
+    "spotlight"
+  ],
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "Sidhanshu Monga",
+  "added": "2026-12-20"
+}

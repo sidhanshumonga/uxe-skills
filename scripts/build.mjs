@@ -37,7 +37,9 @@ function checkScoping(id, css) {
     const sel = m[1].trim();
     if (!sel || sel.startsWith('@')) continue;
     for (const s of sel.split(',')) {
-      if (!s.trim().startsWith(`.ux-${id}`)) fail(id, `selector "${s.trim()}" must start with ".ux-${id}" so snippets never collide`);
+      // View-transition pseudo-elements live on the document root; they're scoped by their transition name instead.
+      const vt = s.trim().match(/^::view-transition-(?:group|image-pair|old|new)\(([^)]*)\)$/);
+      if (vt ? !vt[1].startsWith(`ux-${id}`) : !s.trim().startsWith(`.ux-${id}`)) fail(id, `selector "${s.trim()}" must start with ".ux-${id}" so snippets never collide`);
     }
   }
 }

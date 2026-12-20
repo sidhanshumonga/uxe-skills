@@ -1,0 +1,7 @@
+.ux-context-menu { --ux-dur: 180ms; position: relative; width: 270px; height: 190px; border-radius: 16px; background: radial-gradient(#d8d2c4 1px, transparent 1.5px) 0 0 / 16px 16px, #f7f4ee; font: 500 .9rem system-ui, sans-serif; }
+.ux-context-menu-hint { position: absolute; left: 12px; bottom: 10px; color: #8a8794; font-size: .8rem; }
+.ux-context-menu ul { position: absolute; left: var(--x); top: var(--y); width: 150px; margin: 0; padding: 5px; list-style: none; border-radius: 10px; background: rgba(255,255,255,.96); box-shadow: 0 10px 30px rgba(0,0,0,.18), 0 0 0 1px rgba(0,0,0,.05); transform-origin: var(--ox) var(--oy); animation: ux-context-menu var(--ux-dur) cubic-bezier(.2,.9,.3,1); }
+.ux-context-menu li { padding: 8px 10px; border-radius: 6px; cursor: pointer; }
+.ux-context-menu li:hover { background: #3d2fbf; color: #fff; }
+@keyframes ux-context-menu { from { opacity: 0; transform: scale(.85); } }
+@media (prefers-reduced-motion: reduce) { .ux-context-menu ul { animation-name: ux-context-menu-fade; } @keyframes ux-context-menu-fade { from { opacity: 0; } } }

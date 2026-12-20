@@ -44,7 +44,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 ### The catalog
 
 <!-- catalog:start -->
-**86 animations**, each with a live demo and copyable code:
+**98 animations**, each with a live demo and copyable code:
 
 | Category | Animation | Use it for |
 |---|---|---|
@@ -128,7 +128,19 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Playful | [Rocket launch](https://www.uxe.fyi/skills/rocket-launch) | Deploy, publish, launch and 'go live' buttons. |
 | Playful | [Slot machine reels](https://www.uxe.fyi/skills/slot-reel) | Prize draws, randomised rewards, 'spin for a discount', game UIs. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |
+| Surfaces & navigation | [Command palette](https://www.uxe.fyi/skills/command-palette) | Power-user navigation, actions search, docs search. |
+| Surfaces & navigation | [Context menu from the pointer](https://www.uxe.fyi/skills/context-menu) | Canvas apps, file browsers, editors with right-click actions. |
+| Surfaces & navigation | [Unfolding menu](https://www.uxe.fyi/skills/dropdown-menu) | Account menus, 'more' menus, action lists. |
+| Surfaces & navigation | [Speed-dial FAB](https://www.uxe.fyi/skills/fab-dial) | Mobile create menus: new note, photo, voice memo. |
+| Surfaces & navigation | [Modal from its button](https://www.uxe.fyi/skills/modal-pop) | Dialogs opened from a specific control: edit, share, details. |
 | Surfaces & navigation | [First-run nav hint](https://www.uxe.fyi/skills/nav-hint) | Pointing out a new tab or gesture after an update. |
+| Surfaces & navigation | [Expanding search](https://www.uxe.fyi/skills/search-expand) | Headers and toolbars where search is secondary but should be one tap away. |
+| Surfaces & navigation | [Segmented control with clean text inversion](https://www.uxe.fyi/skills/segmented-control) | View switchers (Day/Week/Month), billing period toggles, 2–4 options. |
+| Surfaces & navigation | [Depth drawer](https://www.uxe.fyi/skills/side-drawer) | Carts, filters, navigation drawers, detail panels. |
+| Surfaces & navigation | [Stretchy tab indicator](https://www.uxe.fyi/skills/tabs-indicator) | Tabs, filters, nav bars, any 'one of these is selected' row. |
+| Surfaces & navigation | [Stacked toasts](https://www.uxe.fyi/skills/toast-stack) | Apps that can fire several notifications in a row. |
+| Surfaces & navigation | [Gliding toolbar tooltip](https://www.uxe.fyi/skills/tooltip) | Icon toolbars, editor controls, compact nav rails. |
+| Surfaces & navigation | [Card-to-detail morph](https://www.uxe.fyi/skills/view-transition) | List-to-detail navigation: products, photos, articles, contacts. |
 | Ambient & attention | [Breathing halo](https://www.uxe.fyi/skills/breathing-halo) | Calm or meditative screens, focus timers, hero backdrops. |
 | Ambient & attention | [Glitch text](https://www.uxe.fyi/skills/glitch-text) | Game titles, 404 pages, cyberpunk-styled heroes. |
 | Ambient & attention | [Live presence sonar](https://www.uxe.fyi/skills/live-sonar) | 'Live' badges, online presence, recording indicators. |

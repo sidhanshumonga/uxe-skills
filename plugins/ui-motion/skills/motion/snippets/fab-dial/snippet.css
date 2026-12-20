@@ -1,0 +1,8 @@
+.ux-fab-dial { --ux-dur: 360ms; position: relative; width: 190px; height: 190px; }
+.ux-fab-dial-main, .ux-fab-dial a { position: absolute; right: 10px; bottom: 10px; display: grid; place-items: center; border-radius: 50%; }
+.ux-fab-dial-main { z-index: 1; width: 58px; height: 58px; border: 0; background: #ff5c35; color: #fff; font: 300 2rem/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 6px 18px rgba(255,92,53,.45); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1), background-color 200ms; }
+.ux-fab-dial.is-open .ux-fab-dial-main { transform: rotate(135deg); background: #1f1f1f; }
+.ux-fab-dial a { right: 17px; bottom: 17px; width: 44px; height: 44px; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.15); font-size: 1.1rem; text-decoration: none; opacity: 0; transform: rotate(var(--a)) translateX(0) rotate(calc(var(--a) * -1)) scale(.4); transition: transform 200ms ease-in, opacity 150ms; }
+.ux-fab-dial.is-open a { opacity: 1; transform: rotate(var(--a)) translateX(95px) rotate(calc(var(--a) * -1)); transition: transform var(--ux-dur) cubic-bezier(.34,1.56,.64,1) calc(var(--i) * 45ms), opacity 150ms calc(var(--i) * 45ms); }
+.ux-fab-dial a:focus-visible, .ux-fab-dial-main:focus-visible { outline: 2px solid #ff5c35; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .ux-fab-dial-main, .ux-fab-dial a, .ux-fab-dial.is-open a { transition: opacity 150ms; } }
