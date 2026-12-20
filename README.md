@@ -62,7 +62,7 @@ node plugins/ui-motion/skills/motion/scripts/lint-motion.mjs src/
 
 ## Contributing
 
-Requests and submissions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). New snippets are also curated daily and arrive as pull requests that a human reviews before merging.
+Requests and submissions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). New snippets are also curated regularly and arrive as pull requests that a human reviews before merging.
 
 ## License
 
