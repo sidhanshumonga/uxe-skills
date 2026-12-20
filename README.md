@@ -55,6 +55,7 @@ npx skills add sidhanshumonga/uxe-skills --skill motion
 | Feedback & delight | [Checkbox draw](https://www.uxe.fyi/skills/checkbox-draw) | To-do items, consent boxes, multi-select lists. |
 | Feedback & delight | [Confetti burst](https://www.uxe.fyi/skills/confetti-burst) | Milestones: first project shipped, payment done, level complete. |
 | Feedback & delight | [Copy confirmation](https://www.uxe.fyi/skills/copy-confirm) | Copy buttons for code, links, invite codes and API keys. |
+| Feedback & delight | [File drop zone](https://www.uxe.fyi/skills/drop-zone) | Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop. |
 | Feedback & delight | [Error shake](https://www.uxe.fyi/skills/error-shake) | Wrong PIN, invalid field on submit, rejected drop target. |
 | Feedback & delight | [Heart burst](https://www.uxe.fyi/skills/heart-burst) | Likes, favourites, saving something the user cares about. |
 | Feedback & delight | [Field valid check](https://www.uxe.fyi/skills/input-valid) | Email, username and code fields that can be validated as you type. |
