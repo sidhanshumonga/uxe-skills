@@ -6,17 +6,23 @@
     "name": "Sidhanshu Monga",
     "url": "https://uxe.fyi"
   },
-  "homepage": "https://uxe.fyi/skills",
+  "homepage": "https://www.uxe.fyi/skills",
   "repository": "https://github.com/sidhanshumonga/uxe-skills",
   "license": "MIT",
   "keywords": [
     "animation",
     "motion",
-    "css",
+    "css-animations",
     "micro-interactions",
-    "ui",
+    "ui-animation",
+    "ux",
     "accessibility",
-    "swiftui"
+    "prefers-reduced-motion",
+    "tailwind",
+    "react",
+    "swiftui",
+    "claude-code",
+    "agent-skills"
   ],
   "icon": "./.claude-plugin/icon.png",
   "network": {

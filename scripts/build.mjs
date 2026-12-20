@@ -105,7 +105,23 @@ for (const [cat, title] of Object.entries(CATEGORIES)) {
   for (const s of rows) md += `| \`${s.id}\` | ${s.useWhen} | ${s.avoidWhen} | ${s.trigger} · ${s.duration}${s.code.js ? ' · JS' : ''}${s.code.swift ? ' · SwiftUI' : ''} |\n`;
 }
 
-const outputs = [[join(SKILL, 'catalog.json'), catalogJson], [join(SKILL, 'references/catalog.md'), md]];
+// README catalog: one linked row per snippet, between the catalog markers.
+// Links point at each animation's live page, which helps people and search engines find them.
+const README = join(ROOT, 'README.md');
+const readme = read(README) ?? '';
+const LABEL = { feedback: 'Feedback & delight', loading: 'Loading & progress', entrance: 'Entrances & reveals', playful: 'Playful', surface: 'Surfaces & navigation', ambient: 'Ambient & attention' };
+let table = `**${catalog.length} animations**, each with a live demo and copyable code:\n\n| Category | Animation | Use it for |\n|---|---|---|\n`;
+for (const cat of Object.keys(CATEGORIES)) {
+  for (const s of catalog.filter((x) => x.category === cat)) {
+    table += `| ${LABEL[cat]} | [${s.name}](https://www.uxe.fyi/skills/${s.id}) | ${s.useWhen.replace(/\|/g, '\\|')} |\n`;
+  }
+}
+const START = '<!-- catalog:start -->', END = '<!-- catalog:end -->';
+const readmeOut = readme.includes(START) && readme.includes(END)
+  ? readme.slice(0, readme.indexOf(START) + START.length) + '\n' + table + readme.slice(readme.indexOf(END))
+  : readme;
+
+const outputs = [[join(SKILL, 'catalog.json'), catalogJson], [join(SKILL, 'references/catalog.md'), md], [README, readmeOut]];
 if (CHECK) {
   const stale = outputs.filter(([p, c]) => read(p) !== c).map(([p]) => p.replace(ROOT + '/', ''));
   if (stale.length) { console.error(`✗ generated files are out of date: ${stale.join(', ')}\n  run: node scripts/build.mjs`); process.exit(1); }
