@@ -37,7 +37,7 @@ async function launch() {
   const proc = spawn(findChrome(), ['--headless=new', '--remote-debugging-port=0', `--user-data-dir=${join(tmp, 'p')}`, '--no-first-run',
     '--no-default-browser-check', '--disable-extensions', '--mute-audio', ...(process.getuid?.() === 0 ? ['--no-sandbox'] : []), 'about:blank'], { stdio: ['ignore', 'ignore', 'pipe'] });
   const wsUrl = await new Promise((ok, fail) => {
-    let buf = ''; const t = setTimeout(() => fail(new Error('Chrome did not start within 15s')), 15000);
+    let buf = ''; const t = setTimeout(() => fail(new Error('Chrome did not start within 45s')), 45000);
     proc.stderr.on('data', (d) => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); ok(m[1]); } });
     proc.on('exit', (c) => fail(new Error(`Chrome exited (${c})`)));
   });
