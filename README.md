@@ -110,7 +110,7 @@ Layouts / s      60.3          0         60.3
 ✗ Animation      div.banner "grow" animates height, which runs on the main thread (layout).
 ```
 
-Every catalog snippet is measured in CI with `node scripts/perf-catalog.mjs`.
+Pull requests measure the snippets they add or change with `node scripts/perf-catalog.mjs <ids>`; run it without ids to measure the whole catalog.
 
 ## Contributing
 
