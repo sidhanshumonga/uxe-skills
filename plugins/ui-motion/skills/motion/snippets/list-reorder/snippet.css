@@ -1,0 +1,10 @@
+.ux-list-reorder { --ux-dur: 420ms; width: min(280px, 100%); font: 500 .95rem system-ui, sans-serif; color: #1c1c1f; }
+.ux-list-reorder-bar { display: flex; align-items: center; gap: 6px; margin-bottom: 10px; color: #6b6875; font-size: .85rem; }
+.ux-list-reorder-bar button { padding: 5px 10px; border: 1px solid #d9d4c7; border-radius: 999px; background: #fff; color: #1c1c1f; font: 600 .8rem system-ui, sans-serif; cursor: pointer; }
+.ux-list-reorder-bar button[aria-pressed="true"] { border-color: #1c1c1f; background: #1c1c1f; color: #fff; }
+.ux-list-reorder-bar button:focus-visible { outline: 2px solid #3b5bdb; outline-offset: 2px; }
+.ux-list-reorder ol { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ux-list-reorder li { position: relative; display: flex; justify-content: space-between; padding: 11px 14px; border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+.ux-list-reorder li span { font-variant-numeric: tabular-nums; color: #6b6875; }
+.ux-list-reorder li.is-moving { z-index: 1; }
+.ux-list-reorder-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

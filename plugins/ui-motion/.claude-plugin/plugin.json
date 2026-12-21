@@ -1,6 +1,6 @@
 {
   "name": "ui-motion",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "100+ linted, performance-measured micro-interactions (3D dice, split-flap clocks, View Transitions, spotlight grids and more), motion rules, an animation linter that runs after every edit, and a performance check that measures CLS, paint delay and dropped frames.",
   "author": {
     "name": "Sidhanshu Monga",
