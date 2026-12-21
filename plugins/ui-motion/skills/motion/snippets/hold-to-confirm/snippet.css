@@ -1,0 +1,20 @@
+.ux-hold-to-confirm { --ux-dur: 1200ms; position: relative; display: inline-grid; place-items: center; min-width: min(200px, 100%); overflow: hidden; padding: 13px 22px; border: 0; border-radius: 12px; background: #fbe3e1; color: #9b1c13; font: 650 .95rem system-ui, sans-serif; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.ux-hold-to-confirm:focus-visible { outline: 2px solid #9b1c13; outline-offset: 3px; }
+.ux-hold-to-confirm-fill { position: absolute; inset: 0; background: #f5c2bd; transform: scaleX(0); transform-origin: left; transition: transform 240ms cubic-bezier(.4,0,.2,1); }
+.ux-hold-to-confirm-label { position: relative; transition: color 120ms linear; }
+.ux-hold-to-confirm.is-holding .ux-hold-to-confirm-fill { transform: scaleX(1); transition: transform var(--ux-dur) linear; }
+.ux-hold-to-confirm.is-armed,
+.ux-hold-to-confirm.is-done { background: #d93025; }
+.ux-hold-to-confirm.is-armed .ux-hold-to-confirm-label,
+.ux-hold-to-confirm.is-done .ux-hold-to-confirm-label { color: #fff; }
+.ux-hold-to-confirm.is-armed .ux-hold-to-confirm-fill,
+.ux-hold-to-confirm.is-done .ux-hold-to-confirm-fill { opacity: 0; transition: none; }
+.ux-hold-to-confirm.is-done { animation: ux-hold-to-confirm-done 320ms cubic-bezier(.2,.8,.2,1); }
+.ux-hold-to-confirm-hint { margin: 8px 0 0; color: #6b6875; font: 400 .8rem system-ui, sans-serif; }
+@keyframes ux-hold-to-confirm-done { 40% { transform: scale(.96); } }
+@media (prefers-reduced-motion: reduce) {
+  /* No sweep: the fill deepens in place over the same hold time, so the wait is still visible. */
+  .ux-hold-to-confirm-fill { transform: none; opacity: 0; transition: opacity 120ms linear; }
+  .ux-hold-to-confirm.is-holding .ux-hold-to-confirm-fill { transform: none; opacity: 1; transition: opacity var(--ux-dur) linear; }
+  .ux-hold-to-confirm.is-done { animation: none; }
+}

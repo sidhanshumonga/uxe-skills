@@ -1,0 +1,27 @@
+{
+  "id": "hold-to-confirm",
+  "name": "Hold to confirm",
+  "category": "feedback",
+  "summary": "Press and hold a destructive button: a fill sweeps across while you hold, then the button turns solid red with 'Release to delete', and letting go early cancels.",
+  "useWhen": "Destructive or costly actions people trigger on purpose but rarely by accident: delete a project, end a call for everyone, discard a recording, send money from a mobile app.",
+  "avoidWhen": "Frequent or reversible actions; give those an undo toast instead. Don't make holding the only way: people with tremors or switch access struggle to hold, so keep a confirm dialog or undo route too.",
+  "trigger": "on-event",
+  "duration": "1200ms",
+  "easing": "linear",
+  "tags": [
+    "destructive",
+    "confirm",
+    "delete",
+    "long-press",
+    "button"
+  ],
+  "usage": "Listen for the bubbling 'ux-hold-to-confirm' event. The action commits on release once the fill is full, never on the press itself, so it meets WCAG 2.5.2 Pointer Cancellation; sliding off or letting go early resets. Holding Space or Enter works the same from the keyboard. The fill is linear on purpose: it is a timer, so its speed must be honest. With reduced motion the fill deepens in place instead of sweeping. Tune the hold with --ux-dur (keep it between ~800ms and 1.5s). Replace the demo reset with your own delete.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-21"
+}

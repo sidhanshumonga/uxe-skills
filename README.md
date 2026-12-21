@@ -72,8 +72,10 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Feedback & delight | [File drop zone](https://www.uxe.fyi/skills/drop-zone) | Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop. |
 | Feedback & delight | [Error shake](https://www.uxe.fyi/skills/error-shake) | Wrong PIN, invalid field on submit, rejected drop target. |
 | Feedback & delight | [Heart burst](https://www.uxe.fyi/skills/heart-burst) | Likes, favourites, saving something the user cares about. |
+| Feedback & delight | [Hold to confirm](https://www.uxe.fyi/skills/hold-to-confirm) | Destructive or costly actions people trigger on purpose but rarely by accident: delete a project, end a call for everyone, discard a recording, send money from a mobile app. |
 | Feedback & delight | [Field valid check](https://www.uxe.fyi/skills/input-valid) | Email, username and code fields that can be validated as you type. |
 | Feedback & delight | [Drawn link underline](https://www.uxe.fyi/skills/link-underline) | Inline links in navigation and editorial text. |
+| Feedback & delight | [List reorder](https://www.uxe.fyi/skills/list-reorder) | Sort and filter toggles on short lists, leaderboards after a score update, drag-to-reorder drops, a task moving to the top when it's starred. |
 | Feedback & delight | [Magnetic button](https://www.uxe.fyi/skills/magnetic-button) | One hero call to action on a marketing page. |
 | Feedback & delight | [Password strength meter](https://www.uxe.fyi/skills/password-strength) | Sign-up and change-password forms. |
 | Feedback & delight | [Badge pop](https://www.uxe.fyi/skills/pop-badge) | Cart counts, unread badges, '+1', likes. |

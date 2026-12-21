@@ -1,0 +1,27 @@
+{
+  "id": "list-reorder",
+  "name": "List reorder",
+  "category": "feedback",
+  "summary": "Change the sort and every row glides from its old place to its new one, so you can follow where an item went instead of re-reading the whole list.",
+  "useWhen": "Sort and filter toggles on short lists, leaderboards after a score update, drag-to-reorder drops, a task moving to the top when it's starred.",
+  "avoidWhen": "Lists longer than one screen or virtualised lists (rows off-screen have nothing to glide from), and live feeds that re-sort every second; animate only changes the user caused or is watching.",
+  "trigger": "on-event",
+  "duration": "420ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "list",
+    "sort",
+    "reorder",
+    "flip",
+    "leaderboard"
+  ],
+  "usage": "FLIP with the Web Animations API: read each row's top, re-order the DOM, then animate translateY from the old offset to none. Nothing animates layout, so it works for any row height. Rows moving up get a higher z-index so they pass over the others. With reduced motion, rows that changed place dip in opacity instead of travelling. The visually hidden status line tells screen readers the new order. In React, measure in useLayoutEffect after the re-render (or wrap the update in document.startViewTransition where supported).",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-21"
+}
