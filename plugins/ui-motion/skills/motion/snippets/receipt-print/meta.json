@@ -1,0 +1,27 @@
+{
+  "id": "receipt-print",
+  "name": "Receipt printer",
+  "category": "feedback",
+  "summary": "A narrow paper ticket feeds out of a dark printer in short mechanical steps.",
+  "useWhen": "Order confirmations and printable booking summaries.",
+  "avoidWhen": "Pending payments or time-critical status messages.",
+  "trigger": "on-event",
+  "duration": "620ms",
+  "easing": "steps(6,end)",
+  "tags": [
+    "checkout",
+    "confirmation",
+    "paper",
+    "receipt",
+    "print"
+  ],
+  "usage": "Activate Print to replay. Show the real status separately and print only after confirmation. The ticket stays visible when motion is reduced.",
+  "credit": [
+    {
+      "project": "dqnamo · Receipt Printer",
+      "url": "https://www.dqnamo.com/lab/receipt-printer"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

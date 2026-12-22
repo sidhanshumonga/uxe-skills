@@ -1,0 +1,6 @@
+.ux-foil-shimmer { display: block; position: relative; overflow: hidden; isolation: isolate; color: #152139; padding: 17px; width: 244px; background: #d9deff; border: 1px solid #fff9; border-radius: 17px; box-shadow: 0 8px 18px #263c6826; cursor: pointer; transform: perspective(650px) rotateY(var(--tilt,0deg)); transition: transform var(--ux-dur,260ms) ease-out; }
+.ux-foil-shimmer::before { content: ""; position: absolute; inset: -80%; z-index: -1; background: repeating-linear-gradient(115deg,#aff 0%,#dec1fa 13%,#fff3cd 20%,#abfbe5 30%,#aff 40%); transform: translate(var(--x,-9%),var(--y,0%)); transition: transform var(--ux-dur,260ms) ease-out; }
+.ux-foil-shimmer::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(65deg,transparent 0 3px,#fff5 3px 4px); z-index: -1; }
+.ux-foil-shimmer span { display: flex; justify-content: space-between; font: bold 12px monospace; letter-spacing: 2px; }
+.ux-foil-shimmer strong { display: block; font: 76px/1.1 system-ui; }
+@media (prefers-reduced-motion: reduce) { .ux-foil-shimmer, .ux-foil-shimmer::before { transition: none; } .ux-foil-shimmer { transform: none; } }

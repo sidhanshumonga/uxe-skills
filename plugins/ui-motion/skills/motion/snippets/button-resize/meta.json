@@ -1,0 +1,27 @@
+{
+  "id": "button-resize",
+  "name": "Dynamic button",
+  "category": "feedback",
+  "summary": "A pill stretches to fit its new label while the lettering settles into place.",
+  "useWhen": "Follow controls or short two-state actions in a toolbar.",
+  "avoidWhen": "Dense rows where a changing hit area could move another target.",
+  "trigger": "on-event",
+  "duration": "240ms",
+  "easing": "ease-out",
+  "tags": [
+    "button",
+    "resize",
+    "toggle",
+    "label",
+    "follow"
+  ],
+  "usage": "Edit the two labels in the click handler. The background scales independently so letters stay crisp. Reserve space for the longest label in the parent.",
+  "credit": [
+    {
+      "project": "dqnamo · Dynamic Button",
+      "url": "https://www.dqnamo.com/lab/dynamic-button"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

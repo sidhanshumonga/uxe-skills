@@ -1,0 +1,7 @@
+.ux-magnetic-drop { position: relative; display: grid; place-items: center; width: 244px; height: 152px; background: #eef4ff; color: #21407b; border: 2px dashed #7291c6; border-radius: 18px; font: 14px system-ui; }
+.ux-magnetic-drop label { position: relative; margin-bottom: 22px; padding: 14px 18px; border-radius: 13px; color: white; background: #244da0; font-weight: 600; transform: translate(var(--dx,0),var(--dy,0)); transition: transform var(--ux-dur,180ms) ease-out; }
+.ux-magnetic-drop label:focus-within { outline: 3px solid #193163; outline-offset: 4px; }
+.ux-magnetic-drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.ux-magnetic-drop output { position: absolute; bottom: 17px; max-width: 90%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ux-magnetic-drop.over { border-style: solid; background: #dbe8ff; }
+@media (prefers-reduced-motion: reduce) { .ux-magnetic-drop label { transform: none; transition: none; } }

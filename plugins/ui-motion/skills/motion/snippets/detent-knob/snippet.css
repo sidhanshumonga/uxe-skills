@@ -1,0 +1,10 @@
+.ux-detent-knob { background: #202328; color: #e2e6eb; border-radius: 21px; padding: 18px 24px; text-align: center; font: bold 14px monospace; }
+.ux-detent-knob label { display: block; position: relative; letter-spacing: 2px; }
+.ux-detent-knob output { color: #ffc26a; }
+.ux-detent-knob .ring { display: grid; place-items: center; width: 134px; height: 134px; margin: 12px auto; border-radius: 50%; background: conic-gradient(from 224deg,transparent 272deg,#202328 272deg),repeating-conic-gradient(from 224deg,#ffc26a 0 2deg,transparent 2deg 27deg); }
+.ux-detent-knob .dial { width: 106px; height: 106px; border-radius: 50%; border: 6px solid #202328; background: radial-gradient(circle,#53575e,#34383e 65%,#72777e 69%); transform: rotate(var(--angle,-27deg)); transition: transform var(--ux-dur,150ms) cubic-bezier(.2,.9,.4,1.35); }
+.ux-detent-knob .dial::before { content: ""; display: block; margin: 6px auto; width: 4px; height: 23px; border-radius: 4px; background: #ffc26a; }
+.ux-detent-knob input { position: absolute; inset: auto 0 0; margin: auto; width: 134px; height: 134px; opacity: 0; cursor: ns-resize; touch-action: none; }
+.ux-detent-knob label:focus-within .ring { outline: 2px solid white; outline-offset: 4px; }
+.ux-detent-knob small { color: #c2cad5; }
+@media (prefers-reduced-motion: reduce) { .ux-detent-knob .dial { transition: none; } }

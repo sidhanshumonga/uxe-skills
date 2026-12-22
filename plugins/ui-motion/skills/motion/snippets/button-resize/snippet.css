@@ -1,0 +1,10 @@
+.ux-button-resize { display: grid; place-items: center; min-width: 200px; }
+.ux-button-resize button { position: relative; font: 600 16px system-ui; color: white; cursor: pointer; padding: 14px 24px; border: 0; background: transparent; border-radius: 30px; }
+.ux-button-resize button::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #4932ab; }
+.ux-button-resize button[aria-pressed=true]::before { background: #155b51; }
+.ux-button-resize span { display: block; position: relative; }
+.ux-button-resize .swap::before { animation: ux-button-resize-fit var(--ux-dur,240ms) ease-out; }
+.ux-button-resize .swap span { animation: ux-button-resize-in var(--ux-dur,240ms) ease-out; }
+@keyframes ux-button-resize-fit { from { transform: scaleX(var(--ratio)); } }
+@keyframes ux-button-resize-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .ux-button-resize .swap::before, .ux-button-resize .swap span { animation: none; } }

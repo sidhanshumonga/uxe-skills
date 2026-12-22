@@ -1,0 +1,5 @@
+.ux-text-scramble { background: #142222; color: #baf6b4; padding: 22px; border-radius: 16px; font: bold 13px monospace; letter-spacing: 2px; }
+.ux-text-scramble output { display: block; margin: 10px 0 16px; font-size: 30px; }
+.ux-text-scramble button { color: #142222; background: #baf6b4; border-radius: 8px; padding: 10px 16px; border: 0; font: inherit; cursor: pointer; }
+.ux-text-scramble button:active { transform: translateY(2px); }
+@media (prefers-reduced-motion: reduce) { .ux-text-scramble button:active { transform: none; } }

@@ -1,0 +1,27 @@
+{
+  "id": "foil-shimmer",
+  "name": "Iridescent foil",
+  "category": "ambient",
+  "summary": "A band of spectral light slides across an embossed pass as it tilts.",
+  "useWhen": "Collectible cards, membership passes and cover art.",
+  "avoidWhen": "Long reading surfaces or essential information that needs even contrast.",
+  "trigger": "on-event",
+  "duration": "260ms",
+  "easing": "ease-out",
+  "tags": [
+    "foil",
+    "hologram",
+    "shimmer",
+    "pointer",
+    "card"
+  ],
+  "usage": "Move a pointer across the pass or activate it to change the lighting angle. With reduced motion the foil switches between static finishes.",
+  "credit": [
+    {
+      "project": "dqnamo · Iridescent Foil",
+      "url": "https://www.dqnamo.com/lab/iridescent-foil"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

@@ -64,11 +64,13 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 |---|---|---|
 | Feedback & delight | [Notification bell ring](https://www.uxe.fyi/skills/bell-shake) | A new notification arriving while the user is on the page. |
 | Feedback & delight | [Bookmark fill](https://www.uxe.fyi/skills/bookmark-fill) | Save-for-later, reading lists, wishlists. |
+| Feedback & delight | [Dynamic button](https://www.uxe.fyi/skills/button-resize) | Follow controls or short two-state actions in a toolbar. |
 | Feedback & delight | [Pointer ripple](https://www.uxe.fyi/skills/button-ripple) | Material-style buttons, list rows and cards that act as one big button. |
 | Feedback & delight | [Cart bump](https://www.uxe.fyi/skills/cart-bump) | Add-to-cart, add-to-bag, adding items to any collection in the header. |
 | Feedback & delight | [Checkbox draw](https://www.uxe.fyi/skills/checkbox-draw) | To-do items, consent boxes, multi-select lists. |
 | Feedback & delight | [Confetti burst](https://www.uxe.fyi/skills/confetti-burst) | Milestones: first project shipped, payment done, level complete. |
 | Feedback & delight | [Copy confirmation](https://www.uxe.fyi/skills/copy-confirm) | Copy buttons for code, links, invite codes and API keys. |
+| Feedback & delight | [Detent knob](https://www.uxe.fyi/skills/detent-knob) | Gain controls and stepped adjustments with a short range. |
 | Feedback & delight | [File drop zone](https://www.uxe.fyi/skills/drop-zone) | Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop. |
 | Feedback & delight | [Error shake](https://www.uxe.fyi/skills/error-shake) | Wrong PIN, invalid field on submit, rejected drop target. |
 | Feedback & delight | [Heart burst](https://www.uxe.fyi/skills/heart-burst) | Likes, favourites, saving something the user cares about. |
@@ -77,9 +79,11 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Feedback & delight | [Drawn link underline](https://www.uxe.fyi/skills/link-underline) | Inline links in navigation and editorial text. |
 | Feedback & delight | [List reorder](https://www.uxe.fyi/skills/list-reorder) | Sort and filter toggles on short lists, leaderboards after a score update, drag-to-reorder drops, a task moving to the top when it's starred. |
 | Feedback & delight | [Magnetic button](https://www.uxe.fyi/skills/magnetic-button) | One hero call to action on a marketing page. |
+| Feedback & delight | [Magnetic drop zone](https://www.uxe.fyi/skills/magnetic-drop) | Adding one attachment to a message or issue. |
 | Feedback & delight | [Password strength meter](https://www.uxe.fyi/skills/password-strength) | Sign-up and change-password forms. |
 | Feedback & delight | [Badge pop](https://www.uxe.fyi/skills/pop-badge) | Cart counts, unread badges, '+1', likes. |
 | Feedback & delight | [Radio pop](https://www.uxe.fyi/skills/radio-pop) | Single-choice lists: plans, shipping options, answers. |
+| Feedback & delight | [Receipt printer](https://www.uxe.fyi/skills/receipt-print) | Order confirmations and printable booking summaries. |
 | Feedback & delight | [Swipe-away dismiss](https://www.uxe.fyi/skills/row-dismiss) | Clearing notifications, archiving inbox rows, removing list items. |
 | Feedback & delight | [Autosave indicator](https://www.uxe.fyi/skills/save-indicator) | Editors and forms that save automatically. |
 | Feedback & delight | [Send fly-away](https://www.uxe.fyi/skills/send-fly) | Send buttons in chat, email and feedback forms. |
@@ -144,6 +148,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Playful | [Jelly press](https://www.uxe.fyi/skills/jelly-wobble) | Big friendly buttons in games, kids' apps, playful brands. |
 | Playful | [Rocket launch](https://www.uxe.fyi/skills/rocket-launch) | Deploy, publish, launch and 'go live' buttons. |
 | Playful | [Slot machine reels](https://www.uxe.fyi/skills/slot-reel) | Prize draws, randomised rewards, 'spin for a discount', game UIs. |
+| Playful | [Text scramble](https://www.uxe.fyi/skills/text-scramble) | Revealing a new game seed or a playful room name. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |
 | Surfaces & navigation | [Command palette](https://www.uxe.fyi/skills/command-palette) | Power-user navigation, actions search, docs search. |
 | Surfaces & navigation | [Context menu from the pointer](https://www.uxe.fyi/skills/context-menu) | Canvas apps, file browsers, editors with right-click actions. |
@@ -162,6 +167,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Ambient & attention | [Breathing halo](https://www.uxe.fyi/skills/breathing-halo) | Calm or meditative screens, focus timers, hero backdrops. |
 | Ambient & attention | [Now-playing equalizer](https://www.uxe.fyi/skills/equalizer) | Audio players, 'now playing' rows, podcast and live-stream indicators. |
 | Ambient & attention | [Fireflies](https://www.uxe.fyi/skills/floating-particles) | Night-themed heroes, calm/meditation screens, game menus. |
+| Ambient & attention | [Iridescent foil](https://www.uxe.fyi/skills/foil-shimmer) | Collectible cards, membership passes and cover art. |
 | Ambient & attention | [Glitch text](https://www.uxe.fyi/skills/glitch-text) | Game titles, 404 pages, cyberpunk-styled heroes. |
 | Ambient & attention | [Orbiting gradient border](https://www.uxe.fyi/skills/gradient-border) | One featured element: the recommended plan, a 'new' card, an AI input box. |
 | Ambient & attention | [3D tilt with glare](https://www.uxe.fyi/skills/hover-tilt) | Collectible cards, product shots, credit-card previews, portfolio covers. |

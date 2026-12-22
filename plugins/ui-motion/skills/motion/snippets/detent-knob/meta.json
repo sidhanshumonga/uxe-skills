@@ -1,0 +1,28 @@
+{
+  "id": "detent-knob",
+  "name": "Detent knob",
+  "category": "feedback",
+  "summary": "A rotary control resists small movements and clicks into eleven discrete positions.",
+  "useWhen": "Gain controls and stepped adjustments with a short range.",
+  "avoidWhen": "Precise numeric entry or long continuous ranges.",
+  "trigger": "on-event",
+  "duration": "150ms",
+  "easing": "cubic-bezier(.2,.9,.4,1.35)",
+  "tags": [
+    "knob",
+    "volume",
+    "dial",
+    "slider",
+    "detent",
+    "snap"
+  ],
+  "usage": "Drag vertically or use the arrow keys, Home and End. The native range emits input and change events. The indicator settles on each notch without playing audio.",
+  "credit": [
+    {
+      "project": "dqnamo · Detent Knob",
+      "url": "https://www.dqnamo.com/lab/detent-knob"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}
