@@ -39,7 +39,9 @@ Keep each dimension's review short: the 3–5 most important findings, with file
 
 ## 3. Score and report
 
-Score each dimension **Good**, **Needs work** or **Poor**, based on the evidence (browser results beat code reading). Then write the report:
+Report the browser score from the tool verbatim with version, URL (redacted), viewport, CPU, Tab limit and measured coverage. Give separate rows per page and configuration. Never estimate a missing score. For comparisons, run each configuration three times and give the median and range with matching coverage. Read [the rubric](references/scoring.md) before comparing.
+
+Keep the human review separate. Rate each reviewed dimension **Good**, **Needs work** or **Poor** with evidence, or **Not assessed** when skipped. These labels never change the numeric score. A failing check still needs attention at any score.
 
 1. **Scorecard**: one line per dimension, with its score and the single biggest reason.
 2. **Fix first**: the 3–5 changes with the best impact for the effort, each with file:line or the page and element, why it matters to users in one sentence, and the fix.

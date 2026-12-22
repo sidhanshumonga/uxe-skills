@@ -1,6 +1,6 @@
 {
   "name": "ui-feel",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "One audit for how an interface feels: it loads the page in headless Chrome, tabs through it as a keyboard user and checks focus visibility, unnamed controls, touch targets, overflow, layout shift, main-thread blocking and reduced motion, then reviews states, forms, copy, motion and responsiveness into one scorecard with the fixes that matter most.",
   "author": {
     "name": "Sidhanshu Monga",

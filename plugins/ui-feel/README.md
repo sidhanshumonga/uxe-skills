@@ -5,7 +5,8 @@
 ## Install
 
 ```
-/plugin install ui-feel --marketplace sidhanshumonga/uxe-skills
+claude plugin marketplace add sidhanshumonga/uxe-skills
+claude plugin install ui-feel@uxe-skills
 ```
 
 It works on its own. With the other uxe plugins installed (`ui-motion`, `ui-states`, `ui-forms`, `ui-a11y`, `ui-copy`, `ui-optimistic`), the audit also runs their checkers.
@@ -19,15 +20,16 @@ It works on its own. With the other uxe plugins installed (`ui-motion`, `ui-stat
 Or run the browser check directly (Node 22+ and Chrome, nothing to install). Chrome keeps its sandbox on; as root, pass `--no-sandbox` only in a disposable container for pages you trust. The URL's query string and fragment are hidden in output unless you pass `--show-url`.
 
 ```bash
-node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js http://localhost:3000 [--viewport 1440x900 --cpu 1]
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js http://localhost:3000 --json
 ```
 
-```
-✗ Focus visible   4 of 19 focus stops show no visible change when focused (WCAG 2.4.7).
-✗ Names           1 visible control(s) have no accessible name.
-! Target size     3 control(s) are smaller than 24×24 px (WCAG 2.5.8); aim for 44×44 on touch.
-✓ Overflow        No horizontal scrolling at 390px.
-✓ Layout shift    CLS 0.002.
-! Main thread     310 ms of blocking time during load at 4× CPU slowdown.
-✓ Reduced motion  No infinite animations run with reduced motion on.
+## Reading the score
+
+The [ui-feel/1 rubric](skills/feel-audit/references/scoring.md) gives each measured dimension 1 point for pass, ½ for warning or 0 for failure. A result of 3 points across 7 measured dimensions rounds to **43/100**. Always check the failures and coverage first. The score describes one browser sample. Manual findings stay separate.
+
+Run the [example fixtures](../../tests/fixtures/ui-feel) from the repository root with Node 22+ and Chrome. The first intentionally exits 1.
+
+```sh
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js tests/fixtures/ui-feel/bad.html
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js tests/fixtures/ui-feel/good.html
 ```
