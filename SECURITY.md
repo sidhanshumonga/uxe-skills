@@ -37,3 +37,9 @@ Installing a plugin trusts its hooks and scripts, including future versions when
 Snippets are executable HTML, CSS and JavaScript. `scripts/build.mjs` rejects obvious risks (network calls, `eval`, cookies, unscoped selectors, more than 6 KB), but a pattern check can't prove code is safe, so **every executable snippet gets a human review before merge**. On [uxe.fyi/skills](https://www.uxe.fyi/skills), previews run in `<iframe sandbox="allow-scripts">` frames with an opaque origin and a Content-Security-Policy that blocks all network requests.
 
 If you find a way around any of this, please report it as above.
+
+## Automated checks
+
+The Security workflow scans the checked-out files and reachable Git history with Gitleaks on pull requests, pushes to main and Mondays. It redacts matches in logs. If a real credential is flagged, revoke or rotate it before removing it from the repository. Review any false positive before adding a narrowly scoped exception.
+
+The plugin scripts have no npm dependencies. The workflow audits the pinned Claude CLI from validate.yml in a temporary npm project with install scripts disabled. High and critical advisories fail the check. If a plugin adds dependencies, add its lockfile to the audit too.
