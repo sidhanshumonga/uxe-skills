@@ -32,6 +32,16 @@ for (const [plugin, c] of Object.entries(CHECKERS)) {
     try { out = execFileSync('node', [c.script, '--json', ...extra, join(dir, f)], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'], timeout: 120000 }); }
     catch (e) { out = e.stdout; if (!out) { console.log(`✗ ${plugin}/${f}: checker crashed\n${e.stderr}`); failed++; continue; } }
     const res = JSON.parse(out);
+    if (plugin === 'ui-feel') {
+      const expectFailure = f.startsWith('bad');
+      const { score } = res;
+      if (score?.version !== 'ui-feel/1' || score.measured !== 7 ||
+          score.value !== Math.round(100 * score.earned / 7) ||
+          (expectFailure ? score.value >= 100 : score.value !== 100)) {
+        console.error('Unexpected browser score for', f, score);
+        failed++;
+      }
+    }
     const findings = (Array.isArray(res) ? res : res.checks).filter((i) => ['warn', 'error', 'fail'].includes(i.level));
     const ok = f.startsWith('bad') ? findings.length > 0 : findings.length === 0;
     if (!ok) failed++;
