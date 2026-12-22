@@ -1,0 +1,6 @@
+.ux-logo-trace { display: block; width: 164px; color: #24305c; }
+.ux-logo-trace path { stroke: currentColor; fill: currentColor; stroke-linejoin: round; stroke-width: 3px; stroke-dasharray: 1; animation: ux-logo-trace-draw var(--ux-dur,1100ms) linear both; }
+.ux-logo-trace path:nth-child(2) { color: #5b49c9; animation-delay: calc(var(--ux-dur,1100ms) * .07); }
+.ux-logo-trace path:last-child { color: #c23f21; animation-delay: calc(var(--ux-dur,1100ms) * .14); }
+@keyframes ux-logo-trace-draw { 0% { stroke-dashoffset: 1; fill-opacity: 0; } 70% { stroke-dashoffset: 0; fill-opacity: 0; } 100% { stroke-dashoffset: 0; fill-opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-logo-trace path { animation: none; } }

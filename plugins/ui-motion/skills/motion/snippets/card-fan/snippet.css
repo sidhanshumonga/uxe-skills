@@ -1,0 +1,13 @@
+.ux-card-fan { display: flex; width: 310px; justify-content: center; align-items: flex-end; height: 206px; padding-bottom: 22px; }
+.ux-card-fan button { position: relative; display: flex; padding: 6px; width: 82px; height: 118px; background: #fffefa; border: 1px solid #b4afa6; border-radius: 10px; box-shadow: 0 3px 6px #1c18202b; color: #192f48; font: bold 17px Georgia; transform-origin: 50% 140%; transform: rotate(var(--a,0deg)) translateY(var(--lift,0px)); transition: transform var(--ux-dur,240ms) ease-out; cursor: pointer; }
+.ux-card-fan button + button { margin-left: -49px; }
+.ux-card-fan button:nth-child(even) { color: #bd3027; }
+.ux-card-fan button:first-child { --a: -12deg; }
+.ux-card-fan button:nth-child(2) { --a: -6deg; }
+.ux-card-fan button:nth-child(4) { --a: 6deg; }
+.ux-card-fan button:last-child { --a: 12deg; }
+.ux-card-fan span { position: absolute; inset: 33px 0 auto; font-size: 42px; text-align: center; }
+.ux-card-fan button:hover, .ux-card-fan button:focus-visible { --lift: -18px; z-index: 2; }
+.ux-card-fan button[aria-pressed=true] { --lift: -52px; z-index: 1; background: #ffefba; }
+.ux-card-fan button:focus-visible { outline: 3px solid #3056aa; z-index: 3; }
+@media (prefers-reduced-motion: reduce) { .ux-card-fan button { transition: none; } }

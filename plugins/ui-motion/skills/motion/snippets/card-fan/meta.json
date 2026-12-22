@@ -1,0 +1,27 @@
+{
+  "id": "card-fan",
+  "name": "Card fan",
+  "category": "playful",
+  "summary": "Five playing cards fan out. Hover or focus to peek, then select one to lift it clear.",
+  "useWhen": "Small hands of cards or a playful choice between a few options.",
+  "avoidWhen": "Long lists or comparisons where every option must be fully visible.",
+  "trigger": "on-event",
+  "duration": "240ms",
+  "easing": "ease-out",
+  "tags": [
+    "cards",
+    "fan",
+    "hand",
+    "deck",
+    "select"
+  ],
+  "usage": "Use Tab to preview and Space to select or return a card. Read aria-pressed on each button. Keep the exposed edge wide enough to tap.",
+  "credit": [
+    {
+      "project": "dqnamo · Playing Cards",
+      "url": "https://www.dqnamo.com/lab/playing-cards"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

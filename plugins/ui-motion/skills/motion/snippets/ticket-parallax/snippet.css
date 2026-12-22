@@ -1,0 +1,10 @@
+.ux-ticket-parallax { display: block; padding: 10px; background: transparent; border: 0; cursor: pointer; perspective: 600px; }
+.ux-ticket-parallax .pass { display: flex; border-radius: 12px; overflow: hidden; color: white; text-align: left; background: #242759; mask: radial-gradient(circle at 185px 0, transparent 8px, black 9px) top / 100% 51% no-repeat, radial-gradient(circle at 185px 100%, transparent 8px, black 9px) bottom / 100% 51% no-repeat; transform: rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition: transform var(--ux-dur,220ms) ease-out; }
+.ux-ticket-parallax .sky { position: relative; width: 185px; height: 142px; background: linear-gradient(#1c2150,#7766bd 70%,#ffa57b); }
+.ux-ticket-parallax i { position: absolute; right: 24px; top: 19px; width: 38px; height: 38px; background: #ffdb91; border-radius: 50%; transform: translate(var(--x,0),var(--y,0)); transition: transform var(--ux-dur,220ms) ease-out; }
+.ux-ticket-parallax .sky::after { content: ""; position: absolute; inset: 0; background: #181937; clip-path: polygon(0 36%,22% 20%,54% 49%,80% 32%,100% 48%,100% 100%,0 100%); }
+.ux-ticket-parallax b, .ux-ticket-parallax small { position: absolute; left: 15px; bottom: 38px; z-index: 1; font: italic bold 26px Georgia; }
+.ux-ticket-parallax small { bottom: 17px; font: 11px monospace; letter-spacing: 1px; }
+.ux-ticket-parallax .stub { width: 67px; display: grid; place-content: center; text-align: center; font: bold 12px monospace; border-left: 2px dashed #928cbe; }
+.ux-ticket-parallax strong { margin: 7px 0; font-size: 22px; color: #ffdb91; }
+@media (prefers-reduced-motion: reduce) { .ux-ticket-parallax .pass, .ux-ticket-parallax i { transition: none; transform: none; } .ux-ticket-parallax.alt .sky { background: #295e75; } }

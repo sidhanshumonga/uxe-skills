@@ -38,7 +38,9 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `star-rating` | Reviews, feedback prompts, rating a session. | Anywhere a rating is shown read-only; keep those static. | on-event · 360ms |
 | `submit-morph` | Form submits and payments where the request takes a moment. | Instant actions; a spinner that flashes for 50ms looks like a glitch. | on-event · 2200ms · JS |
 | `success-check` | Payment or booking confirmation, account created, form sent. | Inline saves. Use a toast there. | on-mount · 900ms |
+| `tactile-button` | Momentary actions such as capture or push to talk. | Persistent on/off controls that need a visible selected state. | on-event · 140ms |
 | `tap-haptic` | Primary buttons in mobile web apps and PWAs. | Desktop-only UIs. Skip the vibration for anything frequent. | on-event · 120ms · JS |
+| `tap-to-pay` | Product tours and contactless checkout tutorials. | Inferring a real payment outcome from a timer. | on-event · 900ms · JS |
 | `toggle-spring` | Settings and preferences that apply immediately. | Choices that need a Save button; use a checkbox there. | on-event · 420ms |
 | `vote-roll` | Upvotes, likes counts, reaction counters. | Numbers that change more than once a second. | on-event · 320ms · JS |
 
@@ -55,6 +57,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `ellipsis-dots` | Inline status text: 'Connecting…', 'Uploading…', 'Generating…'. | Labels that screen readers will repeat; keep the live region text static. | loop · 1500ms |
 | `flow-meter` | Usage meters, uploads with unknown speed, 'syncing' bars. | Finished states. Stop the flow when the bar is full. | loop · 1200ms |
 | `image-fade-in` | Photo grids, avatars, article images: anything that loads after the layout. | Images already in cache on first paint (they'd fade for no reason; the script skips those). | on-event · 500ms · JS |
+| `logo-trace` | A one-time brand reveal during a short startup. | Determinate progress or delaying content for visual effect. | on-mount · 1100ms |
 | `progress-indeterminate` | Top-of-page or top-of-card loading where duration is unknown. | Uploads and downloads; those know their progress, so show it. | loop · 1500ms |
 | `progress-ring` | Uploads, onboarding completion, goals and quotas. | Tiny sizes where the number won't fit; use a plain bar. | on-event · 600ms |
 | `pull-spinner` | Mobile feeds and inboxes that refresh on pull. | Desktop layouts; give them a refresh button. | loop · 1600ms |
@@ -96,6 +99,8 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 |---|---|---|---|
 | `balloon-float` | Celebration screens, empty states with personality, kids' apps. | Serious flows; and don't hide real actions behind it. | loop · 3200ms · JS |
 | `card-deal` | Card games, onboarding choices, 'pick one' moments. | Lists of real content. | on-mount · 520ms |
+| `card-fan` | Small hands of cards or a playful choice between a few options. | Long lists or comparisons where every option must be fully visible. | on-event · 240ms · JS |
+| `cassette-player` | Short audio previews and interactive sound samples. | Long tracks needing seeking, transcripts or a full player. | on-event · 1600ms · JS |
 | `coin-flip` | Coin tosses, A/B pickers, 'who pays' games, decision helpers. | Serious choices; it's a toy. | on-event · 1200ms · JS |
 | `dice-roll` | Randomisers, 'surprise me' buttons, games, picking a winner. | Anything where the result matters seriously; it's a toy. | on-event · 1100ms · JS |
 | `envelope-open` | Digital invites, gift reveals, 'you've got mail' moments. | Anything opened often, like an inbox. | on-mount · 1300ms |
@@ -109,6 +114,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `rocket-launch` | Deploy, publish, launch and 'go live' buttons. | Buttons pressed many times a day, and anything that can fail after the animation plays. | on-event · 1600ms · JS |
 | `slot-reel` | Prize draws, randomised rewards, 'spin for a discount', game UIs. | Real-money gambling contexts. | on-event · 1800ms · JS |
 | `text-scramble` | Revealing a new game seed or a playful room name. | Secrets, verification codes or text needed immediately. | on-event · 480ms · JS |
+| `ticket-parallax` | Event passes and collectible tickets. | Scannable codes or boarding details in active use. | on-event · 220ms · JS |
 
 ## Surfaces & navigation: sheets, hints and overlays
 

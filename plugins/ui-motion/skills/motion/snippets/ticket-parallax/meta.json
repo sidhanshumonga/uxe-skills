@@ -1,0 +1,27 @@
+{
+  "id": "ticket-parallax",
+  "name": "Ticket parallax",
+  "category": "playful",
+  "summary": "A die-cut night train ticket tilts as the moon moves behind the ridgeline.",
+  "useWhen": "Event passes and collectible tickets.",
+  "avoidWhen": "Scannable codes or boarding details in active use.",
+  "trigger": "on-event",
+  "duration": "220ms",
+  "easing": "ease-out",
+  "tags": [
+    "ticket",
+    "parallax",
+    "pass",
+    "depth",
+    "event"
+  ],
+  "usage": "Move the pointer or activate the ticket to alternate viewing angles. A fixed outer button keeps the pointer coordinates stable. Reduced motion toggles the sky color instead.",
+  "credit": [
+    {
+      "project": "dqnamo · Ticket",
+      "url": "https://www.dqnamo.com/lab/ticket"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

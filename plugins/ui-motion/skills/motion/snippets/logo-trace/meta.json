@@ -1,0 +1,28 @@
+{
+  "id": "logo-trace",
+  "name": "Logo trace",
+  "category": "loading",
+  "summary": "Three cut facets of a mountain trace in ink, then fill with color.",
+  "useWhen": "A one-time brand reveal during a short startup.",
+  "avoidWhen": "Determinate progress or delaying content for visual effect.",
+  "trigger": "on-mount",
+  "duration": "1100ms",
+  "easing": "linear",
+  "tags": [
+    "logo",
+    "draw",
+    "fill",
+    "svg",
+    "outline",
+    "loading"
+  ],
+  "usage": "Replace the paths with your own closed outlines and keep pathLength at 1. Replay by remounting. The mark is decorative, so supply loading status separately.",
+  "credit": [
+    {
+      "project": "dqnamo · Logo Trace Loader",
+      "url": "https://www.dqnamo.com/lab/logo-trace-loader"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

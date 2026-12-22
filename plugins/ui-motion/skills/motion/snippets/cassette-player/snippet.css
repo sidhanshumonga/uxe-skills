@@ -1,0 +1,11 @@
+.ux-cassette-player { width: 244px; font: bold 13px monospace; text-align: center; color: #28252b; }
+.ux-cassette-player .tape { background: #25252b; padding: 13px 12px 22px; border-radius: 12px; box-shadow: inset 0 -5px #14151a,0 5px 8px #22172733; }
+.ux-cassette-player .label { padding: 8px; background: #fff2cf; border-radius: 6px 6px 0 0; text-align: left; font: italic bold 17px Georgia; }
+.ux-cassette-player strong { display: inline-block; background: #28252b; color: #fff2cf; padding: 3px 6px; font: bold 14px monospace; margin-right: 8px; }
+.ux-cassette-player .window { display: flex; justify-content: space-between; padding: 6px 20px; background: linear-gradient(#ea6946 45%,#ffb542 45% 72%,#ffdf72 72%); }
+.ux-cassette-player i { display: block; width: 40px; height: 40px; border-radius: 50%; border: 5px solid #202128; background: radial-gradient(circle,#25252b 29%,transparent 30% 51%,#fff2cf 52%),repeating-conic-gradient(#25252b 0 40deg,#fff2cf 40deg 60deg); animation: ux-cassette-player-spin var(--ux-dur,1600ms) linear infinite paused; }
+.ux-cassette-player.playing i { animation-play-state: running; }
+@keyframes ux-cassette-player-spin { to { transform: rotate(1turn); } }
+.ux-cassette-player .stripe { height: 11px; background: #fff2cf; border-radius: 0 0 6px 6px; }
+.ux-cassette-player button { margin: 16px 14px 0 0; min-width: 100px; padding: 12px; border: 0; border-radius: 22px; background: #292634; color: white; font: inherit; cursor: pointer; }
+@media (prefers-reduced-motion: reduce) { .ux-cassette-player i { animation: none; } }
