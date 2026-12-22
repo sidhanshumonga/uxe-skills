@@ -43,9 +43,9 @@ function rendersDynamicList(text) {
 }
 
 function isFixedReceiver(before, text) {
-  if (/\]\s*$/.test(before) || /\(\s*\[[^\]]*\]\s*(?:as\s+const\s*)?\)\s*$/.test(before)) return true; // [a, b].map, (['a', 'b'] as const).map
+  if (/(?:^|[({=,:;>])\s*\[[^\]]*\]\s*$/.test(before) || /\(\s*\[[^\]]*\]\s*(?:as\s+const\s*)?\)\s*$/.test(before)) return true; // [a, b].map, (['a', 'b'] as const).map
   if (/\)\s*$/.test(before)) {
-    return /Object\.(?:keys|values|entries)\(\s*[A-Z]\w*\s*\)\s*$/.test(before) || /Array(?:\.from)?\([^()]*\)(?:\.fill\([^()]*\))?\s*$/.test(before);
+    return /Object\.(?:keys|values|entries)\(\s*[A-Z]\w*\s*\)\s*$/.test(before) || /\b(?:Array\.from\(\s*\{\s*length\s*:[^{}()]+\}\s*\)|Array\(\s*\d+\s*\)(?:\.fill\([^()]*\))?)\s*$/.test(before);
   }
   const chain = before.match(/([A-Za-z_$][\w$]*)(?:\??\.[A-Za-z_$][\w$]*)*\s*$/);
   if (!chain) return false;
