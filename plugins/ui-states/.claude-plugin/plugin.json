@@ -1,6 +1,6 @@
 {
   "name": "ui-states",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Loading, empty, error and partial states for AI-built UIs: timing rules that stop spinners flashing, skeletons that match the real layout, empty states that say what to do next, errors that keep the user's work and offer a retry, plus a scanner that finds views missing them.",
   "author": {
     "name": "Sidhanshu Monga",

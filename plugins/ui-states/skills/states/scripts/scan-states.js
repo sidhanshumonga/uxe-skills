@@ -10,13 +10,50 @@ import { fileURLToPath } from 'node:url';
 const EXT = new Set(['.jsx', '.tsx', '.js', '.ts', '.mjs', '.vue', '.svelte', '.astro']);
 const SKIP = new Set(['node_modules', '.git', '.next', 'dist', 'build', 'out', 'coverage', '.vercel', '.svelte-kit']);
 
-const FETCH = /\b(useQuery|useSuspenseQuery|useInfiniteQuery|useSWR|useSWRInfinite|createResource|useFetch|useAsyncData|fetch\s*\(|axios\.(get|post|put|patch|delete)|\$fetch\s*\(|useLoaderData|trpc\.[\w.]+\.useQuery)/;
+// Hook names end at a word boundary, so URL-state hooks such as nuqs' useQueryState(s) don't count as fetching.
+const FETCH = /\b((?:useQuery|useSuspenseQuery|useInfiniteQuery|useSWR|useSWRInfinite|createResource|useAsyncData)\b|useFetch|fetch\s*\(|axios\.(?:get|post|put|patch|delete)|\$fetch\s*\(|useLoaderData|trpc\.[\w.]+\.useQuery\b)/;
 const RENDERS = /(<\/[A-Za-z][\w.]*>)|(\/>)|(<template>)|(\{#if )/;
 const LOADING = /\b(isLoading|isPending|isFetching|loading|pending|<Suspense|fallback\s*=|[Ss]keleton|[Ss]pinner|aria-busy|\{#await|navigation\.state)/;
 const ERROR = /\b(isError|error|errors|ErrorBoundary|errorElement|onError|catch\b|\{:catch|failed|failure)/;
-const LIST = /\.map\s*\(|v-for=|\{#each /;
+const TEMPLATE_LIST = /v-for=|\{#each /;
+const CONSTANT = /^[A-Z][A-Z0-9_]*$/;
 const EMPTY = /(\.length\s*(===?|!==?|<|>)\s*0)|(!\s*[\w?.]+\.length)|(\.length\s*\?)|(\.length\s*&&)|isEmpty|[Ee]mpty|\{:else\}|v-else|[Nn]o (results|items|data|matches)|[Nn]othing (here|yet|found)/;
 const SUSPENSE_DATA = /\b(useSuspenseQuery|use\s*\(|useLoaderData)/;
+
+// True when the file renders markup from a list that could come back empty. A .map() counts only
+// when its callback returns JSX, and not when it maps over something fixed: an UPPER_CASE
+// constant, Object.keys/values/entries of a constant or enum, an array literal, Array.from or
+// Array(n) skeleton rows, or an array literal declared in this file. Lists that can't be empty
+// (navigation links, theme options, placeholder rows) don't need an empty state.
+function rendersDynamicList(text) {
+  if (TEMPLATE_LIST.test(text)) return true;
+  const re = /\??\.map\s*\(/g;
+  let m;
+  while ((m = re.exec(text))) {
+    const open = m.index + m[0].length - 1;
+    let depth = 0, end = open;
+    for (; end < text.length; end++) {
+      if (text[end] === '(') depth++;
+      else if (text[end] === ')' && --depth === 0) break;
+    }
+    if (!/<(?:[A-Za-z][\w.]*[\s/>]|>)/.test(text.slice(open, end))) continue; // a data transform, not rendering
+    if (!isFixedReceiver(text.slice(Math.max(0, m.index - 200), m.index), text)) return true;
+  }
+  return false;
+}
+
+function isFixedReceiver(before, text) {
+  if (/(?:^|[({=,:;>])\s*\[[^\]]*\]\s*$/.test(before) || /\(\s*\[[^\]]*\]\s*(?:as\s+const\s*)?\)\s*$/.test(before)) return true; // [a, b].map, (['a', 'b'] as const).map
+  if (/\)\s*$/.test(before)) {
+    return /Object\.(?:keys|values|entries)\(\s*[A-Z]\w*\s*\)\s*$/.test(before) || /\b(?:Array\.from\(\s*\{\s*length\s*:[^{}()]+\}\s*\)|Array\(\s*\d+\s*\)(?:\.fill\([^()]*\))?)\s*$/.test(before);
+  }
+  const chain = before.match(/([A-Za-z_$][\w$]*)(?:\??\.[A-Za-z_$][\w$]*)*\s*$/);
+  if (!chain) return false;
+  const root = chain[1];
+  if (CONSTANT.test(root)) return true;
+  if (chain[0].trim() !== root) return false; // obj.items.map: the root may be fetched
+  return new RegExp(`\\b(?:const|let)\\s+${root.replace(/\$/g, '\\$')}\\s*(?::[^=]+)?=\\s*\\[`).test(text);
+}
 
 export function scanSource(src, file = '<input>') {
   const text = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/^\s*import\s[^;]*;?$/gm, (l) => l.replace(/[^\n]/g, ' '));
@@ -31,7 +68,7 @@ export function scanSource(src, file = '<input>') {
     else add('warn', `Fetches with "${m[1]}" but shows no loading state. Add a delayed skeleton or inline spinner (see the states skill).`);
   }
   if (!ERROR.test(text)) add(suspense ? 'info' : 'warn', `Fetches with "${m[1]}" but never handles failure. Show an inline error with a retry${suspense ? ', or check a parent error boundary covers it' : ''}.`);
-  if (LIST.test(text) && !EMPTY.test(text)) add('warn', `Renders a list from fetched data but has no empty state. Say what goes here and offer the action that fills it.`);
+  if (rendersDynamicList(text) && !EMPTY.test(text)) add('warn', `Renders a list from fetched data but has no empty state. Say what goes here and offer the action that fills it.`);
   return issues;
 }
 
