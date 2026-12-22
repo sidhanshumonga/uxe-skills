@@ -1,0 +1,29 @@
+{
+  "id": "cassette-player",
+  "name": "Cassette player",
+  "category": "playful",
+  "summary": "Twin reels turn while an eight-note synth phrase plays, then stop on the beat.",
+  "useWhen": "Short audio previews and interactive sound samples.",
+  "avoidWhen": "Long tracks needing seeking, transcripts or a full player.",
+  "trigger": "on-event",
+  "duration": "1600ms",
+  "easing": "linear",
+  "tags": [
+    "tape",
+    "player",
+    "cassette",
+    "audio",
+    "reel",
+    "play",
+    "pause"
+  ],
+  "usage": "Play starts a local Web Audio sequence. Pause preserves position. Replay or unmount closes the audio context. The duration control sets reel speed only. Reduced motion leaves a static play indicator.",
+  "credit": [
+    {
+      "project": "dqnamo · Cassette Player",
+      "url": "https://www.dqnamo.com/lab/cassette-player"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

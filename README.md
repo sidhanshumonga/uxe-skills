@@ -93,7 +93,9 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Feedback & delight | [Star rating fill](https://www.uxe.fyi/skills/star-rating) | Reviews, feedback prompts, rating a session. |
 | Feedback & delight | [Submit button morph](https://www.uxe.fyi/skills/submit-morph) | Form submits and payments where the request takes a moment. |
 | Feedback & delight | [Success check sequence](https://www.uxe.fyi/skills/success-check) | Payment or booking confirmation, account created, form sent. |
+| Feedback & delight | [Tactile button](https://www.uxe.fyi/skills/tactile-button) | Momentary actions such as capture or push to talk. |
 | Feedback & delight | [Tap press + haptic](https://www.uxe.fyi/skills/tap-haptic) | Primary buttons in mobile web apps and PWAs. |
+| Feedback & delight | [Tap to pay](https://www.uxe.fyi/skills/tap-to-pay) | Product tours and contactless checkout tutorials. |
 | Feedback & delight | [Spring toggle switch](https://www.uxe.fyi/skills/toggle-spring) | Settings and preferences that apply immediately. |
 | Feedback & delight | [Vote count roll](https://www.uxe.fyi/skills/vote-roll) | Upvotes, likes counts, reaction counters. |
 | Loading & progress | [AI reading sweep](https://www.uxe.fyi/skills/ai-read-sweep) | 'Analysing your video', 'Reading document', any wait where the content itself is the subject. |
@@ -105,6 +107,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Loading & progress | [Ellipsis dots](https://www.uxe.fyi/skills/ellipsis-dots) | Inline status text: 'Connecting…', 'Uploading…', 'Generating…'. |
 | Loading & progress | [Flowing usage meter](https://www.uxe.fyi/skills/flow-meter) | Usage meters, uploads with unknown speed, 'syncing' bars. |
 | Loading & progress | [Image fade-in](https://www.uxe.fyi/skills/image-fade-in) | Photo grids, avatars, article images: anything that loads after the layout. |
+| Loading & progress | [Logo trace](https://www.uxe.fyi/skills/logo-trace) | A one-time brand reveal during a short startup. |
 | Loading & progress | [Indeterminate bar](https://www.uxe.fyi/skills/progress-indeterminate) | Top-of-page or top-of-card loading where duration is unknown. |
 | Loading & progress | [Progress ring](https://www.uxe.fyi/skills/progress-ring) | Uploads, onboarding completion, goals and quotas. |
 | Loading & progress | [Pull-to-refresh spinner](https://www.uxe.fyi/skills/pull-spinner) | Mobile feeds and inboxes that refresh on pull. |
@@ -136,6 +139,8 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Entrances & reveals | [Word rise](https://www.uxe.fyi/skills/word-rise) | Hero headlines and section titles on marketing pages. |
 | Playful | [Balloon pop](https://www.uxe.fyi/skills/balloon-float) | Celebration screens, empty states with personality, kids' apps. |
 | Playful | [Card deal](https://www.uxe.fyi/skills/card-deal) | Card games, onboarding choices, 'pick one' moments. |
+| Playful | [Card fan](https://www.uxe.fyi/skills/card-fan) | Small hands of cards or a playful choice between a few options. |
+| Playful | [Cassette player](https://www.uxe.fyi/skills/cassette-player) | Short audio previews and interactive sound samples. |
 | Playful | [Coin flip](https://www.uxe.fyi/skills/coin-flip) | Coin tosses, A/B pickers, 'who pays' games, decision helpers. |
 | Playful | [3D dice roll](https://www.uxe.fyi/skills/dice-roll) | Randomisers, 'surprise me' buttons, games, picking a winner. |
 | Playful | [Envelope open](https://www.uxe.fyi/skills/envelope-open) | Digital invites, gift reveals, 'you've got mail' moments. |
@@ -149,6 +154,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Playful | [Rocket launch](https://www.uxe.fyi/skills/rocket-launch) | Deploy, publish, launch and 'go live' buttons. |
 | Playful | [Slot machine reels](https://www.uxe.fyi/skills/slot-reel) | Prize draws, randomised rewards, 'spin for a discount', game UIs. |
 | Playful | [Text scramble](https://www.uxe.fyi/skills/text-scramble) | Revealing a new game seed or a playful room name. |
+| Playful | [Ticket parallax](https://www.uxe.fyi/skills/ticket-parallax) | Event passes and collectible tickets. |
 | Surfaces & navigation | [Spring bottom sheet](https://www.uxe.fyi/skills/bottom-sheet) | Mobile pickers, filters, quick actions, share sheets. |
 | Surfaces & navigation | [Command palette](https://www.uxe.fyi/skills/command-palette) | Power-user navigation, actions search, docs search. |
 | Surfaces & navigation | [Context menu from the pointer](https://www.uxe.fyi/skills/context-menu) | Canvas apps, file browsers, editors with right-click actions. |

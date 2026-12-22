@@ -1,0 +1,6 @@
+.ux-tactile-button { display: block; border: 5px solid #30281f; background: #9b3816; border-radius: 22px; padding: 0 0 8px; box-shadow: 0 5px 0 #30281f, 0 9px 12px #45290830; cursor: pointer; }
+.ux-tactile-button span { display: flex; align-items: center; gap: 12px; border-radius: 16px; padding: 13px 24px; background: linear-gradient(#ffb86a,#ff8543); color: #341b0d; box-shadow: inset 0 3px 0 #ffd294; font: 750 18px system-ui; transition: transform var(--ux-dur,140ms) ease-out; }
+.ux-tactile-button b { font-size: 25px; }
+.ux-tactile-button:active span { transform: translateY(8px); transition-duration: 50ms; }
+.ux-tactile-button:focus-visible { outline: 3px solid #244bbe; outline-offset: 8px; }
+@media (prefers-reduced-motion: reduce) { .ux-tactile-button span { transition: none; } .ux-tactile-button:active span { transform: none; background: #ffcc87; } }

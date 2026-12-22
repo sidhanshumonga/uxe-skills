@@ -1,0 +1,27 @@
+{
+  "id": "tactile-button",
+  "name": "Tactile button",
+  "category": "feedback",
+  "summary": "A raised key travels down to a solid stop and springs back on release.",
+  "useWhen": "Momentary actions such as capture or push to talk.",
+  "avoidWhen": "Persistent on/off controls that need a visible selected state.",
+  "trigger": "on-event",
+  "duration": "140ms",
+  "easing": "ease-out",
+  "tags": [
+    "button",
+    "press",
+    "tactile",
+    "physical",
+    "keyboard"
+  ],
+  "usage": "Attach your action to the native click event. Only the face moves, keeping the hit target stable. Space holds the key down. Reduced motion uses a color change.",
+  "credit": [
+    {
+      "project": "dqnamo · Tactile Button",
+      "url": "https://www.dqnamo.com/lab/tactile-button"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

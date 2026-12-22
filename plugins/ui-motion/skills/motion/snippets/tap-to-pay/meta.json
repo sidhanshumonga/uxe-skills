@@ -1,0 +1,27 @@
+{
+  "id": "tap-to-pay",
+  "name": "Tap to pay",
+  "category": "feedback",
+  "summary": "A demo card approaches a reader as four lights confirm the simulated tap.",
+  "useWhen": "Product tours and contactless checkout tutorials.",
+  "avoidWhen": "Inferring a real payment outcome from a timer.",
+  "trigger": "on-event",
+  "duration": "900ms",
+  "easing": "ease-out",
+  "tags": [
+    "payment",
+    "contactless",
+    "nfc",
+    "checkout",
+    "card"
+  ],
+  "usage": "This is a simulation with no payment API or card data. Activate again to replay. In a checkout, wait for a verified transaction result before showing success.",
+  "credit": [
+    {
+      "project": "dqnamo · Contactless Payment",
+      "url": "https://www.dqnamo.com/lab/contactless-payment"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

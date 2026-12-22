@@ -1,0 +1,15 @@
+.ux-tap-to-pay { width: 222px; height: 204px; position: relative; text-align: center; font: 600 15px system-ui; }
+.ux-tap-to-pay .reader { margin: auto; width: 162px; height: 136px; border-radius: 24px; background: #22262e; box-shadow: inset 0 -6px #10131b; color: white; }
+.ux-tap-to-pay span { display: flex; gap: 7px; justify-content: center; padding: 22px 0 12px; }
+.ux-tap-to-pay i { width: 19px; height: 6px; border-radius: 4px; background: #616773; }
+.ux-tap-to-pay button { position: absolute; right: 14px; bottom: 10px; width: 150px; height: 92px; display: grid; justify-items: start; padding: 13px; border: 1px solid #c2f8e0; border-radius: 13px; background: linear-gradient(125deg,#c6ffb2,#54d5b2); color: #123e3b; box-shadow: 0 6px 12px #061d2b38; font: inherit; cursor: pointer; transform: rotate(-7deg); }
+.ux-tap-to-pay b { justify-self: end; letter-spacing: 2px; }
+.ux-tap-to-pay.busy button { animation: ux-tap-to-pay-tap var(--ux-dur,900ms) ease-out; }
+@keyframes ux-tap-to-pay-tap { 35%,65% { transform: translate(-22px,-39px) rotate(0deg); } }
+.ux-tap-to-pay.done i, .ux-tap-to-pay.busy i { background: #91fbd3; }
+.ux-tap-to-pay.busy i { animation: ux-tap-to-pay-light var(--ux-dur,900ms) ease-out backwards; }
+.ux-tap-to-pay i:nth-child(2) { animation-delay: calc(var(--ux-dur,900ms) * .08); }
+.ux-tap-to-pay i:nth-child(3) { animation-delay: calc(var(--ux-dur,900ms) * .16); }
+.ux-tap-to-pay i:nth-child(4) { animation-delay: calc(var(--ux-dur,900ms) * .24); }
+@keyframes ux-tap-to-pay-light { 0%,30% { opacity: .2; } 40% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ux-tap-to-pay.busy button, .ux-tap-to-pay.busy i { animation: none; } }
