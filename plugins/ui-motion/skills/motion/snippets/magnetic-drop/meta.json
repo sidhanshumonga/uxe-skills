@@ -1,0 +1,27 @@
+{
+  "id": "magnetic-drop",
+  "name": "Magnetic drop zone",
+  "category": "feedback",
+  "summary": "A file target leans toward the incoming drag, then settles on selection.",
+  "useWhen": "Adding one attachment to a message or issue.",
+  "avoidWhen": "Bulk uploads or layouts with several neighboring drop targets.",
+  "trigger": "on-event",
+  "duration": "180ms",
+  "easing": "ease-out",
+  "tags": [
+    "file",
+    "drag",
+    "drop",
+    "magnetic",
+    "attachment"
+  ],
+  "usage": "Drag a file anywhere inside the dashed boundary or use Choose file. The boundary stays fixed. Listen for ux-file on the wrapper for the first File. Validate it before upload. This example never uploads files.",
+  "credit": [
+    {
+      "project": "dqnamo · Magnetic Drop Zone",
+      "url": "https://www.dqnamo.com/lab/magnetic-drop-zone"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

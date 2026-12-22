@@ -9,11 +9,13 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 |---|---|---|---|
 | `bell-shake` | A new notification arriving while the user is on the page. | Repeating every few seconds; ring once per new notification. | on-event · 800ms |
 | `bookmark-fill` | Save-for-later, reading lists, wishlists. | Primary actions; it is a secondary, quiet confirmation. | on-event · 420ms |
+| `button-resize` | Follow controls or short two-state actions in a toolbar. | Dense rows where a changing hit area could move another target. | on-event · 240ms · JS |
 | `button-ripple` | Material-style buttons, list rows and cards that act as one big button. | Text links, and tiny icon buttons where the ripple is barely visible. | on-event · 550ms · JS |
 | `cart-bump` | Add-to-cart, add-to-bag, adding items to any collection in the header. | When the user can see the cart contents change anyway. | on-event · 500ms · JS |
 | `checkbox-draw` | To-do items, consent boxes, multi-select lists. | Dense tables with hundreds of checkboxes toggled at once (select all). | on-event · 320ms |
 | `confetti-burst` | Milestones: first project shipped, payment done, level complete. | Anything that happens more than once a session. | on-event · 1600ms · JS |
 | `copy-confirm` | Copy buttons for code, links, invite codes and API keys. | Buttons whose action can fail silently; show an error state instead. | on-event · 1600ms · JS |
+| `detent-knob` | Gain controls and stepped adjustments with a short range. | Precise numeric entry or long continuous ranges. | on-event · 150ms · JS |
 | `drop-zone` | Upload areas for attachments, avatars, imports and media libraries, where people drag files in from the desktop. | Mobile-first screens, where nobody drags files; a plain file button is clearer there. Don't make it the only way in: keep the browse input. | on-event · 220ms · JS |
 | `error-shake` | Wrong PIN, invalid field on submit, rejected drop target. | Errors the user cannot fix right there. Pair with a visible message, never alone. | on-event · 420ms |
 | `heart-burst` | Likes, favourites, saving something the user cares about. | Destructive or serious actions; anything toggled dozens of times in a row. | on-event · 600ms |
@@ -22,9 +24,11 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `link-underline` | Inline links in navigation and editorial text. | Links in dense body text; keep a permanent underline there for accessibility. | on-event · 280ms |
 | `list-reorder` | Sort and filter toggles on short lists, leaderboards after a score update, drag-to-reorder drops, a task moving to the top when it's starred. | Lists longer than one screen or virtualised lists (rows off-screen have nothing to glide from), and live feeds that re-sort every second; animate only changes the user caused or is watching. | on-event · 420ms · JS |
 | `magnetic-button` | One hero call to action on a marketing page. | Forms, dense UIs, and touch devices (it only runs with a fine pointer). | on-event · 350ms · JS |
+| `magnetic-drop` | Adding one attachment to a message or issue. | Bulk uploads or layouts with several neighboring drop targets. | on-event · 180ms · JS |
 | `password-strength` | Sign-up and change-password forms. | Login forms; strength is irrelevant there. | on-event · 300ms · JS |
 | `pop-badge` | Cart counts, unread badges, '+1', likes. | Counters that change many times per second. | on-event · 360ms |
 | `radio-pop` | Single-choice lists: plans, shipping options, answers. | More than about 7 options; use a select or a list. | on-event · 300ms |
+| `receipt-print` | Order confirmations and printable booking summaries. | Pending payments or time-critical status messages. | on-event · 620ms · JS |
 | `row-dismiss` | Clearing notifications, archiving inbox rows, removing list items. | Deleting something irreversible without undo; pair with the undo toast. | on-event · 360ms · JS |
 | `save-indicator` | Editors and forms that save automatically. | Manual save buttons; give the button itself the feedback instead. | loop · 2400ms |
 | `send-fly` | Send buttons in chat, email and feedback forms. | Sends that may fail validation; only fly once the send is accepted. | on-event · 650ms · JS |
@@ -104,6 +108,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `jelly-wobble` | Big friendly buttons in games, kids' apps, playful brands. | Productivity UIs pressed hundreds of times a day. | on-event · 650ms · JS |
 | `rocket-launch` | Deploy, publish, launch and 'go live' buttons. | Buttons pressed many times a day, and anything that can fail after the animation plays. | on-event · 1600ms · JS |
 | `slot-reel` | Prize draws, randomised rewards, 'spin for a discount', game UIs. | Real-money gambling contexts. | on-event · 1800ms · JS |
+| `text-scramble` | Revealing a new game seed or a playful room name. | Secrets, verification codes or text needed immediately. | on-event · 480ms · JS |
 
 ## Surfaces & navigation: sheets, hints and overlays
 
@@ -132,6 +137,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `breathing-halo` | Calm or meditative screens, focus timers, hero backdrops. | Behind dense text, where it competes with reading. | loop · 6000ms |
 | `equalizer` | Audio players, 'now playing' rows, podcast and live-stream indicators. | Implying real audio analysis; it's an indicator, not a visualiser. | loop · 1100ms · JS |
 | `floating-particles` | Night-themed heroes, calm/meditation screens, game menus. | Productivity screens; peripheral motion competes for attention. | loop · 9s |
+| `foil-shimmer` | Collectible cards, membership passes and cover art. | Long reading surfaces or essential information that needs even contrast. | on-event · 260ms · JS |
 | `glitch-text` | Game titles, 404 pages, cyberpunk-styled heroes. | Body text, or anything for readers with vestibular sensitivity (it switches off under reduced motion). | loop · 2400ms |
 | `gradient-border` | One featured element: the recommended plan, a 'new' card, an AI input box. | More than one element per screen; it stops meaning 'look here'. | loop · 4s |
 | `hover-tilt` | Collectible cards, product shots, credit-card previews, portfolio covers. | Cards with dense text or forms; tilting text hurts readability. | on-event · 400ms · JS |

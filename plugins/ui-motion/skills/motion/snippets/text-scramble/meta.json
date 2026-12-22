@@ -1,0 +1,27 @@
+{
+  "id": "text-scramble",
+  "name": "Text scramble",
+  "category": "playful",
+  "summary": "A sample identifier resolves one character at a time from flickering glyphs.",
+  "useWhen": "Revealing a new game seed or a playful room name.",
+  "avoidWhen": "Secrets, verification codes or text needed immediately.",
+  "trigger": "on-event",
+  "duration": "480ms",
+  "easing": "linear",
+  "tags": [
+    "text",
+    "scramble",
+    "code",
+    "reveal",
+    "random"
+  ],
+  "usage": "Supply your own display values. The example rotates sample codes and has no security function. Only the final value is announced.",
+  "credit": [
+    {
+      "project": "dqnamo · Scramble Text",
+      "url": "https://www.dqnamo.com/lab/scramble-text"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-22"
+}

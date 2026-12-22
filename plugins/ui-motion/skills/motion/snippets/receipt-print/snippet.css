@@ -1,0 +1,13 @@
+.ux-receipt-print { width: 202px; text-align: center; color: #292721; font: 13px monospace; }
+.ux-receipt-print button { width: 100%; height: 46px; cursor: pointer; border: 0; border-radius: 14px 14px 6px 6px; background: linear-gradient(#404448,#202326); color: white; font: 600 14px system-ui; }
+.ux-receipt-print button span { color: #aff69b; }
+.ux-receipt-print .slot { overflow: hidden; margin: -4px 10px 0; border-top: 5px solid #121311; padding: 0 6px 6px; }
+.ux-receipt-print .paper { padding: 15px 12px; background: linear-gradient(#c6c0ae,#fffaea 10%); box-shadow: 0 2px 5px #261a1026; }
+.ux-receipt-print strong { letter-spacing: 2px; }
+.ux-receipt-print small { display: block; margin: 4px 0 12px; }
+.ux-receipt-print .paper div { display: flex; justify-content: space-between; margin-top: 5px; }
+.ux-receipt-print .paper div:last-of-type { border-top: 1px dashed; padding-top: 6px; }
+.ux-receipt-print em { display: inline-block; color: #17644b; border: 2px solid; padding: 2px 9px; margin-top: 9px; transform: rotate(-7deg); }
+.ux-receipt-print.print .paper { animation: ux-receipt-print-feed var(--ux-dur,620ms) steps(6,end); }
+@keyframes ux-receipt-print-feed { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { .ux-receipt-print.print .paper { animation: none; } }
