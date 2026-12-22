@@ -6,8 +6,8 @@
 .ux-card-fan button:nth-child(2) { --a: -6deg; }
 .ux-card-fan button:nth-child(4) { --a: 6deg; }
 .ux-card-fan button:last-child { --a: 12deg; }
-.ux-card-fan span { position: absolute; inset: 33px 0 auto; font-size: 42px; text-align: center; }
-.ux-card-fan button:hover, .ux-card-fan button:focus-visible { --lift: -18px; z-index: 2; }
-.ux-card-fan button[aria-pressed=true] { --lift: -52px; z-index: 1; background: #ffefba; }
-.ux-card-fan button:focus-visible { outline: 3px solid #3056aa; z-index: 3; }
+.ux-card-fan span { position: absolute; inset: 26px 0 auto; font-size: 36px; text-align: center; }
+.ux-card-fan button:hover, .ux-card-fan button:focus-visible { --lift: -18px; }
+.ux-card-fan button[aria-pressed=true] { --lift: -72px; background: #ffefba; }
+.ux-card-fan button:focus-visible { outline: 3px solid #3056aa; }
 @media (prefers-reduced-motion: reduce) { .ux-card-fan button { transition: none; } }
