@@ -8,6 +8,7 @@
 // Output shows the URL without credentials, query string or fragment (they can hold tokens);
 // pass --show-url to print it in full. Chrome always runs sandboxed unless you pass --no-sandbox,
 // which Chrome needs when running as root (for example in a container). Only use it for pages you trust.
+import { supplemental } from './interaction.js';
 import { score, verdicts } from './score.js';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -25,6 +26,14 @@ const CHROME = opt('--chrome', process.env.CHROME_PATH);
 const JSON_OUT = flag('--json');
 const SHOW_URL = flag('--show-url');
 const NO_SANDBOX = flag('--no-sandbox');
+const probes = {
+  narrow: flag('--narrow'), drawer: opt('--drawer'), panel: opt('--panel'),
+  selection: opt('--selection'), disclosure: opt('--disclosure'), tabs: TABS,
+};
+if (!!probes.drawer !== !!probes.panel) {
+  console.error('--drawer and --panel must be provided together.');
+  process.exit(2);
+}
 const target = argv.find((a) => !a.startsWith('--'));
 if (!target || ![VW, VH, TABS].every(n => Number.isSafeInteger(n) && n > 0) || !Number.isFinite(CPU) || CPU < 1) { console.error('usage: feel-check.js <url | file.html> [--viewport WxH] [--cpu n] [--tabs n] [--json] [--show-url] [--no-sandbox]'); process.exit(2); }
 if (process.getuid?.() === 0 && !NO_SANDBOX) {
@@ -75,6 +84,13 @@ async function launch() {
 // every focusable element's unfocused style so focus can be compared against it later.
 const OBSERVE = `(() => {
   const f = window.__feel = { cls: 0, shifts: [], longTasks: [] };
+  f.started = [];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.addEventListener('animationstart', e => {
+      const anim = e.target.getAnimations().find(a => a.animationName === e.animationName);
+      if (anim?.effect?.getComputedTiming().iterations === Infinity && !f.started.includes(e.animationName) && f.started.length < 12) f.started.push(e.animationName);
+    }, true);
+  }
   const po = (type, fn) => { try { if (!PerformanceObserver.supportedEntryTypes.includes(type)) return; new PerformanceObserver((l) => l.getEntries().forEach(fn)).observe({ type, buffered: true }); f[type] = true; } catch {} };
   po('layout-shift', (e) => { if (!e.hadRecentInput) { f.cls += e.value; for (const s of e.sources || []) if (s.node && s.node.nodeType === 1) f.shifts.push(s.node.tagName.toLowerCase() + (s.node.id ? '#' + s.node.id : s.node.classList[0] ? '.' + s.node.classList[0] : '')); } });
   po('longtask', (e) => f.longTasks.push(Math.round(e.duration)));
@@ -84,13 +100,18 @@ const SNAP = `(() => {
   const FOC = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[tabindex]:not([tabindex="-1"]),[contenteditable=""],[contenteditable=true]';
   const sig = (el) => { const s = getComputedStyle(el); return [s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0 ? s.outlineStyle + s.outlineWidth + s.outlineColor : '', s.boxShadow, s.borderColor, s.backgroundColor, s.color, s.textDecorationLine, s.transform].join('|'); };
   window.__feelSig = sig;
-  window.__feelBase = new Map([...document.querySelectorAll(FOC)].map((e) => [e, sig(e)]));
+  const base = window.__feelBase = new Map();
+  for (const el of document.querySelectorAll(FOC)) {
+    for (let p = el, depth = 0; p && depth < 4; p = p.parentElement, depth++) {
+      if (!base.has(p)) base.set(p, sig(p));
+    }
+  }
 })();`;
 
 const INSPECT = `(() => {
   const vis = (el) => { const r = el.getBoundingClientRect(); const s = getComputedStyle(el); return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05; };
   const label = (el) => el.tagName.toLowerCase() + (el.id ? '#' + el.id : '') + [...el.classList].slice(0, 2).map((c) => '.' + c).join('') + (el.textContent.trim() ? ' "' + el.textContent.trim().slice(0, 24) + '"' : '');
-  const name = (el) => (el.getAttribute('aria-label') || '').trim() || (el.getAttribute('aria-labelledby') && [...el.getAttribute('aria-labelledby').split(' ')].map((i) => document.getElementById(i)?.textContent || '').join(' ').trim()) || el.textContent.trim() || el.getAttribute('title') || [...el.querySelectorAll('img[alt],svg title')].map((i) => i.getAttribute?.('alt') || i.textContent).join(' ').trim() || (el.labels && [...el.labels].map((l) => l.textContent).join(' ').trim()) || el.getAttribute('placeholder') || el.value || '';
+  const name = (el) => (el.getAttribute('aria-label') || '').trim() || (el.getAttribute('aria-labelledby') && [...el.getAttribute('aria-labelledby').split(' ')].map((i) => document.getElementById(i)?.textContent || '').join(' ').trim()) || (!el.matches('input,textarea,select') && el.textContent.trim()) || el.getAttribute('title') || [...el.querySelectorAll('img[alt],svg title')].map((i) => i.getAttribute?.('alt') || i.textContent).join(' ').trim() || (el.labels && [...el.labels].map((l) => l.textContent).join(' ').trim()) || (el.matches('input[type=button],input[type=submit],input[type=reset]') && el.value) || (el.type === 'image' && el.alt) || '';
   const CTRL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[role=tab],[role=menuitem],[role=switch],[role=checkbox]';
   const ctrls = [...document.querySelectorAll(CTRL)].filter(vis);
   const unnamed = ctrls.filter((e) => !name(e)).map(label);
@@ -111,8 +132,11 @@ const FOCUS_STEP = `(() => {
   const base = window.__feelBase?.get(el);
   const now = window.__feelSig(el);
   let changed = base === undefined ? null : base !== now;
-  // A ring drawn by a wrapper (:focus-within) counts too.
-  if (changed === false) for (let p = el.parentElement, i = 0; p && i < 3; p = p.parentElement, i++) { const s = getComputedStyle(p); if ((s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0) || (s.boxShadow !== 'none' && p.matches(':focus-within'))) { changed = true; break; } }
+  if (changed === false) {
+    for (let p = el.parentElement, i = 0; p && i < 3; p = p.parentElement, i++) {
+      if (window.__feelBase.has(p) && window.__feelBase.get(p) !== window.__feelSig(p)) { changed = true; break; }
+    }
+  }
   const offscreen = r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth;
   const hidden = r.width === 0 || r.height === 0 || getComputedStyle(el).visibility === 'hidden';
   return { label, changed, hidden, offscreen, key: label + Math.round(r.top) + Math.round(r.left) };
@@ -161,17 +185,19 @@ async function run() {
     if (!(await re)) throw new Error('reduced motion reload timed out');
     await new Promise((r) => setTimeout(r, 1500));
     const loops = await evalv(ANIMS);
+    const started = await evalv('window.__feel.started');
+    const extra = await supplemental(send, evalv, probes, started.filter(name => !loops.some(loop => loop.endsWith(' ' + name))));
     await cdp.send('Target.closeTarget', { targetId });
-    return { page, steps, loops };
+    return { page, steps, loops, extra };
   } finally { cdp.close(); try { rmSync(tmp, { recursive: true, force: true }); } catch {} }
 }
 
 
 try {
-  const res = await run();
+  const { extra, ...res } = await run();
   const v = verdicts(res, VW, CPU);
   const summary = score(v);
-  if (JSON_OUT) console.log(JSON.stringify({ url: SHOWN_URL, viewport: `${VW}x${VH}`, cpu: CPU, tabs: TABS, score: summary, checks: v, raw: res }, null, 2));
+  if (JSON_OUT) console.log(JSON.stringify({ url: SHOWN_URL, viewport: `${VW}x${VH}`, cpu: CPU, tabs: TABS, score: summary, checks: v, supplemental: extra, raw: res }, null, 2));
   else {
     console.log(`feel-check ${SHOWN_URL}  (${VW}×${VH}, ${CPU}× CPU)\n`);
     console.log(`Browser score (${summary.version}): ${summary.value ?? 'N/A'}/100 · ${summary.earned} points · ${summary.measured}/${summary.total} dimensions measured · up to ${TABS} tabs`);
@@ -180,10 +206,15 @@ try {
       for (const i of c.items.slice(0, 5)) console.log(`    ${i}`);
       if (c.items.length > 5) console.log(`    …and ${c.items.length - 5} more`);
     }
-    const fails = v.filter((c) => c.level === 'fail').length, warns = v.filter((c) => c.level === 'warn').length;
-    console.log(`\n${fails ? 'FAIL' : warns ? 'WARN' : 'PASS'}: ${fails} fail, ${warns} warn, ${v.filter(c => c.level === 'pass').length} pass, ${v.filter(c => c.level === 'skip').length} skipped`);
+    for (const c of extra) {
+      console.log('Supplemental ' + c.level + ' · ' + c.check + ': ' + c.detail);
+      for (const item of c.items || []) console.log('    ' + item);
+    }
+    const all = [...v, ...extra];
+    const fails = all.filter((c) => c.level === 'fail').length, warns = all.filter((c) => c.level === 'warn').length;
+    console.log(`\n${fails ? 'FAIL' : warns ? 'WARN' : 'PASS'}: ${fails} fail, ${warns} warn, ${all.filter(c => c.level === 'pass').length} pass, ${all.filter(c => c.level === 'skip').length} skipped`);
   }
-  process.exit(v.some((c) => c.level === 'fail') ? 1 : 0);
+  process.exit([...v, ...extra].some((c) => c.level === 'fail') ? 1 : 0);
 } catch (e) {
   console.error(`feel-check failed: ${e.message}`);
   process.exit(2);

@@ -33,3 +33,14 @@ Run the [example fixtures](../../tests/fixtures/ui-feel) from the repository roo
 node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js tests/fixtures/ui-feel/bad.html
 node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js tests/fixtures/ui-feel/good.html
 ```
+
+## Interaction probes
+
+To check a known modal navigation menu on a trusted test page, run this from the repository root. Replace both selectors with the page's own selectors.
+
+```sh
+node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js http://localhost:3000 \
+  --narrow --drawer '.mobile-menu-toggle' --panel '.mobile-drawer' --json
+```
+
+The drawer probe clicks one button. Use only a confirmed menu opener, never a submit or destructive action. See the [probe reference](skills/feel-audit/references/scoring.md#supplemental-probes) for coverage and limitations.

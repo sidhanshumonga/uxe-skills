@@ -24,8 +24,19 @@ Other measured results pass. No visible controls skips names and targets. Keyboa
 2. Run three times per configuration. Report the median score, observed range and any intermittent failures. Keep failures visible even if the median improves. Compare the same rubric version and measured rows before and after a change.
 3. Inspect the page 2.5 seconds after load. Shift is the sum of observed shifts excluding recent input. Blocking sums the excess over 50 ms per rounded long task since navigation. These are short lab samples rather than field Web Vitals. Check for infinite animations 1.5 seconds after the reduced-motion reload.
 
-Name detection uses DOM hints including placeholders. Target checks generally sample the first three viewport heights, exempt inline links in longer text and labeled native checkboxes/radios. Focus checks compare selected styles and can miss custom indicators. The top document sample does not audit iframe content. Confirm findings manually using [the remediation guide](checks.md).
+Name detection uses DOM hints such as associated labels and ARIA names. Target checks generally sample the first three viewport heights, exempt inline links in longer text and labeled native checkboxes/radios. Focus checks compare selected styles and can miss custom indicators. The top document sample does not audit iframe content. Confirm findings manually using [the remediation guide](checks.md).
 
 ## Worked example
 
 The bundled bad.html fixture can fail keyboard, names and layout, warn on targets and motion, and pass both load checks. That gives 0 + 0 + 0.5 + 0 + 1 + 1 + 0.5 = 3 out of 7, or 43/100. Fixing several layout problems can earn at most one point. The companion good.html can reach 100/100. Timings vary by machine.
+
+## Supplemental probes
+
+The JSON `supplemental` array and human-readable output include these findings separately. A supplemental failure also exits 1. A score of 100 can coexist with a failing drawer. The seven scoring groups and thresholds stay fixed.
+
+- Early motion is automatic. During the reduced-motion reload, the checker records infinite CSS animations that start but no longer appear at the 1.5 second sample. Review transient loaders. Finite transitions and JavaScript-driven motion require separate inspection.
+- `--narrow` resizes the reloaded tab to 320×720 and checks document width after 500 ms. More than one extra pixel fails. This is a resize check, not a fresh navigation. Run `--viewport 320x720` separately for initial-load behavior.
+- `--drawer SELECTOR --panel SELECTOR` runs after reload, before resizing, and only on explicit request. It focuses and clicks one visible, enabled, non-form button. It checks that a collapsed modal opens, updates aria-expanded, moves focus inside, keeps Tab within the panel up to the configured limit and closes on Escape with focus restored. It allows 400 ms for each state change. A browser-chrome stop reported as body is ignored. Invalid selectors may cause a tool error. An absent or unsafe trigger skips the probe. Use only on a trusted, non-destructive menu. A normal inline disclosure does not require focus containment.
+- `--selection '.filters button'` checks for aria-selected, aria-pressed or aria-checked. `--disclosure '.faq button'` checks aria-expanded. Scope each selector to relevant controls. These are state-presence checks, not checks of behavior or keyboard bindings.
+
+Detector changes in plugin 0.4.0 can change scores on existing pages. The name heuristic no longer treats a field's placeholder, typed value or list of options as a label. Focus compares ancestor styles before and after focus, including border changes, instead of assuming any static wrapper shadow is a focus ring. Compare the same plugin revision when evaluating a fix.
