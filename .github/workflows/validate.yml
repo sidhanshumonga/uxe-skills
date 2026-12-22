@@ -46,7 +46,7 @@ jobs:
           echo "Measuring: $ids"
           node scripts/perf-catalog.mjs $ids
       - name: Test ui-feel scoring and thresholds
-        run: node --test tests/feel-score.test.mjs
+        run: node --test tests/feel-score.test.mjs tests/interaction.test.mjs
       - name: Test the checkers of every plugin on their fixtures
         env:
           CHROME_PATH: /usr/bin/google-chrome

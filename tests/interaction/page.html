@@ -1,0 +1,32 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  button, input { min-height: 44px; font-size: 16px; }
+  input { outline: none }
+  label:focus-within { box-shadow: 0 0 0 3px blue }
+  .early { animation: spin 1s infinite }
+  @keyframes spin { to { transform: rotate(360deg) } }
+  @media(max-width:330px) { .wide { width: 410px } }
+</style>
+<label>Title <input></label>
+<button id="toggle" aria-expanded="false">Open</button>
+<dialog><button id="close">Close</button><a href="#test">Next</a></dialog>
+<button id="mode" aria-pressed="false">Mode</button>
+<script>
+  const trigger = document.querySelector('#toggle');
+  const panel = document.querySelector('dialog');
+  if (location.pathname.endsWith("broken.html")) {
+    document.querySelector('label').outerHTML = '<input placeholder="Title" value="Draft">';
+    document.querySelector('#mode').removeAttribute('aria-pressed');
+    document.body.className = 'wide';
+    trigger.removeAttribute('aria-expanded');
+    trigger.onclick = () => panel.setAttribute('open', '');
+    const loader = document.createElement('div');
+    loader.className = 'early';
+    document.body.append(loader);
+    setTimeout(() => loader.remove(), 700);
+  } else {
+    trigger.onclick = () => { panel.showModal(); trigger.setAttribute('aria-expanded','true'); };
+    panel.onclose = () => trigger.setAttribute('aria-expanded','false');
+  }
+</script>
