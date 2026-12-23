@@ -17,4 +17,4 @@ AI-generated forms usually work and still lose people: placeholders instead of l
 node plugins/ui-forms/skills/forms/scripts/lint-forms.js src/
 ```
 
-The linter reads HTML, JSX, Vue and Svelte markup. It checks labels, `autocomplete`, input types and `inputmode`, disabled submit buttons and keystroke validation.
+The linter reads HTML, JSX, Vue and Svelte markup. It checks labels, `autocomplete`, input types and `inputmode`, disabled submit buttons and keystroke validation. It skips fields nobody can see or reach (honeypots, `hidden` and `display: none` inputs) and markup inside comments.

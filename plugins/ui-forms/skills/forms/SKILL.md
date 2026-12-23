@@ -58,6 +58,7 @@ Also: help text goes under the label, linked with `aria-describedby`. Size input
 - Required fields use `required` (or `aria-required="true"`) and say so in the label text.
 - Error and success messages that appear after submit are announced (move focus, or a polite live region).
 - Touch targets are at least 24×24 px (44×44 recommended on touch).
+- Spam honeypots are hidden from everyone: `aria-hidden="true"`, `tabIndex={-1}`, `autocomplete="off"`, moved off-screen, and no label. A file input opened by a button can be `display: none` if the button has a clear name.
 
 ## 7. Build it
 

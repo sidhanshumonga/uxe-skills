@@ -27,17 +27,46 @@ export function findTags(src, names) {
     }
     const raw = src.slice(m.index, i + 1);
     const attrs = new Map();
-    for (const a of raw.slice(m[0].length).matchAll(/([:@\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?/g))
-      attrs.set(a[1].replace(/^[:@]|^v-bind:/, ''), a[2] === undefined ? true : a[2].replace(/^["'{]|["'}]$/g, ''));
-    out.push({ tag: m[1], attrs, raw, index: m.index });
+    const exprs = new Set(); // attributes whose value is an expression ({x}, :x, {`x`}), not a literal
+    for (const a of raw.slice(m[0].length).matchAll(/([:@\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?/g)) {
+      const key = a[1].replace(/^[:@]|^v-bind:/, '');
+      attrs.set(key, a[2] === undefined ? true : a[2].replace(/^["'{]|["'}]$/g, ''));
+      const constant = /^\{\s*(?:(["'])[^"'`{}]*\1|true|false|-?\d+)\s*\}$/.test(a[2] ?? ''); // {"email"}, {true}, {-1}
+      if (a[2] !== undefined && !constant && (a[2][0] === '{' || /^(:|v-bind:)/.test(a[1]))) exprs.add(key);
+      else if (constant) attrs.set(key, a[2].replace(/^\{\s*["']?|["']?\s*\}$/g, ''));
+    }
+    out.push({ tag: m[1], attrs, exprs, raw, index: m.index });
   }
   return out;
 }
 
 const get = (t, ...names) => { for (const n of names) if (t.attrs.has(n)) return t.attrs.get(n); return undefined; };
+// The literal value of the first attribute present, or '' when it is an expression we can't read.
+const literal = (t, ...names) => { for (const n of names) if (t.attrs.has(n)) return t.exprs.has(n) ? '' : String(t.attrs.get(n)); return ''; };
+
+// Fields nobody can see or reach: honeypots (aria-hidden + tabIndex -1) and display:none inputs
+// such as a file picker opened by a labelled button. They are out of the accessibility tree, so
+// they need no label, and autocomplete="off" on a honeypot is correct. Heuristic: only obvious
+// static markers count; a Tailwind "hidden" with a responsive "md:block" still gets checked.
+function hiddenFromEveryone(t) {
+  if (t.attrs.has('hidden') && !t.exprs.has('hidden') && t.attrs.get('hidden') !== 'false') return true;
+  const style = String(get(t, 'style') ?? '');
+  if (/display\s*:\s*["']?none|visibility\s*:\s*["']?hidden/.test(style)) return true;
+  const cls = String(literal(t, 'className', 'class')).split(/\s+/);
+  if (cls.includes('hidden') && !cls.some((c) => /^[\w-]+:(block|inline|inline-block|flex|inline-flex|grid|inline-grid|table|contents|flow-root)$/.test(c))) return true;
+  const ariaHidden = literal(t, 'aria-hidden', 'ariaHidden');
+  const tab = literal(t, 'tabIndex', 'tabindex').trim();
+  return ariaHidden === 'true' && tab === '-1';
+}
+// autocomplete applies to inputs that take a text or numeric value (MDN), not to these.
+const NO_AUTOFILL_TYPES = /^(checkbox|radio|file|range|color)$/;
 
 export function lintSource(src, file = '<input>') {
-  const text = src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' ')).replace(/\{\/\*[\s\S]*?\*\/\}/g, (c) => c.replace(/[^\n]/g, ' '));
+  // Blank out comments (keeping line numbers) so markup mentioned in them isn't linted. JS comments
+  // count only when they start a line, so "https://" in strings and "src/**/*.ts" globs survive.
+  const blank = (c) => c.replace(/[^\n]/g, ' ');
+  const text = src.replace(/<!--[\s\S]*?-->/g, blank).replace(/\{\/\*[\s\S]*?\*\/\}/g, blank)
+    .replace(/^[ \t]*\/\*[\s\S]*?\*\//gm, blank).replace(/^[ \t]*\/\/.*$/gm, blank);
   const issues = [];
   const at = (i) => text.slice(0, i).split('\n').length;
   const add = (level, t, msg) => issues.push({ level, file, line: at(t.index), msg });
@@ -45,8 +74,9 @@ export function lintSource(src, file = '<input>') {
 
   for (const t of findTags(text, ['input', 'select', 'textarea'])) {
     const type = String(get(t, 'type') ?? (t.tag === 'input' ? 'text' : t.tag)).toLowerCase();
-    if (/[{$]/.test(type)) continue; // dynamic type: can't judge
-    const name = String(get(t, 'name', 'id') ?? '').toLowerCase();
+    if (t.exprs.has('type') || /[{$]/.test(type)) continue; // dynamic type: can't judge
+    if (hiddenFromEveryone(t)) continue;
+    const name = literal(t, 'name', 'id').toLowerCase();
     const id = get(t, 'id');
     // 1. Label
     if (!NO_LABEL_TYPES.test(type) && !t.attrs.has('{...') && !/\{\s*\.\.\./.test(t.raw)) {
@@ -59,7 +89,7 @@ export function lintSource(src, file = '<input>') {
         else add('error', t, `<${t.tag}${name ? ` "${name}"` : ''}> has no label. Add a <label for> / htmlFor, wrap it in <label>, or use aria-label for icon-only search fields.`);
       }
     }
-    if (t.tag !== 'input' || NO_LABEL_TYPES.test(type)) continue;
+    if (t.tag !== 'input' || NO_LABEL_TYPES.test(type) || NO_AUTOFILL_TYPES.test(type)) continue;
     const ac = get(t, 'autocomplete', 'autoComplete');
     // 2. Type and inputmode
     if (type === 'number' && /(zip|postal|phone|tel|mobile|otp|code|pin|card|cvc|cvv|account|ssn)/.test(name))
@@ -97,9 +127,10 @@ export function lintSource(src, file = '<input>') {
   return issues;
 }
 
-function walk(p, out) {
-  const st = statSync(p);
-  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f), out); }
+function walk(p, out, top = true) {
+  let st;
+  try { st = statSync(p); } catch (e) { if (top) throw e; return out; } // skip dangling symlinks inside a tree
+  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f), out, false); }
   else if (EXT.has(extname(p)) && !/\.(test|spec|stories)\.[jt]sx?$/.test(p)) out.push(p);
   return out;
 }
