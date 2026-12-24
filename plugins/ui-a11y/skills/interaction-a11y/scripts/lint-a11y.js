@@ -44,6 +44,10 @@ function findTags(src, names) {
 const has = (t, ...n) => n.some((x) => t.attrs.has(x));
 const val = (t, n) => (t.attrs.has(n) ? String(t.attrs.get(n)) : undefined);
 const spread = (t) => /\{\s*\.\.\./.test(t.raw);
+// A handler whose whole body is stopPropagation(), preventDefault() or moving focus to another
+// element performs no action a keyboard user could miss (the focus target is reachable by Tab).
+const INERT_HANDLER = /^\s*(?:\(\s*[\w$]*\s*(?::[^)]*)?\)|[\w$]+)\s*=>\s*(?:\{\s*)?(?:[\w$.?]+\.(?:stopPropagation|preventDefault|focus)\(\)\s*;?\s*)+\}?\s*$/;
+const LITERAL_TRUE = (v) => v === 'true' || v === '' || v === 'disabled';
 
 export function lintMarkup(src, file = '<input>') {
   const text = src.replace(/<!--[\s\S]*?-->/g, (c) => c.replace(/[^\n]/g, ' ')).replace(/\{\/\*[\s\S]*?\*\/\}/g, (c) => c.replace(/[^\n]/g, ' '));
@@ -54,6 +58,8 @@ export function lintMarkup(src, file = '<input>') {
   // Click handlers on non-interactive elements.
   for (const t of findTags(text, ['div', 'span', 'li', 'td', 'tr', 'img', 'svg', 'p', 'section', 'article'])) {
     if (!has(t, 'onclick', 'v-on:click', 'on:click', 'click') || spread(t)) continue;
+    const handler = val(t, 'onclick') ?? val(t, 'v-on:click') ?? val(t, 'on:click') ?? val(t, 'click');
+    if (handler && INERT_HANDLER.test(handler)) continue;
     const role = val(t, 'role');
     if (/^(dialog|alertdialog|presentation|none|document|application)$/.test(role ?? '')) continue; // usually stopPropagation on a panel
     const backdrop = (t.raw.endsWith('/>') && t.tag === 'div') || /backdrop|overlay|scrim|underlay/i.test(t.raw);
@@ -94,14 +100,17 @@ export function lintMarkup(src, file = '<input>') {
   }
   // Focusable elements hidden from assistive tech, positive tabindex, autofocus.
   for (const t of findTags(text, ['button', 'a', 'input', 'select', 'textarea', 'Button', 'Link'])) {
-    if (/^true$/.test(val(t, 'aria-hidden') ?? '') && !/^-1$/.test(val(t, 'tabindex') ?? '')) add('error', t, `aria-hidden on a focusable <${t.tag}>: keyboard users reach it but screen readers can't see it. Remove aria-hidden or make it unfocusable.`);
+    // A natively disabled control isn't focusable, so aria-hidden on it hides nothing a keyboard user can reach.
+    const disabled = !/^(a|Link)$/.test(t.tag) && LITERAL_TRUE(val(t, 'disabled'));
+    if (/^true$/.test(val(t, 'aria-hidden') ?? '') && !/^-1$/.test(val(t, 'tabindex') ?? '') && !disabled) add('error', t, `aria-hidden on a focusable <${t.tag}>: keyboard users reach it but screen readers can't see it. Remove aria-hidden or make it unfocusable.`);
   }
   for (const m of text.matchAll(/tab[iI]ndex\s*=\s*\{?\s*["']?([1-9]\d*)/g)) issues.push({ level: 'warn', file, line: at(m.index), msg: `tabindex="${m[1]}" overrides the natural tab order. Use 0 or -1 and fix the DOM order instead.` });
   for (const m of text.matchAll(/\b(autoFocus|autofocus)\b(?!\s*=\s*\{?\s*false)/g)) issues.push({ level: 'info', file, line: at(m.index), msg: 'autofocus is fine inside a dialog that just opened; on page load it skips content for screen-reader users.' });
   // Zoom disabled.
   for (const m of text.matchAll(/<meta[^>]+name=["']viewport["'][^>]*>/g)) if (/user-scalable\s*=\s*(no|0)|maximum-scale\s*=\s*1(\.0)?\b/.test(m[0])) issues.push({ level: 'error', file, line: at(m.index), msg: 'The viewport meta disables zoom. Remove user-scalable=no and maximum-scale=1.' });
   // Document language.
-  for (const m of text.matchAll(/<html(?![^>]*\blang\s*=)[^>]*>/g)) issues.push({ level: 'warn', file, line: at(m.index), msg: '<html> has no lang. Screen readers need it to pick a voice: <html lang="en">.' });
+  // Skip "<html" inside strings, template literals and regexes (HTML built or parsed in code).
+  for (const m of text.matchAll(/(^|[^`'"\\/|\w])<html(?=[\s>])(?![^>]*\blang\s*=)[^>]*>/g)) issues.push({ level: 'warn', file, line: at(m.index + m[1].length), msg: '<html> has no lang. Screen readers need it to pick a voice: <html lang="en">.' });
   // Positive cases for CSS inside the markup file.
   issues.push(...lintStyle(text, file, true));
   return issues;
@@ -121,9 +130,10 @@ export function lintStyle(src, file = '<input>', embedded = false) {
   return issues;
 }
 
-function walk(p, out) {
-  const st = statSync(p);
-  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f), out); }
+function walk(p, out, top = true) {
+  let st;
+  try { st = statSync(p); } catch (e) { if (top) throw e; return out; } // skip dangling symlinks inside a tree
+  if (st.isDirectory()) { for (const f of readdirSync(p)) if (!SKIP.has(f)) walk(join(p, f), out, false); }
   else if ((MARKUP.has(extname(p)) || STYLE.has(extname(p))) && !/\.(test|spec|stories)\.[jt]sx?$/.test(p)) out.push(p);
   return out;
 }
