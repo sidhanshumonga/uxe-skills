@@ -1,4 +1,5 @@
-# uxe-skills: CSS micro-interactions and motion skills for AI coding agents
+# UXE Skills · UI engineering for AI coding agents
+
 
 [![Live gallery](https://img.shields.io/badge/live%20gallery-uxe.fyi%2Fskills-FF3D88)](https://www.uxe.fyi/skills)
 [![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-0B0B0A)](#install)
@@ -6,13 +7,13 @@
 [![Validate](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/sidhanshumonga/uxe-skills/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-2EBD85)](LICENSE)
 
-[![ui-motion: 100+ measured micro-interactions for Claude Code, Codex and Cursor](.github/assets/social-preview.png)](https://www.uxe.fyi/skills)
+[![Eight open-source plugins for UX engineering](.github/assets/agent-skills.png)](https://www.uxe.fyi/agent-skills?utm_source=uxe-skills)
 
-**Skills and plugins that make AI-built UIs feel crafted.** Eight free, open-source plugins cover motion, loading and empty states, forms, interaction accessibility, optimistic UI, microcopy, haptics and a feel audit, each with a checker your agent runs on its own work. The biggest, `ui-motion`, is a free, open-source, growing library of 100+ UI animations, from toasts, bottom sheets and skeleton loaders to a 3D dice roll, a split-flap clock, View Transitions morphs and a spotlight grid. It ships as a Claude Code plugin and an open Agent Skill, so your coding agent can add polished, accessible motion instead of generic fades. From [uxe.fyi](https://www.uxe.fyi).
+**Catch the details a working UI can still miss.** Give your agent eight plugins for motion, forms, accessibility, loading states, optimistic updates, copy, haptics and interface audits. Run the checkers against your own work.
 
-AI agents write working UI quickly, but the motion comes out generic: the same fade, the wrong duration, `transition: all`, and no reduced-motion handling. This repo gives your agent taste it can actually apply: a vetted library of micro-interactions (many lifted from shipped products, every one linted and performance-measured), the rules behind them, and a linter that catches janky motion the moment it's written.
-
-**See every animation live → [uxe.fyi/skills](https://www.uxe.fyi/skills)**
+- [Choose a plugin and copy an install command](https://www.uxe.fyi/agent-skills?utm_source=uxe-skills#plugins)
+- [Try 100+ measured micro-interactions](https://www.uxe.fyi/skills)
+- [Compare two sample audit reports](https://www.uxe.fyi/agent-skills?utm_source=uxe-skills#method) or [browse individual skills](https://skills.sh/sidhanshumonga/uxe-skills)
 
 ## Install
 
@@ -251,3 +252,5 @@ Requests and submissions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Ne
 ## License
 
 [MIT](LICENSE) © Sidhanshu Monga. Use the snippets anywhere. Credit is appreciated but not required.
+
+[Directory listings, screenshots, demo recordings and install verification](docs/distribution.md)
