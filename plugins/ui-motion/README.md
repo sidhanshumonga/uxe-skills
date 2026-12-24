@@ -2,6 +2,8 @@
 
 Purposeful, accessible UI motion for AI coding agents. The plugin bundles a growing library of 100+ micro-interactions, the first ones lifted from shipped projects and every one linted and performance-measured (feedback, loading, entrances, surfaces, ambient and playful), the timing and performance rules behind them, and a lint hook that flags layout-triggering animations and missing `prefers-reduced-motion` handling right after Claude edits a file.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

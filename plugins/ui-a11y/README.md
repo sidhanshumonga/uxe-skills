@@ -2,6 +2,8 @@
 
 Accessibility for the parts of a UI people *operate*: focus, keyboard, names, targets and announcements. AI agents routinely ship `div` buttons, icon buttons with no name, `outline: none` with nothing in its place, and dialogs that leave focus behind. This plugin teaches your agent the interaction rules and lints for the common mistakes right after each edit.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

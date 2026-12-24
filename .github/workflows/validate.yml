@@ -45,8 +45,8 @@ jobs:
           if [ -z "$ids" ]; then echo "No snippets changed: nothing to measure."; exit 0; fi
           echo "Measuring: $ids"
           node scripts/perf-catalog.mjs $ids
-      - name: Test ui-feel scoring and thresholds
-        run: node --test tests/feel-score.test.mjs tests/interaction.test.mjs
+      - name: Test directory assets and ui-feel checks
+        run: node --test tests/directory.test.mjs tests/feel-score.test.mjs tests/interaction.test.mjs
       - name: Test the checkers of every plugin on their fixtures
         env:
           CHROME_PATH: /usr/bin/google-chrome

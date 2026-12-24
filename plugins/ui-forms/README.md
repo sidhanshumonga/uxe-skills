@@ -2,6 +2,8 @@
 
 AI-generated forms usually work and still lose people: placeholders instead of labels, errors on the first keystroke, a disabled submit button that never says why, no autofill, and the wrong keyboard on phones. This plugin gives your agent the rules for forms people finish, and a linter that catches the common mistakes as they are written.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

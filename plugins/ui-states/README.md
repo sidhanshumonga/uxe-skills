@@ -2,6 +2,8 @@
 
 Every view that waits on data has at least four states: loading, empty, error and loaded. AI agents usually build the loaded one and leave the rest to chance. This plugin gives your agent the rules for the other three and a scanner that finds views that skip them.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

@@ -1,5 +1,6 @@
 {
   "name": "ui-copy",
+  "icon": "./.claude-plugin/icon.png",
   "version": "0.1.1",
   "description": "Interface microcopy for AI-built UIs: buttons that name the result, errors that say how to fix it, empty states that point to the next step, confirmations that name the consequence, and consistent terms and casing. Includes a copy linter and an audit command.",
   "author": {

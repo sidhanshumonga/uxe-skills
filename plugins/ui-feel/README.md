@@ -2,6 +2,8 @@
 
 `/ui-feel:feel-audit` answers "why does this feel off?" with evidence. It loads the page in headless Chrome at phone size, tabs through it like a keyboard user, and checks what static review can't see. It then reviews the code for states, forms, copy, motion and responsiveness, and returns one scorecard with the few fixes that matter most.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```
