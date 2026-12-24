@@ -6,7 +6,7 @@
     "name": "Sidhanshu Monga",
     "url": "https://uxe.fyi"
   },
-  "homepage": "https://www.uxe.fyi",
+  "homepage": "https://www.uxe.fyi/agent-skills?utm_source=claude",
   "repository": "https://github.com/sidhanshumonga/uxe-skills",
   "license": "MIT",
   "keywords": ["ux", "forms", "validation", "autocomplete", "accessibility", "react-hook-form", "zod", "claude-code", "agent-skills"]
