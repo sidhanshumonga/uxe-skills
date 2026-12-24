@@ -2,6 +2,8 @@
 
 A well-placed haptic tap makes a toggle feel physical; a stray buzz on every scroll makes an app feel cheap. This plugin teaches your agent when haptics and sound earn their place, and how to use each platform's API without fighting the user's settings.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

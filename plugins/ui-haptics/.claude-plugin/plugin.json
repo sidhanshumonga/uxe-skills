@@ -1,5 +1,6 @@
 {
   "name": "ui-haptics",
+  "icon": "./.claude-plugin/icon.png",
   "version": "0.1.0",
   "description": "Haptic and sound feedback that helps instead of annoys: when a tap, tick or chime earns its place, the platform APIs for web, iOS (SwiftUI and UIKit), Android and React Native, and the rules for respecting mute, system settings and reduced motion.",
   "author": {

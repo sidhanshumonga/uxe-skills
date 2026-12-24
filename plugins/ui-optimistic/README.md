@@ -2,6 +2,8 @@
 
 Most actions succeed. Making the user wait for the server to say so is the single biggest reason an app feels slow. This plugin teaches your agent when to update the UI first, how to roll back honestly when a request fails, when to offer undo instead of a confirmation dialog, and how to build autosave people can trust.
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy)
+
 ## Install
 
 ```

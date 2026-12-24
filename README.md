@@ -15,6 +15,8 @@
 - [Try 100+ measured micro-interactions](https://www.uxe.fyi/skills)
 - [Compare two sample audit reports](https://www.uxe.fyi/agent-skills?utm_source=uxe-skills#method) or [browse individual skills](https://skills.sh/sidhanshumonga/uxe-skills)
 
+[Privacy policy](https://www.uxe.fyi/agent-skills/privacy) · [Claude Directory publisher checklist](docs/claude-directory.md)
+
 ## Install
 
 **Claude Code** (plugin, includes the auto-lint hook):
