@@ -12,20 +12,20 @@ As checked on 24 December 2026, the publisher is Community. The paid-plan requir
 
 ## Per-plugin checks
 
-Submit the public repository https://github.com/sidhanshumonga/uxe-skills with the folder below. Validate the merged main branch. The following describes source contents and preflight evidence, not approvals.
+Submit the public repository https://github.com/sidhanshumonga/uxe-skills with the folder below. Validate the merged main branch. Claude Directory preflight on commit `5585333` returned the following results. Every plugin supplied a recognized icon. The portal reports that Claude Code ignores the icon field at runtime. Validation is not approval.
 
 | Folder | Component | Review notes |
 | --- | --- | --- |
-| plugins/ui-haptics | Markdown guidance | Passed source validation before the icon change. Revalidate the new icon. |
+| plugins/ui-haptics | Markdown guidance | Passed with the new icon. Review the policy and publisher attestations before submitting. |
 | plugins/ui-feel | Node and Chrome audit | Community validation blocked scripts and flagged possible credential use. Inspect the current diagnostic and supply evidence before appealing. |
-| plugins/ui-motion | Linter, hook, browser checks and snippets | Review executable and snippet file types after organization verification. |
-| plugins/ui-a11y | Linter and hook | Disclose edited-file access. |
-| plugins/ui-forms | Linter and hook | Disclose edited-file access. |
-| plugins/ui-copy | Local linter | Review selected-file access. |
-| plugins/ui-states | Local scanner | Review selected-file access. |
-| plugins/ui-optimistic | Local scanner | Review selected-file access. |
+| plugins/ui-motion | Linter, hook, browser checks and snippets | Blocked on hooks, scripts and the network manifest field. Also flagged possible credential use, catalog inspection and lint script analysis. |
+| plugins/ui-a11y | Linter and hook | Blocked on hooks and scripts. Also flagged static analysis of the lint script. |
+| plugins/ui-forms | Linter and hook | Blocked on hooks and scripts. Also flagged static analysis of the lint script. |
+| plugins/ui-copy | Local linter | Blocked on script type. Review selected-file access. |
+| plugins/ui-states | Local scanner | Blocked on script type. Review selected-file access. |
+| plugins/ui-optimistic | Local scanner | Blocked on script type. Review selected-file access. |
 
-The seven code-bearing plugins contain files the Community validator restricts. Only ui-feel and ui-haptics were individually preflighted before these changes. Do not strip or rename scripts to get through validation.
+The seven code-bearing plugins contain files the Community validator restricts. Verification alone does not clear the additional refusal findings on ui-feel, ui-motion, ui-forms and ui-a11y. Investigate these against the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist) and seek human review if an automated finding is inaccurate. Do not strip or rename scripts to get through validation.
 
 ## Before saving or submitting
 
