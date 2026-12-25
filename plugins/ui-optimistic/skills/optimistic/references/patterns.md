@@ -51,18 +51,19 @@ const rename = useMutation({
 ## SWR
 
 ```ts
-await mutate(
-  updateTodo(todo),
-  {
+try {
+  await mutate(updateTodo(todo), {
     optimisticData: (current) => current.map((t) => (t.id === todo.id ? todo : t)),
-    rollbackOnError: true,
+    rollbackOnError: true, // the default; shown for clarity
     populateCache: true,
     revalidate: false,
-  },
-);
+  });
+} catch {
+  toast.error("Couldn't update the task. It's back as it was.");
+}
 ```
 
-Wrap in try/catch to show the error message; `rollbackOnError` restores the data but says nothing to the user.
+`rollbackOnError` defaults to `true`, so SWR restores the data by itself, but it says nothing to the user. `throwOnError` also defaults to `true`, so the failure reaches your `catch` (or `toast.promise`'s `error` message): tell the user there. With `useSWRMutation`, catch where you call `trigger`, or pass `onError`. Don't set `rollbackOnError: false` with `optimisticData` unless you retry the request yourself.
 
 ## Plain JS
 
