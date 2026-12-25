@@ -12,7 +12,7 @@ import { supplemental } from './interaction.js';
 import { score, verdicts } from './score.js';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -22,7 +22,7 @@ const flag = (name) => { const i = argv.indexOf(name); return i >= 0 ? (argv.spl
 const [VW, VH] = opt('--viewport', '390x844').split('x').map(Number);
 const CPU = Number(opt('--cpu', 4));
 const TABS = Number(opt('--tabs', 40));
-const CHROME = opt('--chrome', process.env.CHROME_PATH);
+const CHROME = opt('--chrome');
 const JSON_OUT = flag('--json');
 const SHOW_URL = flag('--show-url');
 const NO_SANDBOX = flag('--no-sandbox');
@@ -57,9 +57,9 @@ const tmp = mkdtempSync(join(tmpdir(), 'feel-check-'));
 function findChrome() {
   const c = [CHROME, '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+    process.platform === 'win32' && join(homedir(), 'AppData/Local/Google/Chrome/Application/chrome.exe'),
     'C:/Program Files/Google/Chrome/Application/chrome.exe'].filter(Boolean).find((p) => existsSync(p));
-  if (!c) { console.error('Chrome not found. Install Chrome or pass --chrome <path> / set CHROME_PATH.'); process.exit(2); }
+  if (!c) { console.error('Chrome not found. Install Chrome or pass --chrome <path>.'); process.exit(2); }
   return c;
 }
 

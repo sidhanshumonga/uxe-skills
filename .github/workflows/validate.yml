@@ -33,7 +33,6 @@ jobs:
       # (Actions → Validate → Run workflow) to measure the whole catalog.
       - name: Measure changed snippets (frames, layout shift, displacement)
         env:
-          CHROME_PATH: /usr/bin/google-chrome
           BASE: ${{ github.event.pull_request.base.sha }}
           ALL: ${{ github.event_name == 'workflow_dispatch' && inputs.measure_all }}
         run: |
@@ -48,8 +47,6 @@ jobs:
       - name: Test directory assets and ui-feel checks
         run: node --test tests/directory.test.mjs tests/feel-score.test.mjs tests/interaction.test.mjs
       - name: Test the checkers of every plugin on their fixtures
-        env:
-          CHROME_PATH: /usr/bin/google-chrome
         run: node scripts/test-checkers.mjs --browser
       - name: Validate plugin and marketplace manifests
         run: |

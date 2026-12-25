@@ -2,7 +2,7 @@
 // lint-forms: catches form mistakes in HTML, JSX, Vue and Svelte markup. Zero dependencies.
 //   node lint-forms.js [--json] <file|dir>...      exit 1 when there are errors
 //   node lint-forms.js --hook                      Claude Code PostToolUse hook (reads JSON on stdin)
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -140,7 +140,9 @@ async function runHook() {
   for await (const chunk of process.stdin) raw += chunk;
   let file;
   try { file = JSON.parse(raw)?.tool_input?.file_path; } catch { return; }
-  if (!file || !EXT.has(extname(file))) return;
+  if (typeof file !== 'string' || !EXT.has(extname(file))) return;
+  // Automatic checks only inspect regular files. Skip links and special devices.
+  try { if (!lstatSync(file).isFile()) return; } catch { return; }
   let src;
   try { src = readFileSync(file, 'utf8'); } catch { return; }
   if (!/<(input|select|textarea|form)\b/.test(src)) return;

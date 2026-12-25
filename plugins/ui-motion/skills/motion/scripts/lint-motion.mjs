@@ -4,7 +4,7 @@
 //   node lint-motion.mjs <file|dir>...        human-readable report, exit 1 on errors
 //   node lint-motion.mjs --json <file>...     machine-readable
 //   node lint-motion.mjs --hook               Claude Code PostToolUse hook (reads JSON on stdin)
-import { readFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, readdirSync, lstatSync, statSync } from 'node:fs';
 import { extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -102,7 +102,9 @@ async function runHook() {
   for await (const chunk of process.stdin) raw += chunk;
   let file;
   try { file = JSON.parse(raw)?.tool_input?.file_path; } catch { return; }
-  if (!file || !EXT.has(extname(file))) return;
+  if (typeof file !== 'string' || !EXT.has(extname(file))) return;
+  // Automatic checks only inspect regular files. Skip links and special devices.
+  try { if (!lstatSync(file).isFile()) return; } catch { return; }
   let src;
   try { src = readFileSync(file, 'utf8'); } catch { return; }
   if (!/@keyframes|transition|animation|\.animate\(/.test(src)) return; // fast exit

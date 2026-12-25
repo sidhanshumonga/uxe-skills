@@ -138,7 +138,7 @@ const readmeOut = readme.includes(START) && readme.includes(END)
   ? readme.slice(0, readme.indexOf(START) + START.length) + '\n' + table + readme.slice(readme.indexOf(END))
   : readme;
 
-const outputs = [[join(SKILL, 'catalog.json'), catalogJson], [join(SKILL, 'references/catalog.md'), md], [README, readmeOut]];
+const outputs = [[join(ROOT, 'catalog.json'), catalogJson], [join(SKILL, 'references/catalog.md'), md], [README, readmeOut]];
 if (CHECK) {
   const stale = outputs.filter(([p, c]) => read(p) !== c).map(([p]) => p.replace(ROOT + '/', ''));
   if (stale.length) { console.error(`✗ generated files are out of date: ${stale.join(', ')}\n  run: node scripts/build.mjs`); process.exit(1); }

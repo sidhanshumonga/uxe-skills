@@ -20,12 +20,12 @@
 //   --action <a>           click:<css> | hover:<css> | scroll  (measure an interaction)
 //   --runs <n>             repeat each mode and take the median (default 1)
 //   --json                 print the full report as JSON
-//   --chrome <path>        Chrome binary (or set CHROME_PATH)
+//   --chrome <path>        Chrome binary
 //   --show-url             print the URL in full (by default credentials, query and fragment are hidden)
 
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { tmpdir, homedir } from 'node:os';
 import { join, resolve, dirname } from 'node:path';
 import { pathToFileURL, fileURLToPath } from 'node:url';
 
@@ -39,7 +39,7 @@ const [VW, VH] = opt('--viewport', '390x844').split('x').map(Number);
 const ACTION = opt('--action');
 const RUNS = Math.max(1, Number(opt('--runs', 1)));
 const SNIPPET = opt('--snippet');
-const CHROME = opt('--chrome', process.env.CHROME_PATH);
+const CHROME = opt('--chrome');
 const JSON_OUT = flag('--json');
 const SHOW_URL = flag('--show-url');
 let target = argv.find((a) => !a.startsWith('--'));
@@ -79,12 +79,12 @@ function findChrome() {
     '/Applications/Chromium.app/Contents/MacOS/Chromium',
     '/Applications/Google Chrome Canary.app/Contents/MacOS/Google Chrome Canary',
     '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable', '/usr/bin/chromium', '/usr/bin/chromium-browser',
-    process.env.LOCALAPPDATA && join(process.env.LOCALAPPDATA, 'Google/Chrome/Application/chrome.exe'),
+    process.platform === 'win32' && join(homedir(), 'AppData/Local/Google/Chrome/Application/chrome.exe'),
     'C:/Program Files/Google/Chrome/Application/chrome.exe',
     'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
   ].filter(Boolean);
   const found = candidates.find((p) => existsSync(p));
-  if (!found) { console.error('Chrome not found. Install Chrome or pass --chrome <path> / set CHROME_PATH.'); process.exit(2); }
+  if (!found) { console.error('Chrome not found. Install Chrome or pass --chrome <path>.'); process.exit(2); }
   return found;
 }
 
