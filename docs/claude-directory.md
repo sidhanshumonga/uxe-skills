@@ -33,3 +33,11 @@ The seven code-bearing plugins contain files the Community validator restricts. 
 - Preview each icon before the first save. The portal warns that later changes may not update the listing icon. Keep automatic publication off unless the publisher explicitly opts in.
 - Review the [Software Directory Terms](https://support.claude.com/articles/13145338-anthropic-software-directory-terms) and [Directory Policy](https://support.claude.com/articles/13145358-anthropic-software-directory-policy) before attesting on behalf of the publisher.
 - Check existing submissions before starting another one. Follow [Anthropic’s publishing guide](https://claude.com/docs/directory/publish) for current requirements.
+
+## Follow-up on the four executable plugins
+
+Directory preflight on `b59fc31` cleared the unsupported network field and oversized catalog findings for ui-motion. The complete website export now lives at the repository root. Installations still include the individual snippets and Markdown index.
+
+- All four still require Verified status for their scripts. ui-motion, ui-forms and ui-a11y also require it for command hooks. Their Node hooks still trigger a refusal warning under the [pre-submission checklist](https://claude.com/docs/plugins/pre-submission-checklist). Keep the checks available to existing users. Include the hook commands and the results of `node --test tests/directory.test.mjs` when requesting review.
+- ui-feel and ui-motion each still have a credential warning pointing at `.claude-plugin/plugin.json`. Neither manifest declares a credential. Both browser tools launch a local Chrome process. The warning persisted after removing environment-based browser discovery. Ask Anthropic which operation triggered the finding before making an attestation.
+- Rerun validation after merge. Publisher verification alone does not resolve refusal warnings.
