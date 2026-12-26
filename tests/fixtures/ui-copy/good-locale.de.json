@@ -1,0 +1,6 @@
+{
+  "cardinality": {
+    "zeroOrOne": "Kardinalität (null oder eins)",
+    "zeroOrMany": "Kardinalität (null oder viele)"
+  }
+}
