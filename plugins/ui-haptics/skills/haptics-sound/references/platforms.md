@@ -16,7 +16,7 @@ export function haptic(kind: Haptic, enabled = true) {
 }
 ```
 
-Only Android browsers vibrate; iOS Safari ignores this, so the visual feedback must stand alone.
+Only Chromium browsers on Android vibrate. Safari (macOS and iOS) has never shipped the Vibration API and Firefox removed it on desktop in 129, so the visual feedback must stand alone. The call also needs sticky user activation: before the user has interacted with the page it does nothing, so never fire a haptic on load.
 
 ### A click with no audio file (Web Audio)
 
@@ -90,21 +90,55 @@ view.performHapticFeedback(HapticFeedbackConstants.CONFIRM)   // success, API 30
 view.performHapticFeedback(HapticFeedbackConstants.REJECT)    // error, API 30+
 view.performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK) // detents
 view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS)
+
+if (Build.VERSION.SDK_INT >= 34) {
+  view.performHapticFeedback(if (on) HapticFeedbackConstants.TOGGLE_ON else HapticFeedbackConstants.TOGGLE_OFF)
+  view.performHapticFeedback(HapticFeedbackConstants.SEGMENT_TICK)               // list items, slider steps
+  view.performHapticFeedback(HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE) // pull-to-refresh passes the threshold
+}
 ```
 
-These respect the user's touch-feedback setting. Avoid raw `Vibrator.vibrate(ms)` for UI feedback.
+These respect the user's touch-feedback setting and need no `VIBRATE` permission. Avoid raw `Vibrator.vibrate(ms)` or `createWaveform` for UI feedback: Android's guidance calls them too loud for regular feedback. The API 34 constants don't exist on older devices; androidx `HapticFeedbackConstantsCompat` documents the fallbacks (`TOGGLE_ON`, `SEGMENT_TICK` and `GESTURE_THRESHOLD_ACTIVATE` → `CONTEXT_CLICK`; `TOGGLE_OFF` → `CLOCK_TICK`; `CONFIRM` → `VIRTUAL_KEY` and `REJECT` → `LONG_PRESS` below API 30).
 
 ## React Native / Expo
 
+On Android, `selectionAsync`, `impactAsync` and `notificationAsync` are simulated with the raw `Vibrator`, which Android's guidance discourages for UI feedback (often too loud) and which needs the `VIBRATE` permission. Use `performAndroidHapticsAsync` there (expo-haptics 14.1+, Expo SDK 53+); it calls `performHapticFeedback` but **rejects** when a constant is newer than the device, so pick by API level:
+
 ```ts
+import { AccessibilityInfo, Platform } from 'react-native';
 import * as Haptics from 'expo-haptics';
 
-Haptics.selectionAsync();                                         // toggles, pickers
-Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);           // pull-to-refresh threshold
-Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success);
+type Haptic = 'selection' | 'toggleOn' | 'toggleOff' | 'impact' | 'success' | 'error';
+const A = Haptics.AndroidHaptics;
+const api = Platform.OS === 'android' ? Number(Platform.Version) : 0;
+
+// Same fallbacks as androidx HapticFeedbackConstantsCompat.
+const ANDROID: Record<Haptic, Haptics.AndroidHaptics> = {
+  selection: api >= 34 ? A.Segment_Tick : A.Context_Click,
+  toggleOn:  api >= 34 ? A.Toggle_On    : A.Context_Click,
+  toggleOff: api >= 34 ? A.Toggle_Off   : A.Clock_Tick,
+  impact:    A.Long_Press,
+  success:   api >= 30 ? A.Confirm      : A.Virtual_Key,
+  error:     api >= 30 ? A.Reject       : A.Long_Press,
+};
+
+let reduceMotion = false;
+AccessibilityInfo.isReduceMotionEnabled().then((v) => { reduceMotion = v; });
+AccessibilityInfo.addEventListener('reduceMotionChanged', (v) => { reduceMotion = v; });
+
+export function haptic(kind: Haptic, enabled = true) {
+  if (!enabled || (reduceMotion && kind !== 'error')) return;
+  const run =
+    Platform.OS === 'android' ? Haptics.performAndroidHapticsAsync(ANDROID[kind])
+    : kind === 'success' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success)
+    : kind === 'error' ? Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error)
+    : kind === 'impact' ? Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium)
+    : Haptics.selectionAsync();
+  run.catch(() => {}); // a missed haptic is never worth an unhandled rejection
+}
 ```
 
-Wrap calls in one helper that checks an in-app setting and `AccessibilityInfo.isReduceMotionEnabled()` for decorative haptics.
+Call `haptic()` from the handler that changes the UI, never directly from `expo-haptics` at call sites. On expo-haptics older than 14.1, keep the iOS branch and consider skipping Android haptics rather than using the `Vibrator` versions.
 
 ## In-app setting
 
