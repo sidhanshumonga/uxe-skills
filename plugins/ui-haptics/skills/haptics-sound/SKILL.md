@@ -34,11 +34,11 @@ Rules:
 | Platform | Haptics | Notes |
 |---|---|---|
 | iOS native (SwiftUI / UIKit) | Rich: selection, impact (light → rigid), notification (success, warning, error), Core Haptics for custom | Best support; follows the system haptics setting automatically |
-| Android native | `performHapticFeedback` constants, `VibrationEffect` predefined effects | Prefer the view constants; they respect user settings |
-| React Native / Expo | `expo-haptics` (selection, impact, notification) | Wraps the native APIs above |
-| Web on Android Chrome | `navigator.vibrate(ms)` | Short pulses only (10–20 ms for a tick); no intensity control |
+| Android native | `performHapticFeedback` constants, `VibrationEffect` predefined effects | Prefer the view constants: they respect the touch-feedback setting and need no `VIBRATE` permission. `TOGGLE_ON`, `SEGMENT_TICK` and friends need API 34, `CONFIRM`/`REJECT` API 30 |
+| React Native / Expo | `expo-haptics` | iOS: selection, impact, notification map to the native generators. Android: use `performAndroidHapticsAsync` (expo-haptics 14.1+, SDK 53); the other three are simulated with the raw `Vibrator` |
+| Web on Android (Chromium browsers) | `navigator.vibrate(ms)` | Short pulses only (10–20 ms for a tick); no intensity control; ignored until the user has interacted with the page |
 | Web on iOS Safari | **No Vibration API** | Don't promise haptics in a PWA on iPhone; the visual must carry it |
-| Desktop web | None | Visual only |
+| Desktop web | None (Firefox removed the API in 129) | Visual only |
 
 ## 3. Build it
 
@@ -54,6 +54,7 @@ Wire it into the existing event handler that changes the UI, in the same tick as
 ## 4. Verify
 
 - On a real device: each haptic fires once per action and lines up with the visual.
-- Turn system haptics off (iOS: Settings → Sounds & Haptics → System Haptics): nothing fires, nothing breaks.
+- Turn system haptics off (iOS: Settings → Sounds & Haptics → System Haptics; Android: touch feedback off in system settings): nothing fires, nothing breaks.
+- iOS plays nothing in Low Power Mode or while the camera or dictation is active, so test with those off before calling a haptic broken.
 - Mute switch on, or the in-app sound toggle off: no sound.
 - Desktop and iPhone Safari: the feature still works and still reads clearly without haptics.
