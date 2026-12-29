@@ -1,0 +1,24 @@
+.ux-header-condense { --ux-dur: 1ms; --ux-bg: #fff; width: 270px; height: 240px; overflow: hidden; border-radius: 16px; background: var(--ux-bg); box-shadow: 0 2px 10px rgba(0,0,0,.08); font: 400 .86rem/1.4 system-ui, sans-serif; color: #2a2733; }
+.ux-header-condense-scroller { height: 100%; overflow-y: auto; overscroll-behavior: contain; }
+.ux-header-condense-scroller:focus-visible { outline: 2px solid #7c5cff; outline-offset: -2px; border-radius: 16px; }
+.ux-header-condense-bar { position: sticky; z-index: 1; top: 0; display: grid; place-items: center; height: 44px; font-weight: 700; }
+.ux-header-condense-bar::before, .ux-header-condense-bar::after { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--ux-bg); }
+.ux-header-condense-bar::after { inset: auto 0 0; height: 1px; background: rgba(0,0,0,.12); }
+.ux-header-condense-title { margin: 0; padding: 0 16px 8px; font: 800 1.7rem/1.1 system-ui, sans-serif; letter-spacing: -.02em; transform-origin: 16px 50%; }
+.ux-header-condense ul { margin: 0; padding: 0 16px 16px; list-style: none; }
+.ux-header-condense li { padding: 10px 0; border-top: 1px solid rgba(0,0,0,.07); color: #6b6676; }
+.ux-header-condense li b { display: block; color: #2a2733; }
+@supports (animation-timeline: scroll()) {
+  .ux-header-condense-bar span, .ux-header-condense-bar::after, .ux-header-condense-title { animation: linear both; animation-timeline: scroll(); }
+  .ux-header-condense-title { animation-name: ux-header-condense-out; animation-range: 0 32px; }
+  .ux-header-condense-bar span { animation-name: ux-header-condense-in; animation-range: 24px 52px; }
+  .ux-header-condense-bar::after { animation-name: ux-header-condense-show; animation-range: 24px 52px; }
+}
+@keyframes ux-header-condense-out { to { opacity: 0; transform: translateY(-6px) scale(.92); } }
+@keyframes ux-header-condense-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes ux-header-condense-show { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ux-header-condense-fade { to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-header-condense-title { animation-name: ux-header-condense-fade; }
+  .ux-header-condense-bar span { animation-name: ux-header-condense-show; }
+}

@@ -99,6 +99,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Feedback & delight | [Tactile button](https://www.uxe.fyi/skills/tactile-button) | Momentary actions such as capture or push to talk. |
 | Feedback & delight | [Tap press + haptic](https://www.uxe.fyi/skills/tap-haptic) | Primary buttons in mobile web apps and PWAs. |
 | Feedback & delight | [Tap to pay](https://www.uxe.fyi/skills/tap-to-pay) | Product tours and contactless checkout tutorials. |
+| Feedback & delight | [Theme switch reveal](https://www.uxe.fyi/skills/theme-toggle) | A light/dark switch in a header or settings panel, where the change should clearly come from the control that caused it. |
 | Feedback & delight | [Spring toggle switch](https://www.uxe.fyi/skills/toggle-spring) | Settings and preferences that apply immediately. |
 | Feedback & delight | [Vote count roll](https://www.uxe.fyi/skills/vote-roll) | Upvotes, likes counts, reaction counters. |
 | Loading & progress | [AI reading sweep](https://www.uxe.fyi/skills/ai-read-sweep) | 'Analysing your video', 'Reading document', any wait where the content itself is the subject. |
@@ -163,6 +164,7 @@ The other skills install the same way: `states`, `forms`, `interaction-a11y`, `o
 | Surfaces & navigation | [Context menu from the pointer](https://www.uxe.fyi/skills/context-menu) | Canvas apps, file browsers, editors with right-click actions. |
 | Surfaces & navigation | [Unfolding menu](https://www.uxe.fyi/skills/dropdown-menu) | Account menus, 'more' menus, action lists. |
 | Surfaces & navigation | [Speed-dial FAB](https://www.uxe.fyi/skills/fab-dial) | Mobile create menus: new note, photo, voice memo. |
+| Surfaces & navigation | [Condensing large-title header](https://www.uxe.fyi/skills/header-condense) | List and settings screens with a large page title: inboxes, feeds, settings, a document list. The compact title keeps people oriented once the big one is gone. |
 | Surfaces & navigation | [Modal from its button](https://www.uxe.fyi/skills/modal-pop) | Dialogs opened from a specific control: edit, share, details. |
 | Surfaces & navigation | [First-run nav hint](https://www.uxe.fyi/skills/nav-hint) | Pointing out a new tab or gesture after an update. |
 | Surfaces & navigation | [Expanding search](https://www.uxe.fyi/skills/search-expand) | Headers and toolbars where search is secondary but should be one tap away. |
