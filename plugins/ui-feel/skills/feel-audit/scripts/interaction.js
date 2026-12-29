@@ -40,6 +40,16 @@ function drawerState({ drawer, panel }) {
   };
 }
 
+// WCAG 2.4.11 Focus Not Obscured (Minimum): Tab stops entirely covered by fixed or sticky
+// content. Partial cover passes at AA, so only stops with no visible sample point are listed.
+export function focusObscured(steps) {
+  const hits = steps.filter(st => st.coveredBy).map(st => st.label + ' under ' + st.coveredBy);
+  if (!steps.some(st => !st.body)) return null;
+  return { check: 'Focus obscured', level: hits.length ? 'warn' : 'pass',
+    detail: hits.length ? hits.length + ' focus stop(s) hidden behind fixed or sticky content (WCAG 2.4.11). Add scroll-padding for the bar to the scroll container.'
+      : 'No focus stop was hidden behind fixed or sticky content.', items: hits.slice(0, 10) };
+}
+
 export async function supplemental(send, evalv, options, started) {
   // Selectors are serialized as data. Never interpolate a selector as executable code.
   const evaluate = async fn => {

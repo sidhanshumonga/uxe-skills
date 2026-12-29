@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 // feel-check: loads a page in headless Chrome and checks what static linters can't see:
-// whether keyboard focus is visible as you Tab through, focus lost to <body>, controls with no
-// name, touch targets under 24px, horizontal overflow and tiny text on a phone, layout shift,
+// whether keyboard focus is visible as you Tab through, focus hidden under sticky bars, focus lost
+// to <body>, controls with no name, touch targets under 24px, horizontal overflow and tiny text on a phone, layout shift,
 // main-thread blocking during load, disabled zoom, and motion that ignores reduced motion.
 // Zero dependencies: Node 22+ (built-in WebSocket) and Chrome or Chromium.
 //   node feel-check.js <url | file.html> [--viewport 390x844] [--cpu 4] [--tabs 40] [--json] [--chrome <path>] [--show-url] [--no-sandbox]
 // Output shows the URL without credentials, query string or fragment (they can hold tokens);
 // pass --show-url to print it in full. Chrome always runs sandboxed unless you pass --no-sandbox,
 // which Chrome needs when running as root (for example in a container). Only use it for pages you trust.
-import { supplemental } from './interaction.js';
+import { supplemental, focusObscured } from './interaction.js';
 import { score, verdicts } from './score.js';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdtempSync, rmSync } from 'node:fs';
@@ -139,7 +139,33 @@ const FOCUS_STEP = `(() => {
   }
   const offscreen = r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth;
   const hidden = r.width === 0 || r.height === 0 || getComputedStyle(el).visibility === 'hidden';
-  return { label, changed, hidden, offscreen, key: label + Math.round(r.top) + Math.round(r.left) };
+  // WCAG 2.4.11: is the focused element entirely covered by opaque fixed or sticky content (a
+  // header, bottom bar, cookie banner)? Sample a 3×3 grid out to the edges; any point where the
+  // element shows, or where the cover is see-through (WCAG lets translucent overlays pass), clears it.
+  const alpha = (c) => { const m = c.match(/\\/\\s*([\\d.]+)\\s*\\)$/) || c.match(/^rgba\\(.*,\\s*([\\d.]+)\\)$/); return c === 'transparent' ? 0 : m ? +m[1] : 1; };
+  const opaque = (from, to) => {
+    for (let q = from; q; q = q.parentElement) {
+      const s = getComputedStyle(q);
+      if (q.matches('img,video,canvas') || s.backgroundImage !== 'none' || alpha(s.backgroundColor) >= 0.99) return true;
+      if (q === to) return false;
+    }
+    return false;
+  };
+  const coveredBy = (() => {
+    const x0 = Math.max(r.left, 0) + 1, x1 = Math.min(r.right, innerWidth) - 1, y0 = Math.max(r.top, 0) + 1, y1 = Math.min(r.bottom, innerHeight) - 1;
+    if (hidden || offscreen || x1 <= x0 || y1 <= y0) return null;
+    let by = null;
+    for (const fx of [0, 0.5, 1]) for (const fy of [0, 0.5, 1]) {
+      const hit = document.elementFromPoint(x0 + (x1 - x0) * fx, y0 + (y1 - y0) * fy);
+      if (!hit || el.contains(hit) || hit.contains(el)) return null;
+      let p = hit;
+      while (p && !['fixed', 'sticky'].includes(getComputedStyle(p).position)) p = p.parentElement;
+      if (!p || p.contains(el) || +getComputedStyle(p).opacity < 0.99 || !opaque(hit, p)) return null;
+      by ||= p.tagName.toLowerCase() + (p.id ? '#' + p.id : p.classList[0] ? '.' + p.classList[0] : '');
+    }
+    return by;
+  })();
+  return { label, changed, hidden, offscreen, coveredBy, key: label + Math.round(r.top) + Math.round(r.left) };
 })()`;
 
 const ANIMS = `(() => document.getAnimations().filter((a) => a.playState === 'running' && a.effect?.getComputedTiming().iterations === Infinity).map((a) => { const t = a.effect.target; return (t ? t.tagName.toLowerCase() + (t.classList[0] ? '.' + t.classList[0] : '') : '?') + ' ' + (a.animationName || a.constructor.name); }).slice(0, 8))()`;
@@ -172,7 +198,9 @@ async function run() {
       await send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       await send('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Tab', code: 'Tab', windowsVirtualKeyCode: 9 });
       await new Promise((r) => setTimeout(r, 120));
-      const st = await evalv(FOCUS_STEP);
+      let st = await evalv(FOCUS_STEP);
+      // A smooth scroll may still be bringing the element into view; look again before reporting.
+      if (st.coveredBy) { await new Promise((r) => setTimeout(r, 600)); st = await evalv(FOCUS_STEP); }
       if (st.key && seen.has(st.key)) break; // wrapped around
       if (st.key) seen.add(st.key);
       steps.push(st);
@@ -187,6 +215,8 @@ async function run() {
     const loops = await evalv(ANIMS);
     const started = await evalv('window.__feel.started');
     const extra = await supplemental(send, evalv, probes, started.filter(name => !loops.some(loop => loop.endsWith(' ' + name))));
+    const obscured = focusObscured(steps);
+    if (obscured) extra.unshift(obscured);
     await cdp.send('Target.closeTarget', { targetId });
     return { page, steps, loops, extra };
   } finally { cdp.close(); try { rmSync(tmp, { recursive: true, force: true }); } catch {} }

@@ -45,4 +45,4 @@ node plugins/ui-feel/skills/feel-audit/scripts/feel-check.js http://localhost:30
   --narrow --drawer '.mobile-menu-toggle' --panel '.mobile-drawer' --json
 ```
 
-The drawer probe clicks one button. Use only a confirmed menu opener, never a submit or destructive action. See the [probe reference](skills/feel-audit/references/scoring.md#supplemental-probes) for coverage and limitations.
+Every run also lists Tab stops hidden behind opaque sticky headers, bottom bars or cookie banners (WCAG 2.4.11) as a supplemental warning; the fix is usually `scroll-padding` on `html`. The drawer probe clicks one button. Use only a confirmed menu opener, never a submit or destructive action. See the [probe reference](skills/feel-audit/references/scoring.md#supplemental-probes) for coverage and limitations.

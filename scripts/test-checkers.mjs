@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Runs every plugin's checker on its fixtures in tests/fixtures/<plugin>/:
 // bad.* must produce findings at warn level or above, good.* must produce none.
+// For feel-check, supplemental findings count too, and bad-* files may lower the score or add one.
 //   node scripts/test-checkers.mjs            static checkers only
 //   node scripts/test-checkers.mjs --browser  also feel-check (needs Chrome)
 // Running as root (some containers), Chrome can't start sandboxed. Set
@@ -37,12 +38,12 @@ for (const [plugin, c] of Object.entries(CHECKERS)) {
       const { score } = res;
       if (score?.version !== 'ui-feel/1' || score.measured !== 7 ||
           score.value !== Math.round(100 * score.earned / 7) ||
-          (expectFailure ? score.value >= 100 : score.value !== 100)) {
+          (expectFailure ? score.value >= 100 && !res.supplemental?.some((c) => ['warn', 'fail'].includes(c.level)) : score.value !== 100)) {
         console.error('Unexpected browser score for', f, score);
         failed++;
       }
     }
-    const findings = (Array.isArray(res) ? res : res.checks).filter((i) => ['warn', 'error', 'fail'].includes(i.level));
+    const findings = (Array.isArray(res) ? res : [...res.checks, ...(res.supplemental || [])]).filter((i) => ['warn', 'error', 'fail'].includes(i.level));
     const ok = f.startsWith('bad') ? findings.length > 0 : findings.length === 0;
     if (!ok) failed++;
     console.log(`${ok ? '✓' : '✗'} ${plugin}/${f}: ${findings.length} finding(s)${ok ? '' : f.startsWith('bad') ? ', expected some' : ', expected none:\n    ' + findings.map((i) => i.msg || i.detail).join('\n    ')}`);

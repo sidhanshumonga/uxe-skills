@@ -1,6 +1,6 @@
 ---
 name: feel-audit
-description: Audits how an interface feels to use and returns one scorecard with evidence and the fixes that matter most. It runs a headless-Chrome check (keyboard focus, names, touch targets, overflow, layout shift, main-thread blocking, reduced motion) and reviews loading/empty/error states, forms, copy, motion and responsiveness. Run as /ui-feel:feel-audit <url> [path]. Use when asked why an app feels off, slow, janky or unpolished, for a UX or quality review before launch, or for a design QA pass.
+description: Audits how an interface feels to use and returns one scorecard with evidence and the fixes that matter most. It runs a headless-Chrome check (keyboard focus, focus hidden under sticky bars, names, touch targets, overflow, layout shift, main-thread blocking, reduced motion) and reviews loading/empty/error states, forms, copy, motion and responsiveness. Run as /ui-feel:feel-audit <url> [path]. Use when asked why an app feels off, slow, janky or unpolished, for a UX or quality review before launch, or for a design QA pass.
 argument-hint: "<url of the running app> [source path, defaults to the project root]"
 ---
 

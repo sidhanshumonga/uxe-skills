@@ -6,6 +6,7 @@
 |---|---|---|---|
 | Focus visible | A Tab stop looks identical focused and unfocused | `outline: none` (or Tailwind `outline-none`) with no replacement | `:focus-visible { outline: 2px solid; outline-offset: 2px }`, or a ring on the wrapper with `:focus-within` |
 | Focus hidden | Focus lands on something invisible or off-screen | Closed menus/drawers still in the tab order; visually hidden inputs | `inert` or `hidden` on closed panels; `display: none` instead of `opacity: 0` |
+| Focus obscured (supplemental, warn) | A Tab stop is entirely covered by opaque fixed or sticky content (WCAG 2.2 SC 2.4.11) | Bottom tab bars, cookie banners and sticky headers that the browser doesn't know to scroll clear of | `html { scroll-padding: <header height> 0 <bottom bar height> }` (WCAG technique C43); or make the banner modal, or dismiss it |
 | Focus lost | Focus drops to `<body>` mid-page | An element is removed or re-rendered while focused | Keep keys stable; move focus deliberately after removals |
 | Names | A visible control has no accessible name | Icon-only buttons, inputs with no label | `aria-label` with the action; real `<label>` |
 | Target size | A control is under 24×24 px (inline text links are exempt) | Bare icons, tight padding | Pad to 44×44 on touch, keep the glyph small |
