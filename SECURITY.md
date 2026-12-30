@@ -13,7 +13,7 @@ Only the latest commit on `main` receives fixes.
 | Part | When it runs | What it reads | What it writes | Network |
 |---|---|---|---|---|
 | Lint hooks (`ui-motion`, `ui-forms`, `ui-a11y`) | Automatically after Claude edits a file, with a 10 s timeout | Only the file that was just edited, given by Claude Code on stdin | Nothing; prints findings for Claude to read | None |
-| Static checkers (`lint-motion`, `lint-forms`, `lint-a11y`, `lint-copy`, `scan-states`, `scan-optimistic`, `search`) | When you or your agent run them | The files or folders you pass (skipping `node_modules`, build output and `.git`) | Nothing | None |
+| Static checkers (`lint-motion`, `lint-forms`, `lint-a11y`, `lint-copy`, `scan-states`, `scan-optimistic`, `search`) | When you or your agent run them | The files or folders you pass (skipping `node_modules`, build output and `.git`); for a Next.js `app/` page, `scan-states` also checks whether `loading.*` and `error.*` files exist in the folders between it and `app/` | Nothing | None |
 | Browser checkers (`feel-check`, `measure-motion`) | When you or your agent run them | The URL or file you pass | A temporary Chrome profile, deleted afterwards | Loads only the page you point it at, in headless Chrome with its sandbox on |
 | Snippets (`plugins/ui-motion/skills/motion/snippets`) | Only when an agent copies one into your project | — | — | None: snippets must not use the network, `eval` or cookies |
 

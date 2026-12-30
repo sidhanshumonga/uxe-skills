@@ -68,7 +68,7 @@ For filtered or searched lists: say no items match, echo the query, and offer to
 
 ## 6. Build it
 
-Use the project's existing data layer and components. Framework patterns, including React Suspense with error boundaries, TanStack Query, SWR and plain fetch, are in `references/patterns.md`. Read only the section you need.
+Use the project's existing data layer and components. Framework patterns, including React Suspense with error boundaries, Next.js App Router `loading.tsx` and `error.tsx`, TanStack Query, SWR and plain fetch, are in `references/patterns.md`. Read only the section you need.
 
 ## 7. Verify
 

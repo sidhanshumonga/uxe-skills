@@ -43,6 +43,31 @@ export function useDelayedFlag(active: boolean, delay = 300, min = 400) {
 - Keep the heading outside the boundary so the frame never disappears.
 - For transitions that refetch (filters, pagination), wrap the state update in `startTransition` so React keeps showing the old list instead of the fallback.
 
+## Next.js App Router (Server Component pages)
+
+A server `page.tsx` that awaits data gets its loading and error states from files next to it, not from code inside it:
+
+```
+app/orders/
+  loading.tsx   skeleton of the orders layout; wraps page.tsx and every route below it in <Suspense>
+  error.tsx     'use client'; wraps page.tsx and nested layouts in an error boundary
+  page.tsx      async: awaits the data, renders the empty state itself
+```
+
+```tsx
+// app/orders/error.tsx
+'use client';
+export default function OrdersError({ error, retry }: { error: Error & { digest?: string }; retry: () => void }) {
+  return <InlineError message="Couldn't load your orders." onRetry={() => retry()} />;
+}
+```
+
+- `retry()` (Next.js 16.3+) re-fetches and re-renders the segment; on older versions the prop is `reset()`, which re-renders without re-fetching.
+- `error.tsx` doesn't catch errors in the `layout.tsx` of its own folder; put it one level up for that, and use `app/global-error.tsx` only as the last resort for the root layout.
+- `loading.tsx` replaces the whole page. When only one part is slow, render the rest and wrap that part in `<Suspense fallback={<Skeleton />}>` inside the page instead.
+- These boundaries don't cover a `'use client'` page using `useQuery`, SWR or `fetch` in an effect: those don't suspend or throw by default, so handle the states in the component.
+- The empty state still lives in `page.tsx`: an empty array is a success, not an error.
+
 ## TanStack Query
 
 ```tsx
