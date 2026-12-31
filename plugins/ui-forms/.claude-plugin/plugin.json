@@ -1,7 +1,7 @@
 {
   "name": "ui-forms",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Forms people finish: labels that stay visible, validation that waits until blur, error messages that say how to fix it, focus that moves to the first error, autofill that works and mobile keyboards that match the field. Includes a zero-dependency form linter and an audit command.",
   "author": {
     "name": "Sidhanshu Monga",
