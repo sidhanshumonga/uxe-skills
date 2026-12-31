@@ -41,6 +41,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `tactile-button` | Momentary actions such as capture or push to talk. | Persistent on/off controls that need a visible selected state. | on-event · 140ms |
 | `tap-haptic` | Primary buttons in mobile web apps and PWAs. | Desktop-only UIs. Skip the vibration for anything frequent. | on-event · 120ms · JS |
 | `tap-to-pay` | Product tours and contactless checkout tutorials. | Inferring a real payment outcome from a timer. | on-event · 900ms · JS |
+| `theme-toggle` | A light/dark switch in a header or settings panel, where the change should clearly come from the control that caused it. | Following the system setting automatically (switch instantly; nobody pressed anything) and theme pickers with more than two options; use a segmented control there. | on-event · 520ms · JS |
 | `toggle-spring` | Settings and preferences that apply immediately. | Choices that need a Save button; use a checkbox there. | on-event · 420ms |
 | `vote-roll` | Upvotes, likes counts, reaction counters. | Numbers that change more than once a second. | on-event · 320ms · JS |
 
@@ -125,6 +126,7 @@ Each row links to `snippets/<id>/` (snippet.html, snippet.css, optional snippet.
 | `context-menu` | Canvas apps, file browsers, editors with right-click actions. | Hiding actions that have no other way in; context menus aren't discoverable. | on-event · 180ms · JS |
 | `dropdown-menu` | Account menus, 'more' menus, action lists. | Native selects on mobile; let the OS picker handle those. | on-event · 260ms · JS |
 | `fab-dial` | Mobile create menus: new note, photo, voice memo. | Desktop layouts and more than 4 actions. | on-event · 360ms · JS |
+| `header-condense` | List and settings screens with a large page title: inboxes, feeds, settings, a document list. The compact title keeps people oriented once the big one is gone. | Pages without a large title (a plain sticky bar is enough), and headers holding controls people need while scrolling, like search or filters; keep those at full size. | in-view · scroll-driven |
 | `modal-pop` | Dialogs opened from a specific control: edit, share, details. | Dialogs that open on their own (errors, timeouts); there's no origin to grow from. | on-event · 320ms · JS |
 | `nav-hint` | Pointing out a new tab or gesture after an update. | Anything users must act on. Hints that vanish can't carry required info. | on-mount · 4540ms · JS |
 | `search-expand` | Headers and toolbars where search is secondary but should be one tap away. | Pages where search is the main task; show the full field from the start. | on-event · 320ms · JS |

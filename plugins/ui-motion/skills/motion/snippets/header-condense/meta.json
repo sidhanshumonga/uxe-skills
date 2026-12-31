@@ -1,0 +1,28 @@
+{
+  "id": "header-condense",
+  "name": "Condensing large-title header",
+  "category": "surface",
+  "summary": "A big page title scrolls away while a compact title and a hairline fade into the sticky bar, tied to scroll position with no JS.",
+  "useWhen": "List and settings screens with a large page title: inboxes, feeds, settings, a document list. The compact title keeps people oriented once the big one is gone.",
+  "avoidWhen": "Pages without a large title (a plain sticky bar is enough), and headers holding controls people need while scrolling, like search or filters; keep those at full size.",
+  "trigger": "in-view",
+  "duration": "scroll-driven",
+  "easing": "linear",
+  "tags": [
+    "header",
+    "sticky",
+    "large title",
+    "scroll-timeline",
+    "navigation",
+    "no js"
+  ],
+  "usage": "animation-timeline: scroll() follows the nearest scroll container; for a whole page use scroll(root). animation-range ties each change to a stretch of scroll in pixels, so the big title has faded by 32px and the compact one is in by 52px; match these to your title's height. Supported in Chrome and Edge 115+, Safari 26+ and Firefox 159+. Elsewhere the @supports block is skipped and the bar simply shows the compact title and hairline all the time. Hide the compact copy from screen readers (aria-hidden) since the real heading stays in the page. Under reduced motion the titles only fade, without moving.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-29"
+}

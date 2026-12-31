@@ -1,0 +1,22 @@
+.ux-theme-toggle { --ux-dur: 520ms; --ux-bg: #fbfaf7; --ux-fg: #2a2733; --ux-muted: #6b6676; --ux-btn: #efe9dd; position: relative; isolation: isolate; overflow: hidden; width: 248px; padding: 16px; border-radius: 18px; background: var(--ux-bg); color: var(--ux-fg); box-shadow: 0 2px 10px rgba(0,0,0,.08); font: 400 .88rem/1.45 system-ui, sans-serif; color-scheme: light; transition: color 240ms ease; }
+.ux-theme-toggle[data-theme="dark"] { --ux-bg: #1d1b26; --ux-fg: #eeebf6; --ux-muted: #a9a4b8; --ux-btn: #2f2c3c; color-scheme: dark; }
+.ux-theme-toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ux-theme-toggle-row strong { display: block; font-size: .98rem; }
+.ux-theme-toggle-row small, .ux-theme-toggle p { color: var(--ux-muted); transition: color 240ms ease; }
+.ux-theme-toggle p { margin: 12px 0 0; }
+.ux-theme-toggle-btn { display: grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: var(--ux-btn); color: inherit; cursor: pointer; transition: background-color 240ms ease, transform 140ms ease; }
+.ux-theme-toggle-btn:active { transform: scale(.92); }
+.ux-theme-toggle-btn:focus-visible { outline: 2px solid #7c5cff; outline-offset: 3px; }
+.ux-theme-toggle-btn svg > * { transform-box: fill-box; transform-origin: center; transition: transform var(--ux-dur) cubic-bezier(.2,.8,.2,1), opacity 200ms ease; }
+.ux-theme-toggle-bite { fill: var(--ux-btn); transform: translate(14px, -14px); transition: fill 240ms ease; }
+.ux-theme-toggle-btn[aria-pressed="true"] .ux-theme-toggle-rays { opacity: 0; transform: rotate(-90deg) scale(.4); }
+.ux-theme-toggle-btn[aria-pressed="true"] .ux-theme-toggle-disc { transform: scale(1.75); }
+.ux-theme-toggle-btn[aria-pressed="true"] .ux-theme-toggle-bite { transform: translate(4px, -4px) scale(1.45); }
+.ux-theme-toggle-wash { position: absolute; z-index: -1; left: 0; top: 0; width: var(--ux-d, 0); aspect-ratio: 1; border-radius: 50%; background: var(--ux-wash, transparent); transform: translate(-50%, -50%) translate(var(--ux-x, 0), var(--ux-y, 0)) scale(0); pointer-events: none; }
+.ux-theme-toggle.is-washing .ux-theme-toggle-wash { animation: ux-theme-toggle-wash var(--ux-dur) cubic-bezier(.4,0,.2,1) forwards; }
+@keyframes ux-theme-toggle-wash { to { transform: translate(-50%, -50%) translate(var(--ux-x, 0), var(--ux-y, 0)) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .ux-theme-toggle-wash { display: none; }
+  .ux-theme-toggle { transition: color 200ms ease, background-color 200ms ease; }
+  .ux-theme-toggle-btn svg > * { transition: opacity 200ms ease; }
+}

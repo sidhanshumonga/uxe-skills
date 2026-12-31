@@ -1,0 +1,27 @@
+{
+  "id": "theme-toggle",
+  "name": "Theme switch reveal",
+  "category": "feedback",
+  "summary": "A sun folds into a moon while the new background spreads in a circle from the switch, behind the text.",
+  "useWhen": "A light/dark switch in a header or settings panel, where the change should clearly come from the control that caused it.",
+  "avoidWhen": "Following the system setting automatically (switch instantly; nobody pressed anything) and theme pickers with more than two options; use a segmented control there.",
+  "trigger": "on-event",
+  "duration": "520ms",
+  "easing": "cubic-bezier(.2,.8,.2,1)",
+  "tags": [
+    "theme",
+    "dark mode",
+    "toggle",
+    "color scheme",
+    "icon morph"
+  ],
+  "usage": "The button is a toggle (aria-pressed) with a fixed label, so the state is announced without the icon. Here the circle is a transform-only layer inside a card. For a whole page, wrap the switch in document.startViewTransition() and, on transition.ready, animate clipPath from circle(0 at x y) to the farthest corner with pseudoElement: '::view-transition-new(root)' (Chrome and Edge 111+, Safari 18+, Firefox 144+); without it, switch instantly. Start from prefers-color-scheme, save the choice, and set color-scheme so scrollbars and form controls follow. Under reduced motion the circle is hidden and the colours crossfade.",
+  "credit": [
+    {
+      "project": "uxe-skills",
+      "url": "https://github.com/sidhanshumonga/uxe-skills"
+    }
+  ],
+  "author": "uxe curator",
+  "added": "2026-12-29"
+}
