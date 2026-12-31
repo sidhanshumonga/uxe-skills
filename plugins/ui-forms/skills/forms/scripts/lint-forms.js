@@ -28,17 +28,26 @@ export function findTags(src, names) {
     const raw = src.slice(m.index, i + 1);
     const attrs = new Map();
     const exprs = new Set(); // attributes whose value is an expression ({x}, :x, {`x`}), not a literal
-    for (const a of raw.slice(m[0].length).matchAll(/([:@\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?/g)) {
+    const raws = new Map(); // the value as written, quotes and braces included
+    for (const [whole, shorthand, ...a] of raw.slice(m[0].length).matchAll(/\{\s*([A-Za-z_$][\w$]*)\s*\}|([:@\w-]+)(?:\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}))?/g)) {
+      if (shorthand) { attrs.set(shorthand, shorthand); exprs.add(shorthand); raws.set(shorthand, whole); continue; } // Svelte {id}
+      a.unshift(whole); // a[1] is the attribute name, a[2] its value
       const key = a[1].replace(/^[:@]|^v-bind:/, '');
+      if (a[2] !== undefined) raws.set(key, a[2]);
       attrs.set(key, a[2] === undefined ? true : a[2].replace(/^["'{]|["'}]$/g, ''));
       const constant = /^\{\s*(?:(["'])[^"'`{}]*\1|true|false|-?\d+)\s*\}$/.test(a[2] ?? ''); // {"email"}, {true}, {-1}
       if (a[2] !== undefined && !constant && (a[2][0] === '{' || /^(:|v-bind:)/.test(a[1]))) exprs.add(key);
       else if (constant) attrs.set(key, a[2].replace(/^\{\s*["']?|["']?\s*\}$/g, ''));
     }
-    out.push({ tag: m[1], attrs, exprs, raw, index: m.index });
+    out.push({ tag: m[1], attrs, exprs, raws, raw, index: m.index });
   }
   return out;
 }
+
+// An id or for value reduced to comparable text: "email", {"email"}, {id}, {`${id}`} and
+// "{id}-{index}" (Svelte, Astro) become email, email, id, ${id} and {id}-{index}.
+const ref = (v) => String(v).trim().replace(/^(["'])([\s\S]*)\1$/, '$2').replace(/^\{([\s\S]*)\}$/, '$1').trim()
+  .replace(/^(["'`])([\s\S]*)\1$/, '$2').replace(/\s+/g, '');
 
 const get = (t, ...names) => { for (const n of names) if (t.attrs.has(n)) return t.attrs.get(n); return undefined; };
 // The literal value of the first attribute present, or '' when it is an expression we can't read.
@@ -70,21 +79,25 @@ export function lintSource(src, file = '<input>') {
   const issues = [];
   const at = (i) => text.slice(0, i).split('\n').length;
   const add = (level, t, msg) => issues.push({ level, file, line: at(t.index), msg });
-  const labelFor = new Set([...text.matchAll(/\b(?:for|htmlFor)\s*=\s*["{]?["']?([\w:-]+)/g)].map((m) => m[1]));
+  const labelFor = new Set([...text.matchAll(/(?<![\w-])(?:for|htmlFor)\s*=\s*("[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\})/g)].map((m) => ref(m[1])));
 
   for (const t of findTags(text, ['input', 'select', 'textarea'])) {
     const type = String(get(t, 'type') ?? (t.tag === 'input' ? 'text' : t.tag)).toLowerCase();
     if (t.exprs.has('type') || /[{$]/.test(type)) continue; // dynamic type: can't judge
     if (hiddenFromEveryone(t)) continue;
     const name = literal(t, 'name', 'id').toLowerCase();
-    const id = get(t, 'id');
+    const idRaw = t.raws.get('id');
+    const id = idRaw === undefined ? undefined : ref(idRaw);
+    // An id built from an expression ({id}, id={props.id}, id="{name}-select") usually comes from
+    // the caller, whose <label for> is in another file we can't see, so it is not flagged.
+    const idFromCaller = id !== undefined && (t.exprs.has('id') || /[{}]/.test(idRaw));
     // 1. Label
     if (!NO_LABEL_TYPES.test(type) && !t.attrs.has('{...') && !/\{\s*\.\.\./.test(t.raw)) {
       const before = text.slice(0, t.index);
       const wrapped = before.lastIndexOf('<label') > before.lastIndexOf('</label>');
       const named = get(t, 'aria-label', 'aria-labelledby', 'ariaLabel', 'title') !== undefined;
-      const linked = id && labelFor.has(String(id));
-      if (!wrapped && !named && !linked) {
+      const linked = id && labelFor.has(id);
+      if (!wrapped && !named && !linked && !idFromCaller) {
         if (get(t, 'placeholder') !== undefined) add('error', t, `<${t.tag}${name ? ` "${name}"` : ''}> uses a placeholder as its only label. Add a visible <label> tied to it; placeholders vanish while typing.`);
         else add('error', t, `<${t.tag}${name ? ` "${name}"` : ''}> has no label. Add a <label for> / htmlFor, wrap it in <label>, or use aria-label for icon-only search fields.`);
       }
