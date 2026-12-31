@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 // scan-states: finds UI files that fetch data but don't handle loading, error or empty states.
 // Heuristic and zero-dependency. It reads one file at a time, so a state handled in a parent
-// component shows up here as a finding: treat results as places to look, not verdicts.
+// component shows up here as a finding: treat results as places to look, not verdicts. The one
+// exception is a Next.js App Router page, where it also looks for loading.* and error.* files.
 //   node scan-states.js [--json] [--strict] <file|dir>...
-import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { extname, join, resolve } from 'node:path';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { basename, dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const EXT = new Set(['.jsx', '.tsx', '.js', '.ts', '.mjs', '.vue', '.svelte', '.astro']);
@@ -55,6 +56,23 @@ function isFixedReceiver(before, text) {
   return new RegExp(`\\b(?:const|let)\\s+${root.replace(/\$/g, '\\$')}\\s*(?::[^=]+)?=\\s*\\[`).test(text);
 }
 
+// Next.js App Router: a Server Component page.* is wrapped by the nearest loading.* (a Suspense
+// boundary) and error.* (an error boundary) in its own folder or any folder above it, up to app/.
+// Client pages ('use client') don't suspend or throw on a failed useQuery/SWR call by default, so
+// those boundaries don't cover them. Returns null when the file is not a server page in app/.
+const ROUTE_EXT = ['.tsx', '.jsx', '.ts', '.js'];
+function appRouterBoundaries(file, text) {
+  if (!/^page\.[jt]sx?$/.test(basename(file)) || /^\s*['"]use client['"]/.test(text)) return null;
+  const dirs = [];
+  for (let d = dirname(resolve(file)); ; d = dirname(d)) {
+    dirs.push(d);
+    if (basename(d) === 'app') break;
+    if (dirname(d) === d) return null; // not under an app/ folder: not an App Router page
+  }
+  const has = (name) => dirs.some((d) => ROUTE_EXT.some((e) => existsSync(join(d, name + e))));
+  return { loading: has('loading'), error: has('error') };
+}
+
 export function scanSource(src, file = '<input>') {
   const text = src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/^\s*import\s[^;]*;?$/gm, (l) => l.replace(/[^\n]/g, ' '));
   const issues = [];
@@ -63,11 +81,14 @@ export function scanSource(src, file = '<input>') {
   const line = text.slice(0, m.index).split('\n').length;
   const add = (level, msg) => issues.push({ level, file, line, msg });
   const suspense = SUSPENSE_DATA.test(text);
-  if (!LOADING.test(text)) {
-    if (suspense) add('info', `Fetches with "${m[1]}" (Suspense). Check that a parent <Suspense fallback> matches this layout.`);
+  const route = file === '<input>' ? null : appRouterBoundaries(file, text);
+  if (!LOADING.test(text) && !route?.loading) {
+    if (route) add('warn', `Server page fetches with "${m[1]}" but no loading.tsx covers it. Add loading.tsx next to this page with a skeleton of its layout, or wrap the slow part in <Suspense fallback>.`);
+    else if (suspense) add('info', `Fetches with "${m[1]}" (Suspense). Check that a parent <Suspense fallback> matches this layout.`);
     else add('warn', `Fetches with "${m[1]}" but shows no loading state. Add a delayed skeleton or inline spinner (see the states skill).`);
   }
-  if (!ERROR.test(text)) add(suspense ? 'info' : 'warn', `Fetches with "${m[1]}" but never handles failure. Show an inline error with a retry${suspense ? ', or check a parent error boundary covers it' : ''}.`);
+  if (route && !ERROR.test(text)) { if (!route.error) add('warn', `Server page fetches with "${m[1]}" but no error.tsx covers it. Add a 'use client' error.tsx in this route segment that says what failed and calls retry() (reset() before Next.js 16.3).`); }
+  else if (!ERROR.test(text)) add(suspense ? 'info' : 'warn', `Fetches with "${m[1]}" but never handles failure. Show an inline error with a retry${suspense ? ', or check a parent error boundary covers it' : ''}.`);
   if (rendersDynamicList(text) && !EMPTY.test(text)) add('warn', `Renders a list from fetched data but has no empty state. Say what goes here and offer the action that fills it.`);
   return issues;
 }
