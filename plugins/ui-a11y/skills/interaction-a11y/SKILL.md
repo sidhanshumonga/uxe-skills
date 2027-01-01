@@ -54,6 +54,7 @@ Modals trap focus (Tab cycles inside), close on Escape, and make the page behind
 ## 5. Every control has a name
 
 - Icon-only buttons get `aria-label` (or visually hidden text). The name says the action: "Close dialog", "Delete invoice", not "Icon" or "Button".
+- A button that already shows text (even from `<FormattedMessage>`, `<Trans>` or a label component) is named by that text. Don't add `aria-label` to it: that replaces the visible text for screen readers, and a name that doesn't contain the visible words fails WCAG 2.5.3 Label in Name, which breaks voice control.
 - Images: meaningful ones get `alt` that says what matters; decorative ones get `alt=""`.
 - Inputs get visible labels (see the `ui-forms` plugin for forms).
 - Links say where they go out of context: not "Click here" or "Read more" alone.
