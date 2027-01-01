@@ -81,14 +81,20 @@ export function lintMarkup(src, file = '<input>') {
       add('warn', t, `Link text "${txt}" says nothing out of context. Name the destination ("Read the pricing guide").`);
   }
   // Icon-only buttons with no name.
+  // tooltip and ariaLabel: design-system IconButtons (Grafana's, for one) turn a string tooltip
+  // or the older camelCase prop into the aria-label.
   for (const t of findTags(text, ['button', 'Button', 'IconButton'])) {
-    if (spread(t) || has(t, 'aria-label', 'aria-labelledby', 'title', 'label')) continue;
+    if (spread(t) || has(t, 'aria-label', 'aria-labelledby', 'title', 'label', 'tooltip', 'arialabel')) continue;
     if (t.raw.endsWith('/>')) { if (t.tag === 'IconButton') add('error', t, '<IconButton> has no aria-label. Name the action ("Close dialog").'); continue; }
     const inner = t.inner;
     const visible = inner.replace(/<(svg)[\s\S]*?<\/svg>/g, '').replace(/<[^>]*>/g, '').replace(/\{\/\*[\s\S]*?\*\/\}/g, '').trim();
     const hasIcon = /<svg|Icon\b|<[A-Z]\w*Icon|<i\s|<img/.test(inner);
     const srText = /sr-only|visually-hidden|VisuallyHidden/.test(inner);
-    if (hasIcon && !visible && !srText) add('error', t, `Icon-only <${t.tag}> has no accessible name. Add aria-label with the action ("Delete invoice").`);
+    // A self-closing component that isn't an icon (<FormattedMessage … />, <Trans i18nKey … />,
+    // <ButtonLabel />) renders content this linter can't see, usually the button's text.
+    const names = [...new Set([...inner.matchAll(/<([A-Z][\w.]*)(?=[\s/>])/g)].map((m) => m[1]))].filter((n) => !/Icon|Svg|Spinner|Loader/.test(n));
+    const textComponent = names.length > 0 && findTags(inner, names.map((n) => n.replace(/\./g, '\\.'))).some((c) => c.raw.endsWith('/>'));
+    if (hasIcon && !visible && !srText && !textComponent) add('error', t, `Icon-only <${t.tag}> has no accessible name. Add aria-label with the action ("Delete invoice").`);
   }
   // Images.
   for (const t of findTags(text, ['img', 'Image'])) {
