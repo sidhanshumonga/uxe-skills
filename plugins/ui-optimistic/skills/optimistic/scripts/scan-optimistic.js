@@ -21,12 +21,23 @@ export function scanSource(src, file = '<input>') {
   const at = (i) => text.slice(0, i).split('\n').length;
   const add = (level, index, msg) => issues.push({ level, file, line: at(index), msg });
 
-  // TanStack Query: onMutate that writes the cache but no onError to restore it.
-  const mutations = [...text.matchAll(/useMutation\s*\(/g)];
+  // TanStack Query: onMutate that writes the cache but no onError to restore it. The hook is
+  // useMutation in React, Preact, Vue and Solid, createMutation in Svelte (and older Solid),
+  // injectMutation in Angular and createMutationController in Lit; calls may carry type
+  // arguments (useMutation<Todo, Error, string>(…)). mutationOptions(…) objects are skipped:
+  // their onError is often added where they are spread into the hook, in another file.
+  const mutations = [...text.matchAll(/\b(useMutation|createMutation|injectMutation|createMutationController)\s*(?:<[^()]*?>\s*)?\(/g)];
   for (const [k, m] of mutations.entries()) {
     const block = text.slice(m.index, Math.min(m.index + 2000, mutations[k + 1]?.index ?? Infinity));
-    if (/onMutate/.test(block) && /setQueryData/.test(block) && !/onError/.test(block))
-      add('warn', m.index, 'useMutation applies an optimistic update in onMutate but has no onError to roll it back and tell the user.');
+    // onMutate as an option key (not the onMutateResult parameter of v5 callbacks), with the
+    // cache write inside it rather than in onSuccess/onSettled, which is a pessimistic update.
+    const opt = block.search(/\bonMutate\s*(?::|\()/);
+    if (opt < 0) continue;
+    const rest = block.slice(opt);
+    const end = rest.slice(1).search(/\bon(?:Success|Settled|Error)\s*(?::|\()/);
+    const body = end < 0 ? rest : rest.slice(0, end + 1);
+    if (/setQuer(?:y|ies)Data/.test(body) && !/\bonError\b/.test(block))
+      add('warn', m.index, `${m[1]} applies an optimistic update in onMutate but has no onError to roll it back and tell the user.`);
   }
   // SWR optimisticData. rollbackOnError defaults to true (swr.vercel.app/docs/mutation), so the
   // data reverts by itself; the risks are turning that off, or reverting without telling anyone.

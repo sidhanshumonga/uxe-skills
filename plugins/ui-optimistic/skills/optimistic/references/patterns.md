@@ -48,6 +48,8 @@ const rename = useMutation({
 });
 ```
 
+The same options work in every TanStack Query adapter; only the entry point differs: `useMutation({…})` in React, Preact and Vue, `useMutation(() => ({…}))` in Solid, `createMutation(() => ({…}))` in Svelte, `injectMutation(() => ({…}))` in Angular and `createMutationController(this, {…})` in Lit. When several lists share the item, `setQueriesData({ queryKey: ['files'] }, …)` updates them all; snapshot them with `getQueriesData` and restore each one in `onError`.
+
 ## SWR
 
 ```ts
